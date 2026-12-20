@@ -122,7 +122,7 @@ Singleton {
 
         // Sin guardar en disco: si la shell se reinicia, vuelve tu filtro
         Wallpapers.typeFilter = "pic";
-        if (Wallpapers.isVideo(Wallpapers.current))
+        if (Wallpapers.isVideo(Wallpapers.current) || Wallpapers.isWe(Wallpapers.current))
             Wallpapers.next();
 
         root.cpuWarned = false;

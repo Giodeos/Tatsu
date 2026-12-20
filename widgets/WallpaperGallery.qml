@@ -305,7 +305,7 @@ Item {
             width: root.cardW
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideMiddle
-            text: root.centerPath.slice(root.centerPath.lastIndexOf("/") + 1)
+            text: Wallpapers.nameOf(root.centerPath)
             size: Math.round(22 * root.u)
             color: Theme.clockText
         }

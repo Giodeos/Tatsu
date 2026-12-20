@@ -60,6 +60,7 @@ Item {
         if (f === 0) Wallpapers.setType("all");
         else if (f === 1) Wallpapers.setType("pic");
         else if (f === 2) Wallpapers.setType("vid");
+        else if (f === 3) Wallpapers.setType("we");
         else if (f === 4) root.menuOpen = true;
         else if (f === 5) Wallpapers.addFolder();
         else if (f === 6) Wallpapers.refresh();
@@ -267,9 +268,9 @@ Item {
             u: root.u
             label: "WE"
             tip: "Wallpaper Engine"
-            dimmed: true
-            clickable: false
             focused: root.focusIndex === 3
+            active: Wallpapers.typeFilter === "we"
+            onClicked: Wallpapers.setType("we")
         }
 
         Segment {

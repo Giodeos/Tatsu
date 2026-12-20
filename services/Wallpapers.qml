@@ -26,8 +26,19 @@ Singleton {
     property string screenName: ""
     property bool restoreWindows: false
     property var allImages: []          // imágenes y videos de las carpetas marcadas
-    // Los del tipo elegido (ALL / PIC / VID)
-    readonly property var typed: root.typeFilter === "all" ? root.allImages
+    property var weItems: []            // fondos de Wallpaper Engine (ruta de la vista previa de cada uno)
+    property var weTitles: ({})         // vista previa -> título del fondo de Wallpaper Engine
+    property bool weActive: false       // el escritorio ya tiene el plugin de Waywallen puesto por Ryu
+    // Todo lo que tiene miniatura y color (normales y de Wallpaper Engine)
+    readonly property var everything: root.allImages.concat(root.weItems)
+    readonly property var weSet: {
+        const map = {};
+        root.weItems.forEach(path => map[path] = true);
+        return map;
+    }
+    // Los del tipo elegido (ALL / PIC / VID / WE)
+    readonly property var typed: root.typeFilter === "we" ? root.weItems
+        : root.typeFilter === "all" ? root.allImages
         : root.allImages.filter(path => root.isVideo(path) === (root.typeFilter === "vid"))
     // Las que se ven: todas, o solo las del color elegido
     readonly property var images: {
@@ -36,7 +47,7 @@ Singleton {
             list = list.filter(path => root.familyOf(root.colors[path]) === root.colorFilter);
         const q = root.searchText.trim().toLowerCase();
         if (q !== "")
-            list = list.filter(path => path.slice(path.lastIndexOf("/") + 1).toLowerCase().indexOf(q) >= 0);
+            list = list.filter(path => root.nameOf(path).toLowerCase().indexOf(q) >= 0);
         if (root.favoriteOnly)
             list = list.filter(path => root.favorites.indexOf(path) >= 0);
         if (root.recentOnly) {
@@ -65,7 +76,7 @@ Singleton {
     property string colorFilter: ""     // familia de color elegida ("" = todas)
     property var colors: ({})           // ruta -> color dominante (#rrggbb)
     property bool coloring: false       // analizando colores en segundo plano
-    property string typeFilter: "all"   // all | pic | vid (WE aún no)
+    property string typeFilter: "all"   // all | pic | vid | we
     property bool favoriteOnly: false   // true = solo los favoritos
     property var favorites: []          // fondos marcados con corazón
     property string searchText: ""      // texto de la búsqueda por nombre
@@ -154,6 +165,7 @@ Singleton {
     function setType(type) {
         root.typeFilter = type;
         root.save("typefilter", type);
+        if (type === "we") root.ensureWe();
     }
 
     function toggleFavorite(path) {
@@ -233,7 +245,7 @@ Singleton {
             return;
         }
         const pairs = [];
-        root.allImages.forEach(path => {
+        root.everything.forEach(path => {
             if (path in root.colors) return;
             const input = root.isVideo(path) ? root.thumbs[path] : path;
             if (input) pairs.push(path, input);
@@ -270,6 +282,16 @@ Singleton {
         return /\.(mp4|webm|mkv|mov)$/i.test(path || "");
     }
 
+    // Fondo de Wallpaper Engine (la ruta es la de su vista previa)
+    function isWe(path) {
+        return root.weSet[path] === true;
+    }
+
+    // Nombre que se muestra y se busca: el título si es de Wallpaper Engine, si no el archivo
+    function nameOf(path) {
+        return root.weTitles[path] || (path || "").slice((path || "").lastIndexOf("/") + 1);
+    }
+
     function fileUrl(path) {
         return "file://" + path.split("/").map(encodeURIComponent).join("/");
     }
@@ -300,11 +322,11 @@ Singleton {
             root.thumbsPending = true;
             return;
         }
-        if (root.allImages.length === 0) return;
+        if (root.everything.length === 0) return;
         const dir = root.cacheDir + "/thumbs";
         const names = {};
         const pairs = [];
-        root.allImages.forEach(path => {
+        root.everything.forEach(path => {
             const thumb = root.thumbPath(path);
             names[thumb] = path;
             pairs.push(path, thumb);
@@ -397,7 +419,7 @@ Singleton {
         printErrors: false
         onLoaded: {
             const type = text().trim();
-            root.typeFilter = type === "pic" || type === "vid" ? type : "all";
+            root.typeFilter = type === "pic" || type === "vid" || type === "we" ? type : "all";
         }
     }
 
@@ -464,6 +486,8 @@ Singleton {
         folderScan.running = root.sources.length > 0;
         if (root.folderPaths.length === 0) {
             root.allImages = [];
+            root.weItems = [];
+            root.weTitles = {};
             root.folders = [];
             root.loading = false;
             return;
@@ -632,7 +656,11 @@ Singleton {
             return;
         }
         const remember = "mkdir -p \"$HOME/.local/state/ryu-shell\"; printf '%s' \"$1\" > \"$HOME/.local/state/ryu-shell/wallpaper\"; ";
-        setter.command = root.isVideo(path)
+        const weTool = Quickshell.shellDir + "/sistema/sync-fondo/ryu-we-aplicar.sh";
+        setter.command = root.isWe(path)
+            // Wallpaper Engine: lo dibuja Waywallen (el plugin de Plasma se pone solo la primera vez)
+            ? ["sh", "-c", remember + "sh \"$2\" \"$1\" \"$3\"", "sh", path, weTool, root.weActive ? "" : root.weScript()]
+            : root.isVideo(path)
             ? ["sh", "-c", remember
                 // El complemento a veces no se entera de un cambio estando activo (p. ej.
                 // tras usar la ventana de KDE). Por eso se arranca de nuevo: primero un
@@ -645,8 +673,55 @@ Singleton {
                 + "else notify-send 'Ryu Shell' 'Para fondos de video instala el complemento Smart Video Wallpaper Reborn'; fi",
                 "sh", path, root.videoScript(path), root.thumbPath(path), root.makeOne]
             : ["sh", "-c", remember + "plasma-apply-wallpaperimage \"$1\" >/dev/null", "sh", path];
+        root.weActive = root.isWe(path);
         setter.running = true;
         colorDelay.restart();
+    }
+
+    // Guion para Plasma: pone el plugin de Waywallen en todos los escritorios
+    readonly property string wePlugin: "org.waywallen.kde"
+    function weScript() {
+        return "desktops().forEach(function (d) {"
+            + " d.wallpaperPlugin = " + JSON.stringify(root.wePlugin) + ";"
+            + " d.reloadConfig();"
+            + " });";
+    }
+
+    // ---------- Wallpaper Engine: carpetas de Steam ----------
+
+    // Al activar el filtro WE sin ningún fondo, busca el Workshop de Steam y lo agrega solo
+    function ensureWe() {
+        if (root.weItems.length > 0 || weDetect.running) return;
+        weDetect.running = true;
+    }
+
+    // Agrega varias carpetas de una vez (una sola lectura al final)
+    function addSources(paths) {
+        let sources = root.sources.slice();
+        let selected = root.activeFolders.slice();
+        paths.forEach(path => {
+            if (path === "") return;
+            if (sources.indexOf(path) < 0) sources.push(path);
+            if (selected.indexOf(path) < 0) selected.push(path);
+        });
+        root.sources = sources;
+        root.selected = selected;
+        root.save("sources", sources.join("\n"));
+        root.save("folders", selected.join("\n"));
+        root.refresh();
+    }
+
+    Process {
+        id: weDetect
+        command: ["sh", Quickshell.shellDir + "/sistema/sync-fondo/ryu-we-buscar.sh"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const found = text.split("\n").filter(line => line !== "");
+                if (found.length > 0) root.addSources(found);
+                else Quickshell.execDetached(["notify-send", "Ryu Shell",
+                    "No encontré fondos de Wallpaper Engine en Steam. Agrega su carpeta con el botón +."]);
+            }
+        }
     }
 
     Process {
@@ -731,7 +806,7 @@ Singleton {
         const list = root.history.slice();
         while (list.length > 0) {
             const path = list.pop();
-            if (path === root.current || root.allImages.indexOf(path) < 0) continue;
+            if (path === root.current || root.everything.indexOf(path) < 0) continue;
             root.history = list;
             root.apply(path, true);
             return;
@@ -751,10 +826,25 @@ Singleton {
 
     Process {
         id: scan
-        command: ["sh", "-c", root.findFiles + " | sort -u", "sh"].concat(root.folderPaths)
+        command: ["sh", Quickshell.shellDir + "/sistema/sync-fondo/ryu-we-escanear.sh"].concat(root.folderPaths)
         stdout: StdioCollector {
             onStreamFinished: {
-                root.allImages = text.split("\n").filter(line => line !== "");
+                // «I<tab>ruta» = imagen o video · «W<tab>vista previa<tab>título» = fondo de Wallpaper Engine
+                const images = [];
+                const we = [];
+                const titles = {};
+                text.split("\n").forEach(line => {
+                    if (line.startsWith("I\t")) {
+                        images.push(line.slice(2));
+                    } else if (line.startsWith("W\t")) {
+                        const parts = line.slice(2).split("\t");
+                        we.push(parts[0]);
+                        if (parts[1]) titles[parts[0]] = parts[1];
+                    }
+                });
+                root.allImages = images;
+                root.weItems = we;
+                root.weTitles = titles;
                 root.loading = false;
                 root.analyze();
                 root.makeThumbs();
