@@ -1,6 +1,6 @@
 [Face-101427258480848][Appearance]
 Title=Redes
-chartFace=org.kde.ksysguard.textonly
+chartFace=org.kde.ksysguard.linechart
 
 [Face-101427258480848][SensorColors]
 network/enp10s0/download=206,189,255
@@ -9,7 +9,8 @@ network/enp10s0/ipv6address=189,255,239
 network/enp10s0/upload=255,189,205
 
 [Face-101427258480848][Sensors]
-highPrioritySensorIds=["network/(?!all).*/download","network/(?!all).*/upload","network/(?!all).*/ipv4address","network/(?!all).*/ipv6address"]
+highPrioritySensorIds=["network/(?!all).*/download","network/(?!all).*/upload"]
+lowPrioritySensorIds=["network/(?!all).*/ipv4address","network/(?!all).*/ipv6address"]
 totalSensors=["network/(?!all).*/network"]
 
 [Face-101427258480848][org.kde.ksysguard.textonly][General]
