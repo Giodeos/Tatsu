@@ -219,6 +219,21 @@ Singleton {
             Quickshell.execDetached(["sh", "-c", "kwriteconfig6 --notify --file kwinrc --group Effect-blur --key BlurStrength " + Math.max(1, Math.round(changes["appearance.blurStrength"] * 15 / 100)) + " && qdbus6 org.kde.KWin /KWin reconfigure && qdbus6 org.kde.KWin /Effects reconfigureEffect blur"]);
         return true;
     }
+    // Cambio en vivo (rueda): guarda y aplica al instante, sin Aplicar
+    property double lastLive: 0
+    function live(name, value) {
+        root.lastLive = Date.now();
+        const one = {};
+        one[name] = value;
+        if (name === "appearance.surfaceStyle") one["appearance.barOpacity"] = -1;
+        if (name in root.draft) { const next = Object.assign({}, root.draft); delete next[name]; root.draft = next; }
+        const ok = Theme.setMany(one);
+        if (!ok) return false;
+        if (name === "appearance.matugenScheme") Wallpapers.repaint();
+        if (name === "appearance.blurStrength" && value > 0)
+            Quickshell.execDetached(["sh", "-c", "kwriteconfig6 --notify --file kwinrc --group Effect-blur --key BlurStrength " + Math.max(1, Math.round(value * 15 / 100)) + " && qdbus6 org.kde.KWin /KWin reconfigure && qdbus6 org.kde.KWin /Effects reconfigureEffect blur"]);
+        return true;
+    }
     function discard() { root.draft = ({}); }
 
     // Valores de fábrica de la sección abierta (se confirman con Aplicar)
@@ -265,12 +280,12 @@ Singleton {
     }
 
     // ---------- Abrir y cerrar ----------
-    function open(screen) {
+    function open(screen) { console.log("PANEL open", screen, root.shown);
         if (root.shown) return;
         root.screenName = screen;
         root.shown = true;
     }
-    function close() {
+    function close() { console.log("PANEL close");
         root.asking = false;
         root.helping = false;
         root.shown = false;

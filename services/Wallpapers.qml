@@ -207,7 +207,17 @@ Singleton {
     FileView {
         path: root.stateDir + "/wallpaper"
         printErrors: false
-        onLoaded: if (root.current === "") root.current = text().trim()
+        onLoaded: {
+            if (root.current === "") root.current = text().trim();
+            // Fondo de Wallpaper Engine: Plasma no lo dibuja solo al iniciar sesión
+            if (root.current.indexOf("/workshop/content/431960/") !== -1) {
+                // El daemon arranca ya; mientras tanto Plasma termina de cargar
+                Quickshell.execDetached(["sh", "-c",
+                    "busctl --user status org.waywallen.waywallen.Daemon >/dev/null 2>&1 || "
+                    + "{ command -v waywallen >/dev/null && nohup waywallen --no-ui --no-tray >/dev/null 2>&1 & }"]);
+                weBoot.restart();
+            }
+        }
     }
 
     FileView {
@@ -709,6 +719,19 @@ Singleton {
         root.save("sources", sources.join("\n"));
         root.save("folders", selected.join("\n"));
         root.refresh();
+    }
+
+    // Al iniciar sesión: vuelve a poner el fondo de WE (arranca Waywallen y lo aplica)
+    Timer {
+        id: weBoot
+        interval: 500
+        repeat: false
+        onTriggered: {
+            // Plasma ya conserva el plugin de Waywallen: sin guion no hay pausa de 1,2 s
+            Quickshell.execDetached(["sh", Quickshell.shellDir + "/sistema/sync-fondo/ryu-we-aplicar.sh",
+                root.current, ""]);
+            root.weActive = true;
+        }
     }
 
     Process {

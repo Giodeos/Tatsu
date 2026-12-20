@@ -73,7 +73,16 @@ Scope {
             property bool is4K: modelData.height > 1800
             property real dockScale: opt("dockScale", 1.0)
 
-            visible: cfgShow && !hiddenByGaming
+            visible: shownLatch
+            // La ventana solo aparece o desaparece con la rueda cerrada (evita robar el foco y que KWin cancele Mostrar escritorio)
+            readonly property bool wantVisible: cfgShow && !hiddenByGaming
+            property bool shownLatch: cfgShow && !hiddenByGaming
+            onShownLatchChanged: console.log("DOCK ventana", shownLatch, Date.now())
+            onWantVisibleChanged: { if (!Wheel.blockDock) shownLatch = wantVisible; }
+            Connections {
+                target: Wheel
+                function onBlockDockChanged() { if (!Wheel.blockDock) dockWindow.shownLatch = dockWindow.wantVisible; }
+            }
 
             // Estado que viene del backend
             property var dockItems: dockBackend.dockItems
@@ -99,10 +108,10 @@ Scope {
             // Arriba y abajo el dock siempre se oculta (solo queda la pestana)
             property bool autoHideEff: cfgAutoHide || isHorizontal
             // Se esconde 0,7 s despues de que el raton sale; al volver se muestra al instante
-            property bool wantHide: autoHideEff && !dockContainsMouse && !contextMenuVisible && !isDragging
+            property bool wantHide: Wheel.blockDock || autoHideEff && !dockContainsMouse && !contextMenuVisible && !isDragging
             property bool shouldHide: autoHideEff && !dockContainsMouse && !contextMenuVisible && !isDragging
             onWantHideChanged: {
-                if (wantHide) hideTimer.restart();
+                if (wantHide) { if (Wheel.blockDock) shouldHide = true; else hideTimer.restart(); }
                 else { hideTimer.stop(); shouldHide = false; }
             }
             Timer {
@@ -283,7 +292,7 @@ Scope {
                     height: dockWindow.isHorizontal ? 4 * dockWindow.dockScale : 40 * dockWindow.dockScale
                     radius: 2 * dockWindow.dockScale
                     color: Theme.primary
-                    opacity: dockWindow.shouldHide ? 0.8 : 0
+                    opacity: (dockWindow.shouldHide && !Wheel.blockDock) ? 0.8 : 0
                     Behavior on opacity { NumberAnimation { duration: 220 } }
                     x: dockWindow.isHorizontal ? Math.round(dockWindow.tabCenter - tabZone.x - width / 2) : (dockWindow.cfgPosition === "left" ? 0 : parent.width - width)
                     y: dockWindow.isHorizontal ? (dockWindow.cfgPosition === "top" ? 0 : parent.height - height) : (parent.height - height) / 2

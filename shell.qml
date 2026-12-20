@@ -40,6 +40,9 @@ ShellRoot {
     // Ajustes de Ryu Shell (logo de la barra)
     SettingsWindow {}
 
+    // Rueda de ajustes (atajo, 4.20k)
+    SettingsWheel {}
+
     // Menú de pantallas (Super+P)
     DisplaysMenu {}
     // Transición del Modo Gaming (Super+Ctrl+G)
