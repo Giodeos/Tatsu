@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Tatsu · Diseño E · Cinta de película
+//  Tatsu · Diseño E · Emaki
 //  Cinta flexible: el fondo central grande y de frente, una
 //  curva suave a cada lado y fotogramas pequeños y rectos que
 //  salen desde detrás del marco o de la barra. Al abrir sale

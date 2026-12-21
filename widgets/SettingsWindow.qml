@@ -89,7 +89,7 @@ PanelWindow {
         { id: "fonts", label: "Textos" },
         { id: "clock", label: "Tiempo" },
         { id: "desktop", label: "Escritorio" },
-        { id: "dock", label: "Dock" },
+        { id: "dock", label: "Tana Dock" },
         { id: "windows", label: "Ventanas y avisos" },
         { id: "toggles", label: "Interruptores" },
         { id: "gaming", label: "Modo Gaming" },
@@ -1202,7 +1202,7 @@ PanelWindow {
                         spacing: Theme.spacing.md
 
                         RyuText {
-                            text: "Dock"
+                            text: "Tana Dock"
                             color: Theme.surfaceText
                             size: Theme.font.lg
                             weight: Theme.font.bold
@@ -1614,7 +1614,7 @@ PanelWindow {
                                 title: "Diseño"
                                 boxWidth: 300
                                 current: SettingsPanel.wallpaperDesign
-                                options: [{ id: "hive", label: "Colmena" }, { id: "gallery", label: "Galería" }, { id: "slices", label: "Rodajas" }, { id: "film", label: "Cinta de película" }]
+                                options: [{ id: "hive", label: "Hachinosu" }, { id: "gallery", label: "Garō" }, { id: "slices", label: "Sensu" }, { id: "film", label: "Emaki" }]
                                 onPicked: id => SettingsPanel.stage("desktop.wallpaperDesign", id)
                             }
                             RyuText {

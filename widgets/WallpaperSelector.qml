@@ -206,7 +206,7 @@ PanelWindow {
             anchors.horizontalCenter: parent.horizontalCenter
             // Debajo de la barra de Tatsu, sin montarse
             onReleaseFocus: keys.forceActiveFocus()
-            // En la Cinta de película baja hasta quedar justo encima de la cinta
+            // En Emaki baja hasta quedar justo encima de la cinta
             y: Wallpapers.design === "film"
                 ? film.y + film.stripTop - height - Math.round(40 * root.u)
                 : Theme.barPosition === "top" ? Theme.size.barHeight + Theme.size.barGap + Theme.size.frame + 26 : 30

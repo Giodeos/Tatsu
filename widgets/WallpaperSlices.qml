@@ -7,10 +7,10 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Tatsu · Diseño D · Rodajas
+//  Tatsu · Diseño D · Sensu
 //  Franjas inclinadas de borde a borde. La seleccionada se
 //  ensancha y queda de frente; las demás, angostas y en
-//  perspectiva 3D hacia adentro (como la Galería): el borde de
+//  perspectiva 3D hacia adentro (como Garō): el borde de
 //  afuera más alto que el de adentro, cada vez más pequeñas,
 //  sin perder la inclinación ni la separación. Las de los extremos
 //  pasan por detrás del marco o de la barra.

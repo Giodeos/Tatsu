@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Tatsu · Diseño C · Colmena
+//  Tatsu · Diseño C · Hachinosu
 //  Efecto barril (esfera): el centro grande y alto, las
 //  columnas laterales más pequeñas y juntas. Columnas de 3 y 4
 //  que se desplazan con la rueda o las flechas; entran y salen

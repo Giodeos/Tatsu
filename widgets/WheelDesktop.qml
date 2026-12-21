@@ -22,7 +22,7 @@ Item {
 
             { t: "title", text: "Selector de fondos · Super+Ctrl+W" },
             { t: "choice", label: "Diseño", key: "desktop.wallpaperDesign", prop: "wallpaperDesign",
-                opts: [{ id: "hive", label: "Colmena" }, { id: "gallery", label: "Galería" }, { id: "slices", label: "Rodajas" }, { id: "film", label: "Cinta" }] }
+                opts: [{ id: "hive", label: "Hachinosu" }, { id: "gallery", label: "Garō" }, { id: "slices", label: "Sensu" }, { id: "film", label: "Emaki" }] }
     ]
 
     WheelList {

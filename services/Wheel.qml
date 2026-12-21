@@ -30,7 +30,7 @@ Singleton {
         { id: "texts", label: "Textos", icon: 0xF0284 },
         { id: "time", label: "Tiempo", icon: 0xF0150 },
         { id: "desktop", label: "Escritorio", icon: 0xF0379 },
-        { id: "dock", label: "Dock", icon: 0xF14DE },
+        { id: "dock", label: "Tana Dock", icon: 0xF14DE },
         { id: "windows", label: "Ventanas y avisos", icon: 0xF009A },
         { id: "toggles", label: "Interruptores", icon: 0xF0521 },
         { id: "gaming", label: "Modo Gaming", icon: 0xF0297 },
