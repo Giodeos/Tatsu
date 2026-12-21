@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Ryu Shell · herramienta de temas de GRUB (tarea 4.33).
+"""Tatsu · herramienta de temas de GRUB (tarea 4.33).
 
 Temas: Ryu_Grub_01 = Ryū (dragón). Los siguientes: 02 Nagare, 03 Shima, 04 Arcade, 05 Obsidiana.
 
 Uso (desde cualquier carpeta):
-  python3 ~/RyuShell/grub/ryu_grub.py armar Ryu_Grub_01   -> genera el tema
-  python3 ~/RyuShell/grub/ryu_grub.py ver Ryu_Grub_01     -> lo abre en QEMU
-  python3 ~/RyuShell/grub/ryu_grub.py todo Ryu_Grub_01    -> armar + ver
+  python3 ~/Tatsu/grub/ryu_grub.py armar Ryu_Grub_01   -> genera el tema
+  python3 ~/Tatsu/grub/ryu_grub.py ver Ryu_Grub_01     -> lo abre en QEMU
+  python3 ~/Tatsu/grub/ryu_grub.py todo Ryu_Grub_01    -> armar + ver
 
-No toca el arranque real: solo escribe en ~/RyuShell/grub/themes/<tema>
+No toca el arranque real: solo escribe en ~/Tatsu/grub/themes/<tema>
 y usa /tmp para la vista previa.
 """
 import math

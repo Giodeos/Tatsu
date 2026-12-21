@@ -1,4 +1,4 @@
-# Código de terceros en Ryu Shell
+# Código de terceros en Tatsu
 
 ## Dock (modules/dock/)
 
@@ -10,4 +10,4 @@
 - Versión usada como base: commit 8aa20c0 (9 de diciembre de 2026)
 - Archivos de origen: Modules/bar/Dock/ del repositorio original
 
-Ryu Shell parte de ese dock y lo modifica: lee las ventanas desde KWin en lugar de Hyprland o Niri, usa el tema, los textos y los ajustes de Ryu Shell, y agrega el estilo de hexágonos. Los archivos que vienen del original conservan su estructura y se indican en el encabezado de cada uno.
+Tatsu parte de ese dock y lo modifica: lee las ventanas desde KWin en lugar de Hyprland o Niri, usa el tema, los textos y los ajustes de Tatsu, y agrega el estilo de hexágonos. Los archivos que vienen del original conservan su estructura y se indican en el encabezado de cada uno.

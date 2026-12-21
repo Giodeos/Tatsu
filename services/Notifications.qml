@@ -9,8 +9,8 @@ import Quickshell.Services.SystemTray
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Servicio de notificaciones (4.17)
-//  Mientras Ryu Shell esté abierta, ella es el servidor de
+//  Tatsu · Servicio de notificaciones (4.17)
+//  Mientras Tatsu esté abierta, ella es el servidor de
 //  notificaciones del escritorio (org.freedesktop.Notifications).
 //  · popups: notificaciones en pantalla (globos).
 //  · history: historial (lo abre la campana de la barra).

@@ -5,7 +5,7 @@ import qs.services
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Diseño Shima
+//  Tatsu · Diseño Shima
 //  Tres cápsulas separadas que dejan ver el wallpaper entre
 //  ellas. Cada isla crece con su contenido. Entre islas el
 //  mouse pasa a las ventanas de abajo.

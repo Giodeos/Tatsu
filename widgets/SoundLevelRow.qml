@@ -3,7 +3,7 @@ import Quickshell.Services.Pipewire
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Fila de nivel de sonido (pestaña Sonido)
+//  Tatsu · Fila de nivel de sonido (pestaña Sonido)
 //    ícono + nombre ............ %   (NumStyle.level)
 //    barra de nivel (RyuLevelBar)
 //  Sirve para la salida, cada app y la entrada (micrófono).

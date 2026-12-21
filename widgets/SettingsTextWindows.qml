@@ -34,7 +34,7 @@ Column {
     // Notificacion de ejemplo (misma forma que una Notification de Quickshell)
     QtObject {
         id: sampleNotif
-        property string appName: "Ryu Shell"
+        property string appName: "Tatsu"
         property string appIcon: ""
         property string image: ""
         property string summary: "Así se ven las notificaciones"

@@ -7,7 +7,7 @@ import qs.services
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Simulación de la barra
+//  Tatsu · Simulación de la barra
 //  Una pantalla en pequeño con el fondo actual y la barra con
 //  el diseño, la posición, el motivo, el tinte y la opacidad.
 //  Se dibuja a tamaño "virtual" y se reduce.

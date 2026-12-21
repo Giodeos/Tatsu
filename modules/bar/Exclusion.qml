@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 
 // ============================================================
-//  Ryu Shell · Franja invisible de reserva
+//  Tatsu · Franja invisible de reserva
 //  Le dice a KWin cuánto espacio dejar libre en un borde,
 //  para que las ventanas no queden debajo del marco.
 //  No dibuja nada y deja pasar los clics.

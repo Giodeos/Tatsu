@@ -1,4 +1,4 @@
-# 🐉 Ryu Shell
+# 🐉 Tatsu
 
 Shell de escritorio propia construida con [Quickshell](https://quickshell.org) sobre **KDE Plasma** en **CachyOS**.
 
@@ -19,7 +19,7 @@ Llevar a KDE Plasma el estilo y el comportamiento de mi setup de Hyprland (ML4W 
 ## Estructura
 
 ~~~
-RyuShell/
+Tatsu/
 ├── assets/   # Logo e imágenes
 ├── config/   # Configuración de la shell
 ├── docs/     # Documentación del proyecto

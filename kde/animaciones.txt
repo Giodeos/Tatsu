@@ -1,4 +1,4 @@
-Ryu Shell · Tarea 3.5 · Animaciones y efectos de KWin
+Tatsu · Tarea 3.5 · Animaciones y efectos de KWin
 Fecha: 2026-11-27
 
 Panel para cambiarlas: kcmshell6 kcm_animations
@@ -22,7 +22,7 @@ Blur (desenfocar)
 
 Efectos extra (tienda de KDE, "Obtener novedades")
   Instalados: Hexagon, Fire, Incinerate [Burn-My-Windows] (autor: schneegans)
-  No vienen en los repositorios: el instalador de Ryu Shell debe incluirlos.
+  No vienen en los repositorios: el instalador de Tatsu debe incluirlos.
 
 Notas
   - En ventanas translúcidas (Kitty) primero aparece el recuadro con blur

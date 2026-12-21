@@ -1,5 +1,5 @@
-// Ryu Shell Bridge
-// Informa a Ryu Shell qué escritorio muestra cada pantalla
+// Tatsu Bridge
+// Informa a Tatsu qué escritorio muestra cada pantalla
 // y qué escritorios tienen ventanas en cada pantalla.
 // Cada cambio se escribe en el registro como:  RYU-WS {json}
 

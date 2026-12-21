@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Pestaña "Sonido" del menú
+//  Tatsu · Pestaña "Sonido" del menú
 //  Arriba: dispositivos de salida (clic = usar ese).
 //  Grupos con el mismo patrón por fila (SoundLevelRow):
 //    ícono + nombre ............ %   (NumStyle.level)

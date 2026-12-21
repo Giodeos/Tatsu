@@ -6,7 +6,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Barra del selector de fondos (minimalista)
+//  Tatsu · Barra del selector de fondos (minimalista)
 //  Solo iconos, segmentos inclinados. Al pasar el ratón sale
 //  una etiqueta. Parte 1: carpetas, actualizar, azar, cantidad.
 // ============================================================

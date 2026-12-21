@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Menú de apagado (estado y acciones)
+//  Tatsu · Menú de apagado (estado y acciones)
 //  Se abre con:  qs -p <carpeta> ipc call power toggle
 //  Al abrir: averigua la pantalla activa y muestra el
 //  escritorio (solo el fondo). Al cerrar, devuelve las

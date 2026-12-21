@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 
 // ============================================================
-//  Ryu Shell · Fase lunar (cálculo local, sin internet)
+//  Tatsu · Fase lunar (cálculo local, sin internet)
 //  · Usa la luna nueva del 6 ene 2000 18:14 UTC como referencia
 //    y el mes sinódico medio (29.53 días)
 //  · Es un cálculo promedio: la fase real puede diferir hasta

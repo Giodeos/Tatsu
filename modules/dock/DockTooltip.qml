@@ -1,5 +1,5 @@
 // ============================================================
-//  Ryu Shell · Burbuja con el nombre de la app
+//  Tatsu · Burbuja con el nombre de la app
 //  Basado en Modules/bar/Dock/DockTooltip.qml de ekremx25/quickshell
 //  (licencia MIT, Copyright (c) 2026 ekremx25). Ver THIRD_PARTY.md.
 //  Cambios: RyuText y colores matugen de Ryu.

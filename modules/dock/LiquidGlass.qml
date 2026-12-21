@@ -1,9 +1,9 @@
 // ============================================================
-//  Ryu Shell · Fondo de cristal liquido del dock
+//  Tatsu · Fondo de cristal liquido del dock
 //  Basado en Modules/bar/Dock/LiquidGlass.qml de ekremx25/quickshell
 //  (licencia MIT, Copyright (c) 2026 ekremx25). Ver THIRD_PARTY.md.
 //  El shader shaders/liquidglass.frag(.qsb) es del mismo repositorio.
-//  Cambios: el fondo se toma de Wallpapers.current (Ryu Shell) en vez de
+//  Cambios: el fondo se toma de Wallpapers.current (Tatsu) en vez de
 //  awww; con fondos de video no se dibuja el cristal.
 // ============================================================
 

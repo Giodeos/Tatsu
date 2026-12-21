@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Visor y gestor de atajos (Super+K)
+//  Tatsu · Visor y gestor de atajos (Super+K)
 //  Panel central con filtros, buscador y lista agrupada. En la
 //  lista va solo el atajo principal (el que lleva Super); las
 //  alternativas se ven en el detalle. Aparece en el monitor del mouse.
@@ -62,7 +62,7 @@ PanelWindow {
     // Separa los grupos combinados de keybinds.conf
     function groupName(r) {
         const g = r.group.toUpperCase();
-        if (g.startsWith("RYU SHELL")) return r.kind === "ryu" ? "Ryu Shell" : "Sistema";
+        if (g.startsWith("RYU SHELL")) return r.kind === "ryu" ? "Tatsu" : "Sistema";
         if (g.startsWith("TECLADO EPOMAKER")) return "EPOMAKER";
         if (g.startsWith("CAPTURAS")) return /grab|record|video/i.test(r.func + " " + r.detail) ? "Grabación" : "Capturas";
         return g.charAt(0) + g.slice(1).toLowerCase();
@@ -214,7 +214,7 @@ PanelWindow {
     function kindName(kind) {
         return ({
             kwin: "Acción de KWin", kde: "Acción de KDE", app: "Aplicación",
-            ryu: "Acción de Ryu Shell", cmd: "Comando",
+            ryu: "Acción de Tatsu", cmd: "Comando",
             hw: "Tecla del teclado", nota: "Otro programa"
         })[kind] ?? kind;
     }

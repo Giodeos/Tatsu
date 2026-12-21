@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Pestaña "Red" del menú
+//  Tatsu · Pestaña "Red" del menú
 //  Cable: nombre, IP y velocidad (bajada/subida) en vivo.
 //  Wi-Fi: interruptor; si está encendido, redes cercanas
 //  (primero las que la tarjeta ya conoce, al instante; luego

@@ -2,7 +2,7 @@ import QtQuick
 import QtMultimedia
 
 // ============================================================
-//  Ryu Shell · Reproductor mudo y en bucle (vista previa)
+//  Tatsu · Reproductor mudo y en bucle (vista previa)
 //  Sin salida de audio. Se ve solo cuando ya hay imagen, para
 //  que no parpadee en negro sobre la miniatura.
 // ============================================================

@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Escritorios virtuales de KDE (servicio)
+//  Tatsu · Escritorios virtuales de KDE (servicio)
 //  Lee lo que informa el puente de KWin (kwin/ryu-bridge):
 //  qué escritorio muestra cada pantalla y cuáles tienen
 //  ventanas en cada pantalla.

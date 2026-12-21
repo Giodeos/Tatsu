@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-#  Ryu Shell · Modo Gaming (4.21b): lanzador de juegos
+#  Tatsu · Modo Gaming (4.21b): lanzador de juegos
 #  Uso: ryu-lanzador.sh abrir|cerrar steam|heroic|heronite
 #       ryu-lanzador.sh juego   (dice si hay un juego abierto)
 # ============================================================

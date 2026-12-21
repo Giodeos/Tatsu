@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Lanzador · Anillos
+//  Tatsu · Lanzador · Anillos
 //  Panal de hexágonos alrededor de un centro redondo.
 //    Inicio     -> el logo al centro; favoritas, Carpetas y Todas alrededor
 //    Búsqueda   -> el logo se va y queda la barra; los resultados en el anillo

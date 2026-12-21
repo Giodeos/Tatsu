@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Modo Gaming (4.21) · Super+Ctrl+G
+//  Tatsu · Modo Gaming (4.21) · Super+Ctrl+G
 //  Guarda cómo estaba todo y lo devuelve igual al salir.
 //  Transición: widgets/GamingTransition.qml. El cambio se hace
 //  cuando el panal ya cubre la pantalla.

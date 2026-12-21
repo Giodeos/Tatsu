@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Ryu 4.22 · Sincroniza el fondo de KDE con los colores de Ryu Shell (matugen)
+# Ryu 4.22 · Sincroniza el fondo de KDE con los colores de Tatsu (matugen)
 
 RC="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
-SETTINGS="$HOME/.config/ryu-shell/settings.json"
-[ -f "$SETTINGS" ] || SETTINGS="$HOME/RyuShell/config/settings.json"
-COLORS="$HOME/.config/ryu-shell/colors.json"
-STATE="$HOME/.local/state/ryu-shell/sync-fondo-last"
+SETTINGS="$HOME/.config/tatsu/settings.json"
+[ -f "$SETTINGS" ] || SETTINGS="$HOME/Tatsu/config/settings.json"
+COLORS="$HOME/.config/tatsu/colors.json"
+STATE="$HOME/.local/state/tatsu/sync-fondo-last"
 
 # Espera a que KDE termine de escribir el archivo
 sleep 2

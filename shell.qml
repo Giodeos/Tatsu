@@ -7,7 +7,7 @@ import qs.modules.dock
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Archivo principal
+//  Tatsu · Archivo principal
 //  Una barra en cada pantalla (KTC y TV). El diseño (Nagare, Shima, Tama
 //  o D) y la posición salen de settings.json → "bar".
 // ============================================================
@@ -37,7 +37,7 @@ ShellRoot {
     // Overview de escritorios (Super+Tab)
     OverviewWindow {}
 
-    // Ajustes de Ryu Shell (logo de la barra)
+    // Ajustes de Tatsu (logo de la barra)
     SettingsWindow {}
 
     // Rueda de ajustes (atajo, 4.20k)

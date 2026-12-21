@@ -1,6 +1,6 @@
 # Monitor del sistema · skin Ryu (tarea 4.26)
 
-Estetica de Ryu Shell para el Monitor del sistema de KDE (plasma-systemmonitor 6.8), pagina Resumen.
+Estetica de Tatsu para el Monitor del sistema de KDE (plasma-systemmonitor 6.8), pagina Resumen.
 
 ## Que contiene
 - `org.ryu.ring/`: cara propia "Ryu Anillo" (copia modificada del piechart de KDE). Porcentaje grande en el centro y una sola linea "usado / total" en Memoria e Intercambio.

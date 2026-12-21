@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Selector de fondos (pantalla completa)
+//  Tatsu · Selector de fondos (pantalla completa)
 //  Flota sobre el fondo, sin recuadro. Se queda abierto al
 //  elegir; se cierra con Esc o clic en zona libre.
 // ============================================================
@@ -204,7 +204,7 @@ PanelWindow {
             u: root.u
             z: 10
             anchors.horizontalCenter: parent.horizontalCenter
-            // Debajo de la barra de Ryu Shell, sin montarse
+            // Debajo de la barra de Tatsu, sin montarse
             onReleaseFocus: keys.forceActiveFocus()
             // En la Cinta de película baja hasta quedar justo encima de la cinta
             y: Wallpapers.design === "film"

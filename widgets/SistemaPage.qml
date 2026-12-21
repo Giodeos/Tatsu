@@ -6,7 +6,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Pestaña "Sistema" del menú
+//  Tatsu · Pestaña "Sistema" del menú
 //  Anillos: CPU, GPU, RAM (temperatura grande, uso abajo) y
 //  NVMe (temperatura grande, marca del disco abajo).
 //  Mouse (4.6): batería del ATTACK SHARK X3 (solo si hay

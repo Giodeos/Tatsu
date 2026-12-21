@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ryu Shell · Lector de batería del mouse ATTACK SHARK X3 (dongle 1d57:fa60)
+Tatsu · Lector de batería del mouse ATTACK SHARK X3 (dongle 1d57:fa60)
 
 Solo ESCUCHA: nunca le envía nada al mouse (las escrituras HID a ciegas
 lo desconfiguraron una vez). El dongle manda cada ~2 s, por su interfaz

@@ -2,7 +2,7 @@ import QtQuick
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Vista previa de un video dentro del selector
+//  Tatsu · Vista previa de un video dentro del selector
 //  Va encima de la miniatura. Solo carga el reproductor cuando
 //  le toca moverse, tras una pausa corta para que no arranque
 //  mientras se pasan fondos rápido.

@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Menú de pantallas (estado y acciones)
+//  Tatsu · Menú de pantallas (estado y acciones)
 //  Se abre con:  qs -p <carpeta> ipc call displays toggle
 //  Lee las pantallas con kscreen-doctor, saca la marca de cada
 //  monitor de su EDID y aplica el modo elegido con

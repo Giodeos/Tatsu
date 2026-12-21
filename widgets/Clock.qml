@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Reloj de la barra
+//  Tatsu · Reloj de la barra
 //  Horizontal (por defecto):  09:47 p.m. · Dom 22 Nov
 //  Vertical (barra lateral):  09 / 47 / p.m. / — / Dom / 22
 //  Apilado (diseño C):        09:47 p.m. arriba, Dom 22 Nov abajo

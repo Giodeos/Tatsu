@@ -4,7 +4,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Contenido del calendario
+//  Tatsu · Contenido del calendario
 //  Dos columnas (proporción cercana a 16:9):
 //  · Izquierda: calendario y agenda
 //    - Encabezado "Martes, 01 de diciembre": solo con la barra

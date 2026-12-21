@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Interruptores (4.20d)
+//  Tatsu · Interruptores (4.20d)
 //  Luz nocturna de KDE y Fastfetch en una ventana de kitty.
 //  Gamemode usa services/GamingMode.qml (no pasa por aquí).
 // ============================================================

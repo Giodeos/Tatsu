@@ -3,7 +3,7 @@ import QtQuick.Shapes
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · RyuLevelCurrent — punta del estilo "corriente" (4.27)
+//  Tatsu · RyuLevelCurrent — punta del estilo "corriente" (4.27)
 //  Solo la usa RyuLevelBar. Se coloca en la punta del relleno;
 //  todo se dibuja hacia atrás (x negativa). En vertical se gira
 //  -90°: la estela queda hacia abajo y el orbe hacia arriba.

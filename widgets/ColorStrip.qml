@@ -5,7 +5,7 @@ import QtQuick.Shapes
 import qs.theme
 import qs.services
 
-// Ryu Shell · Franja de color del filtro (selector de fondos)
+// Tatsu · Franja de color del filtro (selector de fondos)
 
 Item {
     id: strip

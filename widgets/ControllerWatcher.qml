@@ -4,7 +4,7 @@ import Quickshell.Io
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Controles y Modo Gaming (5.1 y 4.21b)
+//  Tatsu · Controles y Modo Gaming (5.1 y 4.21b)
 //  Escucha los eventos del sistema (udev) y detecta cualquier
 //  control (ID_INPUT_JOYSTICK). Ignora los virtuales.
 //  Conectar: avisa y, si el control es de Modo Gaming, lo activa.

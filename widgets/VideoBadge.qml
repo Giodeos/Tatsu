@@ -3,7 +3,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Marca discreta para reconocer los videos
+//  Tatsu · Marca discreta para reconocer los videos
 //  Círculo pequeño y translúcido con un triángulo. Cada diseño
 //  lo ubica abajo a la derecha, dentro de su propio recorte.
 // ============================================================

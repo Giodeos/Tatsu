@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Visor y gestor de atajos (estado y datos)
+//  Tatsu · Visor y gestor de atajos (estado y datos)
 //  Se abre con:  qs -p <carpeta> ipc call keybinds toggle   (Super+K)
 //  Todo pasa por scripts/ryu-keyedit, que lee y escribe
 //  kde/keybinds.conf (la única fuente) y lo aplica en KDE.

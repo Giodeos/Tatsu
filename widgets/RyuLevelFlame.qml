@@ -5,7 +5,7 @@ import Quickshell.Io
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · RyuLevelFlame — llama de la punta de RyuLevelBar
+//  Tatsu · RyuLevelFlame — llama de la punta de RyuLevelBar
 //  (estilo "mecha", tarea 4.27). Solo la usa RyuLevelBar.
 //
 //  Capas (todas opacas, nunca transparentes):

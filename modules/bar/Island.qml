@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Cápsula (isla)
+//  Tatsu · Cápsula (isla)
 //  Fondo glass con borde de color que crece con su contenido.
 //  La usan Shima (redonda) y Tama (esquinas 12 px).
 //  Uso:  Island { vertical: …; round: true; MiContenido {} }

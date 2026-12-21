@@ -5,7 +5,7 @@ import qs.services
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Contenido del reproductor (4.12)
+//  Tatsu · Contenido del reproductor (4.12)
 //  Carátula · título y artista · aleatorio, anterior, pausa,
 //  siguiente, repetir · avance con llama · volumen del
 //  reproductor (vertical, a la derecha).

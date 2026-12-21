@@ -4,8 +4,8 @@ import Quickshell.Wayland
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Transición del Modo Gaming (4.21)
-//  Un panal cubre la pantalla con ~/.config/ryu-shell/gaming.png
+//  Tatsu · Transición del Modo Gaming (4.21)
+//  Un panal cubre la pantalla con ~/.config/tatsu/gaming.png
 //  (si no existe, color liso) y muestra Game Mode + botón.
 // ============================================================
 
@@ -20,7 +20,7 @@ Variants {
 
         property real t: 0
         readonly property bool on: GamingMode.transitionOn
-        readonly property string art: "file://" + Quickshell.env("HOME") + "/.config/ryu-shell/gaming.png"
+        readonly property string art: "file://" + Quickshell.env("HOME") + "/.config/tatsu/gaming.png"
         readonly property bool hasArt: probe.status === Image.Ready
 
         visible: anim.running

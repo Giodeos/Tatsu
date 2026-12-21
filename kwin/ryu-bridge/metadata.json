@@ -1,8 +1,8 @@
 {
     "KPlugin": {
         "Id": "ryu-bridge",
-        "Name": "Ryu Shell Bridge",
-        "Description": "Envía a Ryu Shell el escritorio de cada pantalla y sus ventanas",
+        "Name": "Tatsu Bridge",
+        "Description": "Envía a Tatsu el escritorio de cada pantalla y sus ventanas",
         "Authors": [{ "Name": "Giodeos" }],
         "License": "GPL-3.0",
         "Version": "1.0",

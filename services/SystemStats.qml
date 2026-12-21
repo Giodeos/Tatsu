@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Datos del sistema (CPU, GPU, RAM, NVMe)
+//  Tatsu · Datos del sistema (CPU, GPU, RAM, NVMe)
 //  Lee directo de /proc y /sys, sin programas externos.
 //  Solo mide mientras alguien lo usa (users > 0), cada 2 s.
 //  Los sensores se buscan por nombre (k10temp, amdgpu, nvme,

@@ -6,9 +6,9 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Lanzador (estado, apps, favoritas y carpetas)
+//  Tatsu · Lanzador (estado, apps, favoritas y carpetas)
 //  Se abre con:  qs -p <carpeta> ipc call launcher toggle
-//  Recuerda en ~/.local/state/ryu-shell/launcher.json:
+//  Recuerda en ~/.local/state/tatsu/launcher.json:
 //    usage   -> cuántas veces se abrió cada app desde aquí
 //    pinned  -> favoritas marcadas a mano (corazón)
 //    blocked -> apps a las que se les quitó el corazón
@@ -36,7 +36,7 @@ Singleton {
 
     readonly property int maxFavorites: 6
     readonly property var basics: ["org.kde.dolphin", "kitty", "com.opera.opera-gx", "firefox", "org.kde.kate", "systemsettings"]
-    readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/ryu-shell"
+    readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/tatsu"
 
     // ---------- Aplicaciones ----------
     readonly property var apps: [...DesktopEntries.applications.values]

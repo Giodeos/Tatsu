@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Batería del mouse ATTACK SHARK X3 (4.6)
+//  Tatsu · Batería del mouse ATTACK SHARK X3 (4.6)
 //  Corre sistema/mouse-battery/ryu-mouse-battery.py, que solo
 //  ESCUCHA el dongle (nunca le escribe al mouse) y avisa una
 //  línea por cada cambio:

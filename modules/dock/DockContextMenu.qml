@@ -1,5 +1,5 @@
 // ============================================================
-//  Ryu Shell · Menu del clic derecho del dock
+//  Tatsu · Menu del clic derecho del dock
 //  Basado en Modules/bar/Dock/DockContextMenu.qml de ekremx25/quickshell
 //  (licencia MIT, Copyright (c) 2026 ekremx25). Ver THIRD_PARTY.md.
 //  Cambios: textos en espanol con RyuText, colores de Ryu, sin poof.

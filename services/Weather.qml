@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Clima (Open-Meteo, sin clave)
+//  Tatsu · Clima (Open-Meteo, sin clave)
 //  · Descarga el clima actual y el pronóstico de hoy y mañana
 //  · Se actualiza al arrancar, cada 15 min, al abrir el panel
 //    (si pasaron más de 5 min), al volver de suspensión, al

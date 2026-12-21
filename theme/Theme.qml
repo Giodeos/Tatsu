@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Tema central
+//  Tatsu · Tema central
 //  Colores (matugen + respaldo Obsidiana), fuentes, medidas,
 //  radios, espaciado y animaciones. Todo sale de aquí.
 //  Uso:  import qs.theme   →   Theme.primary, Theme.font.ui …
@@ -18,8 +18,8 @@ Singleton {
     id: root
 
     // ---------- Rutas ----------
-    readonly property string colorsPath: Quickshell.env("HOME") + "/.config/ryu-shell/colors.json"
-    readonly property string settingsPath: Quickshell.env("HOME") + "/.config/ryu-shell/settings.json"
+    readonly property string colorsPath: Quickshell.env("HOME") + "/.config/tatsu/colors.json"
+    readonly property string settingsPath: Quickshell.env("HOME") + "/.config/tatsu/settings.json"
     readonly property string defaultsPath: Quickshell.shellDir + "/config/settings.json"
 
     // Ajustes del dock (seccion Dock del panel)
@@ -150,7 +150,7 @@ Singleton {
         try {
             data = JSON.parse(settingsFile.text());
         } catch (e) {
-            console.warn("Ryu Shell: settings.json no se pudo leer; no se guarda.", e);
+            console.warn("Tatsu: settings.json no se pudo leer; no se guarda.", e);
             return false;
         }
         for (const name in changes) {

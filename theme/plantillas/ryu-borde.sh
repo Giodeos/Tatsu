@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ryu Shell · borde de la ventana activa (generado por matugen)
+# Tatsu · borde de la ventana activa (generado por matugen)
 kwriteconfig6 --file kwinrc --group Round-Corners --key ActiveOutlineUsePalette false
 kwriteconfig6 --file kwinrc --group Round-Corners --key ActiveOutlineUseCustom true
 kwriteconfig6 --file kwinrc --group Round-Corners --key OutlineColor '{{colors.primary.default.hex}}'

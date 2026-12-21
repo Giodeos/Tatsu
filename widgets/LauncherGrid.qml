@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Lanzador · Cuadrícula
+//  Tatsu · Lanzador · Cuadrícula
 //  4×4 fijo, fichas «escama», apps y carpetas juntas, sin marco.
 //  Escribir busca. Flechas mueven; la rueda del mouse baja o sube
 //  filas; la línea fina del costado muestra dónde estás.

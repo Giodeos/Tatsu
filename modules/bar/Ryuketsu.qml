@@ -7,7 +7,7 @@ import qs.services
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Diseño Ryūketsu (por defecto)
+//  Tatsu · Diseño Ryūketsu (por defecto)
 //  Una capa del tamaño de la pantalla que dibuja el marco:
 //  la barra en el borde elegido y bordes finos en los otros
 //  tres, con esquinas internas curvas y borde de color.

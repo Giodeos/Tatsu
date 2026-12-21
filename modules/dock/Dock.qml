@@ -1,5 +1,5 @@
 // ============================================================
-//  Ryu Shell · Dock
+//  Tatsu · Dock
 //  Basado en Modules/bar/Dock/Dock.qml de ekremx25/quickshell
 //  (licencia MIT, Copyright (c) 2026 ekremx25). Ver THIRD_PARTY.md.
 //  Cambios: ventanas desde KWin (Overview), ajustes de Ryu,

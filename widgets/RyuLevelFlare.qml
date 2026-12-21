@@ -3,7 +3,7 @@ import QtQuick.Shapes
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · RyuLevelFlare — punta del estilo "destello" (4.27)
+//  Tatsu · RyuLevelFlare — punta del estilo "destello" (4.27)
 //  Solo la usa RyuLevelBar. Se coloca en la punta del relleno;
 //  todo se dibuja hacia atrás (x negativa). En vertical se gira
 //  -90°: el haz queda hacia abajo y el destello hacia arriba.

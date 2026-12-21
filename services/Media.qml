@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Services.Mpris
 
 // ============================================================
-//  Ryu Shell · Reproductor de música (4.12) · estado
+//  Tatsu · Reproductor de música (4.12) · estado
 //  Controla solo a Spotify (MPRIS): los videos y otras apps no
 //  aparecen en el reproductor.
 //  Abrir Spotify: lo lanza (Flatpak). La regla de ventana de

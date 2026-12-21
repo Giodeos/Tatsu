@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Overview para los diseños flotantes Nagare/Shima/Tama
+//  Tatsu · Overview para los diseños flotantes Nagare/Shima/Tama
 //  Panel flotante separado de la barra, con borde completo.
 //  Reutiliza OverviewPage (teclado, selección, arrastre).
 //  Posición: centrado arriba (barra arriba, izquierda o

@@ -6,7 +6,7 @@ import qs.theme
 import qs.services
 import qs.widgets
 
-// Rueda de ajustes de Ryu Shell (Ryu 4.20k)
+// Rueda de ajustes de Tatsu (Ryu 4.20k)
 // Giro continuo + hexágono central que se expande con los controles.
 PanelWindow {
     id: win

@@ -3,7 +3,7 @@ import Quickshell
 import qs.theme
 import qs.services
 
-// Boton de configuracion de Ryu Shell para el dock (4.18).
+// Boton de configuracion de Tatsu para el dock (4.18).
 // No es una app: abre y cierra el panel de configuracion (4.20), igual que el logo de la barra.
 Item {
     id: btn

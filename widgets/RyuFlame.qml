@@ -4,7 +4,7 @@ import Quickshell.Io
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Llama del motivo Ryu que flamea (4.6)
+//  Tatsu · Llama del motivo Ryu que flamea (4.6)
 //  Usa assets/workspaces/ryu-flame.svg (la misma de los
 //  escritorios): rellena (filled) o solo la silueta exterior.
 //

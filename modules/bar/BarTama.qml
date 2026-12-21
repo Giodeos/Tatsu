@@ -3,7 +3,7 @@ import qs.theme
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Diseño Tama
+//  Tatsu · Diseño Tama
 //  Como la barra contraída de ML4W: una sola cápsula centrada
 //  en el borde que solo ocupa lo que necesita, con aire a los
 //  lados del reloj (escritorios · reloj · sistema).

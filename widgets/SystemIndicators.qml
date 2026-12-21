@@ -6,7 +6,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Indicadores del sistema
+//  Tatsu · Indicadores del sistema
 //  [Bandeja · Campana] · Pulso · Volumen · Bluetooth · Red ·
 //  [Mouse] · Logo
 //  Fila en barras horizontales, columna en las verticales.
@@ -45,7 +45,7 @@ import qs.services
 //    Volumen    rueda → sube/baja 5 %   ·  clic → silencio
 //    Bluetooth  clic  → ajustes de Bluetooth de KDE
 //    Red        clic  → ajustes de red de KDE
-//  Logo: clic → Ajustes de Ryu Shell
+//  Logo: clic → Ajustes de Tatsu
 // ============================================================
 
 Grid {
@@ -511,7 +511,7 @@ Grid {
         }
     }
 
-    // Logo de Ryu Shell (tal cual, con su círculo)
+    // Logo de Tatsu (tal cual, con su círculo)
     Item {
         id: logo
         width: root.boxSize

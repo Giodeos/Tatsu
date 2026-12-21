@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ryu Shell · aplica un fondo de Wallpaper Engine con Waywallen.
+# Tatsu · aplica un fondo de Wallpaper Engine con Waywallen.
 # Uso: ryu-we-aplicar.sh VISTA_PREVIA [GUION_PLASMA]
 #   VISTA_PREVIA: ruta de la vista previa del fondo (su carpeta tiene project.json)
 #   GUION_PLASMA: si no está vacío, se ejecuta primero para poner el plugin de
@@ -9,7 +9,7 @@ dir=${1%/*}
 pj="$dir/project.json"
 bus=org.waywallen.waywallen.Daemon
 
-aviso() { notify-send 'Ryu Shell' "$1" 2>/dev/null; }
+aviso() { notify-send 'Tatsu' "$1" 2>/dev/null; }
 
 # Archivo principal: scene.pkg si existe; si no, el que diga project.json (video, web)
 buscar() {
@@ -60,7 +60,7 @@ if [ -n "$2" ]; then
     sleep 1.2
 fi
 
-log="${XDG_CACHE_HOME:-$HOME/.cache}/ryu-shell/we-error.log"
+log="${XDG_CACHE_HOME:-$HOME/.cache}/tatsu/we-error.log"
 mkdir -p "${log%/*}"
 if ! err=$(busctl --user call "$bus" /org/waywallen/waywallen/Daemon \
     org.waywallen.waywallen.Daemon1 ApplyByFilePath s "$target" 2>&1); then

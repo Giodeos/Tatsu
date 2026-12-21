@@ -4,7 +4,7 @@ import Quickshell.Wayland
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Panel desplegable al pasar el mouse
+//  Tatsu · Panel desplegable al pasar el mouse
 //  (diseños flotantes Nagare, Shima, Tama)
 //  Es una CAPA de la shell transparente que ocupa el espacio
 //  libre de la pantalla (KDE le descuenta la barra). Así su

@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Interruptor (4.21b)
+//  Tatsu · Interruptor (4.21b)
 //  No cambia solo: quien lo usa decide "checked" al recibir
 //  "toggled". Teclado: Enter o Espacio.
 // ============================================================

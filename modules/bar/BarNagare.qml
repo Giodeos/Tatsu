@@ -3,7 +3,7 @@ import qs.theme
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Diseño Nagare
+//  Tatsu · Diseño Nagare
 //  Como RyuBar: una sola barra flotante de borde a borde.
 //  Inicio (workspaces) | centro (reloj) | final (sistema).
 //  Horizontal arriba/abajo o vertical izquierda/derecha.

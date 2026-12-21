@@ -5,7 +5,7 @@ import qs.services
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Barra de una pantalla
+//  Tatsu · Barra de una pantalla
 //  Carga el diseño elegido en settings.json (bar.design):
 //    "ryuketsu"    → Ryūketsu (por defecto)
 //    "nagare"    → Nagare

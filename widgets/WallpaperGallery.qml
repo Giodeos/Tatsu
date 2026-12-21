@@ -6,7 +6,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Diseño A · Galería
+//  Tatsu · Diseño A · Galería
 //  Una imagen grande y ancha en el centro; las demás a los
 //  lados, verticales, giradas en perspectiva 3D (carrusel).
 // ============================================================

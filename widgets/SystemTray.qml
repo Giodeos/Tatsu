@@ -6,7 +6,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Bandeja del sistema (cajón plegable)
+//  Tatsu · Bandeja del sistema (cajón plegable)
 //  En reposo solo se ve la flecha; al pasar el mouse se
 //  despliegan las apps (colores originales) hacia el lado
 //  contrario a los indicadores. Se recoge ≈350 ms después de

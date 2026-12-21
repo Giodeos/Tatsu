@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Hexágono del lanzador (app, carpeta o rama)
+//  Tatsu · Hexágono del lanzador (app, carpeta o rama)
 // ============================================================
 
 Item {

@@ -1,7 +1,7 @@
 import QtQuick
 import qs.theme
 
-// Texto unico de Ryu Shell.
+// Texto unico de Tatsu.
 // Aqui vive lo comun a todos los textos: familia, tamano, grosor, cursiva
 // y espaciado. Los ajustes de la seccion Textos (Theme.font.text*) se
 // aplican aqui, encima de lo que fija cada widget.

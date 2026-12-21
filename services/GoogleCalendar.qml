@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Google Calendar (solo lectura)
+//  Tatsu · Google Calendar (solo lectura)
 //  · Descarga el iCal con la "dirección secreta" guardada en
 //    ~/.config/ryu/gcal.url (la URL nunca pasa por el código
 //    de lectura; al guardarla se pasa como argumento)

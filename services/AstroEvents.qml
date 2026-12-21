@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Eventos astronómicos
+//  Tatsu · Eventos astronómicos
 //  · USNO (aa.usno.navy.mil, sin clave): fases de la Luna,
 //    equinoccios, solsticios, perihelio, afelio y eclipses
 //    solares del año actual y el siguiente

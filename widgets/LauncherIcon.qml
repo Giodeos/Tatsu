@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 
 // ============================================================
-//  Ryu Shell · Ícono del estilo del lanzador
+//  Tatsu · Ícono del estilo del lanzador
 //    "rings" → centro y seis puntos hexagonales
 //    "grid"  → cuatro cuadritos
 //    "wheel" → un hexágono

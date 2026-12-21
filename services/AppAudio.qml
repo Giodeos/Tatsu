@@ -7,7 +7,7 @@ import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 
 // ============================================================
-//  Ryu Shell · Audio por aplicación
+//  Tatsu · Audio por aplicación
 //  "apps" = aplicaciones que están sonando ahora (estado
 //  "running" en PipeWire). Se consulta cada 1 s con pw-dump,
 //  solo mientras el aviso o la pestaña Sonido están a la vista

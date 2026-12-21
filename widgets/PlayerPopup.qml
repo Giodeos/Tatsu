@@ -5,7 +5,7 @@ import qs.theme
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Reproductor (diseños flotantes Nagare, Shima, Tama) (4.12)
+//  Tatsu · Reproductor (diseños flotantes Nagare, Shima, Tama) (4.12)
 //  Dos capas:
 //    · franja invisible en el borde, al centro, que lo abre
 //    · panel flotante que se forma con hexágonos

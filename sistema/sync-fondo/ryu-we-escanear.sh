@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ryu Shell · lee las carpetas marcadas del selector de fondos.
+# Tatsu · lee las carpetas marcadas del selector de fondos.
 # Uso: ryu-we-escanear.sh CARPETA...
 # Salida (una línea por fondo):
 #   W<TAB>ruta de la vista previa<TAB>título   → fondo de Wallpaper Engine

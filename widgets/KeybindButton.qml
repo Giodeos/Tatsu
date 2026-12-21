@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 import qs.services
 
-// Ryu Shell · Botón redondeado del gestor de atajos
+// Tatsu · Botón redondeado del gestor de atajos
 Rectangle {
     id: root
 

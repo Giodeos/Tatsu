@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Explorador de carpetas (árbol)
+//  Tatsu · Explorador de carpetas (árbol)
 //  Propio del selector: sin ventanas externas.
 //  Teclado: ↑↓ mover · → abrir · ← cerrar · Enter agregar · Esc cancelar
 // ============================================================

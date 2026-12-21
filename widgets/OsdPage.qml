@@ -4,7 +4,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Contenido del aviso en pantalla (OSD)
+//  Tatsu · Contenido del aviso en pantalla (OSD)
 //  Tres barras verticales juntas:
 //    Volumen (primary) · Micrófono (secondary) · Brillo (tertiary)
 //  La que cambió se ve completa; las otras, atenuadas.

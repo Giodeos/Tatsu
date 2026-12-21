@@ -1,6 +1,6 @@
 [Unit]
-Description=Ryu Shell - sincronizar colores con el fondo (matugen)
+Description=Tatsu - sincronizar colores con el fondo (matugen)
 
 [Service]
 Type=oneshot
-ExecStart=%h/RyuShell/sistema/sync-fondo/ryu-sync-fondo.sh
+ExecStart=%h/Tatsu/sistema/sync-fondo/ryu-sync-fondo.sh

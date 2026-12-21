@@ -1,6 +1,6 @@
 # Batería del mouse ATTACK SHARK X3 (Ryu 4.6)
 
-Ryu Shell lee la batería del mouse **solo escuchando** el dongle 2.4G
+Tatsu lee la batería del mouse **solo escuchando** el dongle 2.4G
 (`1d57:fa60`, interfaz del fabricante `in02`). Nunca le escribe nada al
 mouse: las escrituras HID a ciegas lo desconfiguraron una vez.
 
@@ -9,7 +9,7 @@ mouse: las escrituras HID a ciegas lo desconfiguraron una vez.
 Sin esta regla, la pestaña Sistema mostrará «SIN PERMISO».
 
 ```fish
-sudo cp ~/RyuShell/sistema/mouse-battery/70-ryu-mouse-battery.rules /etc/udev/rules.d/
+sudo cp ~/Tatsu/sistema/mouse-battery/70-ryu-mouse-battery.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules; and sudo udevadm trigger --subsystem-match=hidraw
 ```
 
@@ -20,7 +20,7 @@ leer lo que se teclea).
 ## Comprobar
 
 ```fish
-python3 ~/RyuShell/sistema/mouse-battery/ryu-mouse-battery.py
+python3 ~/Tatsu/sistema/mouse-battery/ryu-mouse-battery.py
 ```
 
 Debe mostrar `level 100 0` (nivel y si está cargando). Con el cable
@@ -36,7 +36,7 @@ Cada ~2 s, el reporte `03 VV 40 ST NN`:
 - Las tramas `03 VV 01 00 00` son cortes del enlace y se ignoran.
 
 Con el cable conectado, el mouse pasa a modo cableado (`1d57:fa61`) y el
-dongle se calla: Ryu Shell lo muestra como «cargando».
+dongle se calla: Tatsu lo muestra como «cargando».
 
 ## Archivos
 

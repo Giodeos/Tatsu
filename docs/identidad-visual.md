@@ -1,8 +1,8 @@
-# Ryu Shell · Identidad visual (aprobada 2026-11-22)
+# Tatsu · Identidad visual (aprobada 2026-11-22)
 
 ## Color
 - Paleta dinámica con matugen 4.2, esquema por defecto **vibrant**, siempre modo oscuro. Opciones: tonal-spot, expressive, fidelity, content.
-- Matugen genera `~/.config/ryu-shell/colors.json`; la shell lo vigila y anima el cambio (400 ms).
+- Matugen genera `~/.config/tatsu/colors.json`; la shell lo vigila y anima el cambio (400 ms).
 - Paleta de respaldo "Obsidiana" (violeta #C77DFF / cian #22D3EE) si matugen falla.
 - Contraste garantizado: el texto se corrige si el wallpaper es muy claro.
 - Barra: fondo oscuro translúcido teñido con primary al 30 % (ajustable); borde e íconos del sistema en primary/secondary.

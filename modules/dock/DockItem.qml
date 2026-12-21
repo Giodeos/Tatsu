@@ -1,5 +1,5 @@
 // ============================================================
-//  Ryu Shell · Icono del dock
+//  Tatsu · Icono del dock
 //  Basado en Modules/bar/Dock/DockItem.qml de ekremx25/quickshell
 //  (licencia MIT, Copyright (c) 2026 ekremx25). Ver THIRD_PARTY.md.
 //  Cambios: colores matugen de Ryu, ventanas de KWin, app minimizada

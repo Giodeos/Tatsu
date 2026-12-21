@@ -5,7 +5,7 @@ import qs.services
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Botón del lanzador en la barra
+//  Tatsu · Botón del lanzador en la barra
 //  Va antes de los escritorios. Su ícono cambia según el
 //  estilo activo del lanzador.
 //  Clic = abrir / cerrar el lanzador.

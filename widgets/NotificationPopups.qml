@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Globos de notificación (diseños flotantes Nagare, Shima, Tama)
+//  Tatsu · Globos de notificación (diseños flotantes Nagare, Shima, Tama)
 //  Capa transparente que ocupa el espacio libre de la pantalla
 //  (KDE le descuenta la barra), igual que HoverPopup: su borde
 //  del lado de la barra ES el borde de la barra, así que nunca

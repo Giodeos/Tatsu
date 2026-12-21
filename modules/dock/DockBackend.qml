@@ -1,11 +1,11 @@
 // ============================================================
-//  Ryu Shell · Dock · Datos y acciones
+//  Tatsu · Dock · Datos y acciones
 //  Adaptado de ekremx25/quickshell (MIT, Copyright (c) 2026 ekremx25):
 //  Modules/bar/Dock/DockBackend.qml y DockDataService.qml.
 //  Cambios: las ventanas vienen de KWin (Overview.windows, con el
 //  script sistema/kwin/ryu-ventanas.js en modo vivo) en lugar de
 //  Hyprland; las apps salen de DesktopEntries; las fijadas se
-//  guardan en ~/.local/state/ryu-shell/dock.json.
+//  guardan en ~/.local/state/tatsu/dock.json.
 // ============================================================
 import QtQuick
 import Quickshell
@@ -35,7 +35,7 @@ Item {
 
     property string lastSig: ""
 
-    readonly property string stateFile: Quickshell.env("HOME") + "/.local/state/ryu-shell/dock.json"
+    readonly property string stateFile: Quickshell.env("HOME") + "/.local/state/tatsu/dock.json"
     readonly property string scriptPath: Quickshell.shellDir + "/sistema/kwin/ryu-ventanas.js"
     readonly property string kwin: "busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting "
     readonly property var defaultPinned: ["org.kde.dolphin", "kitty", "com.opera.opera-gx", "firefox", "org.kde.kate", "systemsettings"]

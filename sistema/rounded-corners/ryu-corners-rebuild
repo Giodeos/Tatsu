@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ryu Shell · Recompila Rounded Corners cuando se actualiza KWin
+# Tatsu · Recompila Rounded Corners cuando se actualiza KWin
 set -e
 
 SRC=/opt/KDE-Rounded-Corners

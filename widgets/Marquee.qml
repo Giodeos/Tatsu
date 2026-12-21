@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Texto que se desliza si no cabe
+//  Tatsu · Texto que se desliza si no cabe
 //  · Solo se mueve si active es true, el texto es más largo
 //    que el espacio y es visible
 //  · Pausa, se desliza hasta el final, pausa y vuelve

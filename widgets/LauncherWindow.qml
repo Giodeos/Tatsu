@@ -8,7 +8,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Lanzador · Rueda «Constelación del dragón»
+//  Tatsu · Lanzador · Rueda «Constelación del dragón»
 //  Solo el fondo, oscurecido. Mouse: señalar despliega, clic
 //  abre, la rueda del mouse gira. Teclado: escribir busca,
 //  ← → mueven, ↑ entra en la rama, ↓ vuelve, Enter abre, Esc.

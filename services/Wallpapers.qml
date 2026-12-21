@@ -7,10 +7,10 @@ import Quickshell.Io
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Fondos de pantalla (estado y acciones)
+//  Tatsu · Fondos de pantalla (estado y acciones)
 //  Se abre con:  qs -p <carpeta> ipc call wallpaper toggle
 //  Sin rutas fijas: las carpetas las agrega el usuario y se
-//  recuerdan en ~/.local/state/ryu-shell/
+//  recuerdan en ~/.local/state/tatsu/
 //    sources  -> carpetas agregadas (una ruta por línea)
 //    folders  -> carpetas marcadas
 //    shuffle  -> 1 si el azar está activo
@@ -99,8 +99,8 @@ Singleton {
         return t % 60 === 0 ? m + " min" : m + " min " + (t % 60) + " s";
     }
 
-    readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/ryu-shell"
-    readonly property string cacheDir: Quickshell.env("HOME") + "/.cache/ryu-shell"
+    readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/tatsu"
+    readonly property string cacheDir: Quickshell.env("HOME") + "/.cache/tatsu"
 
     // Familias de color para las franjas
     readonly property var families: [
@@ -280,7 +280,7 @@ Singleton {
     }
 
     // ---------- Miniaturas ----------
-    // Se generan una sola vez en ~/.cache/ryu-shell/thumbs/ (se rehacen si la
+    // Se generan una sola vez en ~/.cache/tatsu/thumbs/ (se rehacen si la
     // imagen cambia). Mientras no estén, o sin vipsthumbnail, se usa la original.
 
     property var thumbs: ({})           // ruta original -> ruta de su miniatura
@@ -665,7 +665,7 @@ Singleton {
             root.queued = path;
             return;
         }
-        const remember = "mkdir -p \"$HOME/.local/state/ryu-shell\"; printf '%s' \"$1\" > \"$HOME/.local/state/ryu-shell/wallpaper\"; ";
+        const remember = "mkdir -p \"$HOME/.local/state/tatsu\"; printf '%s' \"$1\" > \"$HOME/.local/state/tatsu/wallpaper\"; ";
         const weTool = Quickshell.shellDir + "/sistema/sync-fondo/ryu-we-aplicar.sh";
         setter.command = root.isWe(path)
             // Wallpaper Engine: lo dibuja Waywallen (el plugin de Plasma se pone solo la primera vez)
@@ -680,7 +680,7 @@ Singleton {
                 + "mkdir -p \"${3%/*}\"; sh -c \"$4\" sh \"$1\" \"$3\" >/dev/null; "
                 + "[ -s \"$3\" ] && plasma-apply-wallpaperimage \"$3\" >/dev/null && sleep 0.5; "
                 + "qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \"$2\" >/dev/null; "
-                + "else notify-send 'Ryu Shell' 'Para fondos de video instala el complemento Smart Video Wallpaper Reborn'; fi",
+                + "else notify-send 'Tatsu' 'Para fondos de video instala el complemento Smart Video Wallpaper Reborn'; fi",
                 "sh", path, root.videoScript(path), root.thumbPath(path), root.makeOne]
             : ["sh", "-c", remember + "plasma-apply-wallpaperimage \"$1\" >/dev/null", "sh", path];
         root.weActive = root.isWe(path);
@@ -741,7 +741,7 @@ Singleton {
             onStreamFinished: {
                 const found = text.split("\n").filter(line => line !== "");
                 if (found.length > 0) root.addSources(found);
-                else Quickshell.execDetached(["notify-send", "Ryu Shell",
+                else Quickshell.execDetached(["notify-send", "Tatsu",
                     "No encontré fondos de Wallpaper Engine en Steam. Agrega su carpeta con el botón +."]);
             }
         }
@@ -840,7 +840,7 @@ Singleton {
     // Rotación desde el teclado, con aviso
     function rotationKey() {
         root.toggleRotation();
-        Quickshell.execDetached(["notify-send", "Ryu Shell", root.rotating
+        Quickshell.execDetached(["notify-send", "Tatsu", root.rotating
             ? "Rotación de fondos encendida · cada " + root.intervalLabel
             : "Rotación de fondos apagada"]);
     }

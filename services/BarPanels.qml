@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Paneles de la barra abiertos con el teclado
+//  Tatsu · Paneles de la barra abiertos con el teclado
 //  qs -p <carpeta> ipc call panel system|sound|bluetooth|network|tray|calendar|bar
 //  El mismo comando abre y cierra. Sale en el monitor del mouse.
 // ============================================================

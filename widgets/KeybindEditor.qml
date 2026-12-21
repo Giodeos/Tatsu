@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Tarjeta para crear o editar un atajo
+//  Tatsu · Tarjeta para crear o editar un atajo
 //  Tecla (clic para capturar), tipo, acción, título,
 //  descripción y grupo. Guarda con scripts/ryu-keyedit.
 // ============================================================
@@ -387,7 +387,7 @@ FocusScope {
             }
 
             Repeater {
-                model: [{ id: "ryu", label: "Ryu Shell" }, { id: "kwin", label: "Ventanas (KDE)" },
+                model: [{ id: "ryu", label: "Tatsu" }, { id: "kwin", label: "Ventanas (KDE)" },
                 { id: "app", label: "Aplicación" }, { id: "cmd", label: "Comando" }]
 
                 delegate: KeybindButton {

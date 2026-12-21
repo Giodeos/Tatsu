@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ryu Shell · paso OPCIONAL del instalador: elegir e instalar un tema de GRUB (tarea 4.33).
+"""Tatsu · paso OPCIONAL del instalador: elegir e instalar un tema de GRUB (tarea 4.33).
 
 Por defecto SOLO SIMULA (no cambia nada del sistema). Para aplicar de verdad: --aplicar.
 
@@ -179,7 +179,7 @@ def main():
         return restaurar()
     aplicar = a.aplicar and not a.simular
 
-    print("\n=== GRUB de Ryu Shell · paso opcional ===")
+    print("\n=== GRUB de Tatsu · paso opcional ===")
     print("Modo:", "APLICAR (cambia el sistema)" if aplicar else "SIMULACIÓN (no cambia nada)")
 
     cfg_actual = ruta_cfg()

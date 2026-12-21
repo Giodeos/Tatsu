@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Capa de hexágonos (formación de paneles)
+//  Tatsu · Capa de hexágonos (formación de paneles)
 //  form: 0 = nada · 1 = formado.
 //  La onda brota desde (ox, oy); detrás se forma el panel y
 //  los hexágonos se desvanecen. Al bajar form, se deshace al

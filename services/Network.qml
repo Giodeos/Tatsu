@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Estado de la red (NetworkManager)
+//  Tatsu · Estado de la red (NetworkManager)
 //  Cable y Wi-Fi: conectado o no, nombre de la conexión y si
 //  el Wi-Fi está encendido. Usa nmcli, que ya trae KDE.
 //  No consulta a cada rato: "nmcli monitor" avisa cuando algo

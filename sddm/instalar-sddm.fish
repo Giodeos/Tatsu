@@ -1,12 +1,12 @@
 #!/usr/bin/env fish
-# Ryu Shell · instalador de SDDM (inicio de sesión)
+# Tatsu · instalador de SDDM (inicio de sesión)
 # Temas basados en sddm-astronaut-theme de Keyitdev (GPL-3.0-or-later).
 # Uso: fish instalar-sddm.fish
 
 set aqui (dirname (realpath (status filename)))
-set fondos_dir ~/RyuShell/fondos
+set fondos_dir ~/Tatsu/fondos
 
-echo "== Ryu Shell · SDDM =="
+echo "== Tatsu · SDDM =="
 
 # 1. Dependencias
 echo "-- Instalando dependencias..."

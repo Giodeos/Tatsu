@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Aviso en pantalla (diseños flotantes Nagare, Shima, Tama)
+//  Tatsu · Aviso en pantalla (diseños flotantes Nagare, Shima, Tama)
 //  Capa transparente que ocupa el espacio libre de la pantalla
 //  (KDE le descuenta la barra), como los globos de notificación.
 //  Lateral y centrado en alto, separado bar.gap del borde:

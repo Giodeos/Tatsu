@@ -5,9 +5,9 @@ input_path = '~/.config/matugen/templates/ryu.colors'
 output_path = '~/.local/share/color-schemes/Ryu.colors'
 # post_hook = 'plasma-apply-colorscheme BreezeDark; plasma-apply-colorscheme Ryu'
 
-[templates.ryu-shell]
-input_path = '~/RyuShell/theme/ryu-colors.json'
-output_path = '~/.config/ryu-shell/colors.json'
+[templates.tatsu]
+input_path = '~/Tatsu/theme/ryu-colors.json'
+output_path = '~/.config/tatsu/colors.json'
 
 [templates.ryu-kitty]
 input_path = '~/.config/matugen/templates/ryu-kitty.conf'
@@ -16,8 +16,8 @@ post_hook = 'pkill -USR1 -x kitty || true'
 
 [templates.ryu-borde]
 input_path = '~/.config/matugen/templates/ryu-borde.sh'
-output_path = '~/.config/ryu-shell/borde.sh'
-post_hook = 'sh ~/.config/ryu-shell/borde.sh'
+output_path = '~/.config/tatsu/borde.sh'
+post_hook = 'sh ~/.config/tatsu/borde.sh'
 
 [templates.ryu-gtk3]
 input_path = '~/.config/matugen/templates/ryu-gtk.css'

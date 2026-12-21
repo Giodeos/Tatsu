@@ -7,7 +7,7 @@ import qs.services
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · Panel de ajustes (4.20)
+//  Tatsu · Panel de ajustes (4.20)
 //  No tapa la barra: los cambios se ven en vivo en ella.
 //  Se cierra con Esc, con la ✕ o con clic afuera.
 //
@@ -105,7 +105,7 @@ PanelWindow {
         return 0xF0493;
     }
 
-    readonly property string repo: "https://github.com/Giodeos/RyuShell"
+    readonly property string repo: "https://github.com/Giodeos/Tatsu"
 
     // ---------- Teclado ----------
     // true cuando el foco está (o estuvo por última vez) en un control del contenido;
@@ -846,7 +846,7 @@ PanelWindow {
                             SettingsDropdown {
                                 title: "Fuente"
                                 current: SettingsPanel.textMode
-                                options: [{ id: "ryu", label: "Ryu Shell" }, { id: "kde", label: "Seguir a KDE" }]
+                                options: [{ id: "ryu", label: "Tatsu" }, { id: "kde", label: "Seguir a KDE" }]
                                 onPicked: id => SettingsPanel.stage("fonts.mode", id)
                             }
                             SettingsDropdown {
@@ -1242,7 +1242,7 @@ PanelWindow {
                         RyuText {
                             width: parent.width
                             wrapMode: Text.WordWrap
-                            text: "Logo de Ryu Shell al final del dock que abre este panel."
+                            text: "Logo de Tatsu al final del dock que abre este panel."
                             color: Theme.surfaceVariantText
                             size: Theme.font.sm
                         }
@@ -1856,7 +1856,7 @@ PanelWindow {
                             width: parent.width
                             wrapMode: Text.WrapAnywhere
                             lineHeight: 1.3
-                            text: "Repositorio de Ryu Shell:\n" + root.repo
+                            text: "Repositorio de Tatsu:\n" + root.repo
                             color: Theme.primary
                             size: Theme.font.md
 

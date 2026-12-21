@@ -4,7 +4,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Tarjeta del clima (arriba de la columna derecha
+//  Tatsu · Tarjeta del clima (arriba de la columna derecha
 //  del calendario)
 //  · Fila de arriba: ícono animado, temperatura, columna de
 //    texto (estado, mañana, pronóstico) centrada con el ícono,

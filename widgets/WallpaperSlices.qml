@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Diseño D · Rodajas
+//  Tatsu · Diseño D · Rodajas
 //  Franjas inclinadas de borde a borde. La seleccionada se
 //  ensancha y queda de frente; las demás, angostas y en
 //  perspectiva 3D hacia adentro (como la Galería): el borde de

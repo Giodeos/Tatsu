@@ -8,7 +8,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Rueda del dragón (menú de apagado)
+//  Tatsu · Rueda del dragón (menú de apagado)
 //  Pantalla completa sobre el fondo. Los botones brotan en
 //  espiral desde el logo; al cerrar, al revés.
 //  Mouse, flechas + Enter, Esc o clic fuera para cancelar.

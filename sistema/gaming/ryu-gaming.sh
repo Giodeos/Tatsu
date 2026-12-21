@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-#  Ryu Shell · Modo Gaming (4.21): ajustes del sistema
+#  Tatsu · Modo Gaming (4.21): ajustes del sistema
 #  Uso: ryu-gaming.sh on | off
 #  El estado anterior se guarda en memoria (XDG_RUNTIME_DIR),
 #  no en el disco, y desaparece al reiniciar.
@@ -50,7 +50,7 @@ encender() {
     done
 
     # Sin suspensión ni apagado de pantalla
-    setsid systemd-inhibit --what=idle:sleep --who="Ryu Shell" \
+    setsid systemd-inhibit --what=idle:sleep --who="Tatsu" \
         --why="Modo Gaming" sleep infinity </dev/null >/dev/null 2>&1 &
     inhibidor=$!
 

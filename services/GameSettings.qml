@@ -5,8 +5,8 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Ajustes del Modo Gaming (4.21b)
-//  Se guardan al instante en ~/.local/state/ryu-shell/gaming.json
+//  Tatsu · Ajustes del Modo Gaming (4.21b)
+//  Se guardan al instante en ~/.local/state/tatsu/gaming.json
 //    launcher    -> "steam", "heroic", "heronite" o "none"
 //    asked       -> ya se preguntó el lanzador por defecto
 //    waitMinutes -> espera tras salir a mano
@@ -23,7 +23,7 @@ Singleton {
     property var installed: []          // lanzadores instalados
 
     readonly property var waitOptions: [5, 10, 15, 20, 25, 30]
-    readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/ryu-shell"
+    readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/tatsu"
 
     function isInstalled(id) {
         return root.installed.indexOf(id) >= 0;

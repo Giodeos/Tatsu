@@ -8,7 +8,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Ajustes (estado del panel)
+//  Tatsu · Ajustes (estado del panel)
 //  Se abre con el logo de la barra, con el engranaje del
 //  selector de fondos o con:
 //    qs -p <carpeta> ipc call settings toggle

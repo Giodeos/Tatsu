@@ -4,7 +4,7 @@ import Quickshell.Bluetooth
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Pestaña "Bluetooth" del menú
+//  Tatsu · Pestaña "Bluetooth" del menú
 //  Interruptor · Conectados (✕ desconectar, batería si hay)
 //  Emparejados (Conectar) · Encontrados al buscar (Emparejar)
 //  Buscar / Detener · Ajustes de Bluetooth de KDE.

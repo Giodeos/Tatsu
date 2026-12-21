@@ -8,7 +8,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Globo de notificación (4.17)
+//  Tatsu · Globo de notificación (4.17)
 //  framed: true  → diseños flotantes (Nagare, Shima, Tama): fondo y borde
 //                  propios; se forma con hexágonos desde la
 //                  esquina de arriba a la derecha y se deshace

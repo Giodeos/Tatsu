@@ -1,4 +1,4 @@
-// Ryu Shell · Mostrar u ocultar la ventana de Spotify
+// Tatsu · Mostrar u ocultar la ventana de Spotify
 // Se carga en KWin solo un instante (lo hace services/Media.qml):
 //   · minimizada → la trae al escritorio actual y la activa
 //   · a la vista → la minimiza

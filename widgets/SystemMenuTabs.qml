@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Pestañas del menú del sistema (Ryūketsu)
+//  Tatsu · Pestañas del menú del sistema (Ryūketsu)
 //  Sistema · Sonido · Bluetooth · Red
 //  Van del color de la barra; solo se sombrea la pestaña
 //  seleccionada y la que tiene el mouse encima.

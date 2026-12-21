@@ -3,7 +3,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Ícono de un escritorio
+//  Tatsu · Ícono de un escritorio
 //  Motivo (settings.json → appearance.motif):
 //  · "ryu" (por defecto): activo = cabeza del dragón;
 //    detrás con ventanas = escama hexagonal, detrás vacío =

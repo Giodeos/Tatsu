@@ -4,7 +4,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Panel del sistema (diseños flotantes Nagare, Shima, Tama)
+//  Tatsu · Panel del sistema (diseños flotantes Nagare, Shima, Tama)
 //  Muestra SOLO el contenido del ícono señalado (sin
 //  pestañas): Sistema, Sonido, Bluetooth o Red. Al pasar a
 //  otro ícono, el panel se vuelve a armar con hexágonos con

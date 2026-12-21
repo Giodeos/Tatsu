@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Historial de notificaciones (campana)
+//  Tatsu · Historial de notificaciones (campana)
 //  · Encabezado: "Notificaciones" + botón No molestar.
 //  · Lista: las últimas 8 (× en cada fila la quita).
 //  · Pie: "Borrar todo".

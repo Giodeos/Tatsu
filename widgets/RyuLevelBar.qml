@@ -3,7 +3,7 @@ import qs.theme
 import qs.widgets
 
 // ============================================================
-//  Ryu Shell · RyuLevelBar — ÚNICA barra de nivel de todo el shell
+//  Tatsu · RyuLevelBar — ÚNICA barra de nivel de todo el shell
 //  Volumen, micrófono, brillo, reproductor, batería, etc.
 //  Cualquier barra nueva usa este componente. No se dibujan
 //  barras en otro sitio.

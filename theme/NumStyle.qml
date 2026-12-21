@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 
 // ============================================================
-//  Ryu Shell · NumStyle — estilo único de los números
+//  Tatsu · NumStyle — estilo único de los números
 //  (porcentajes, tiempos y datos). Siempre en la fuente de
 //  números (Outfit, la del reloj).
 //

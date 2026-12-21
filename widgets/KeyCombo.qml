@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.theme
 
-// Ryu Shell · Combinación de teclas 3D unidas con +
+// Tatsu · Combinación de teclas 3D unidas con +
 //   keys = "Super+Shift+Q"   mul = tamaño   lit = resaltada
 //   step = teclas pulsadas en la animación del detalle (-1 = sin animación)
 Row {

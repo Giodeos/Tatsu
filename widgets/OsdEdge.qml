@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Zona del borde que abre el aviso
+//  Tatsu · Zona del borde que abre el aviso
 //  Franja invisible, centrada en alto, en el mismo lado donde
 //  sale el aviso:
 //    barra arriba, abajo o izquierda → borde DERECHO

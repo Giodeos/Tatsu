@@ -7,7 +7,7 @@ import Quickshell.Services.Pipewire
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Avisos en pantalla (OSD) · estado
+//  Tatsu · Avisos en pantalla (OSD) · estado
 //  Tres barras: volumen, micrófono y brillo.
 //  · Sale al cambiar cualquiera de los tres (perilla, teclas,
 //    rueda, otra app…); "kind" dice cuál cambió (se resalta).

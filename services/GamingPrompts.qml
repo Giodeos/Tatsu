@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Preguntas del Modo Gaming (4.21b)
+//  Tatsu · Preguntas del Modo Gaming (4.21b)
 //    control  -> ¿usar este control?
 //    launcher -> ¿qué lanzador por defecto?
 //    exit     -> ¿salir o seguir?

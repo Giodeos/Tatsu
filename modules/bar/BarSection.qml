@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Grupo de módulos de la barra
+//  Tatsu · Grupo de módulos de la barra
 //  Fila en barras horizontales, columna en las verticales.
 //  Se oculta solo si está vacío (no deja huecos).
 // ============================================================

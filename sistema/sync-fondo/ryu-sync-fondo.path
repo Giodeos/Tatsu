@@ -1,5 +1,5 @@
 [Unit]
-Description=Ryu Shell - vigilar el fondo de KDE
+Description=Tatsu - vigilar el fondo de KDE
 
 [Path]
 PathChanged=%h/.config/plasma-org.kde.plasma.desktop-appletsrc

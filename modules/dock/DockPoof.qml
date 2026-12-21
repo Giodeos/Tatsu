@@ -1,5 +1,5 @@
 // ============================================================
-//  Ryu Shell · Poof del dock
+//  Tatsu · Poof del dock
 //  Basado en Modules/bar/Dock/DockPoof.qml de ekremx25/quickshell
 //  (licencia MIT, Copyright (c) 2026 ekremx25). Ver THIRD_PARTY.md.
 //  Cambios: colores de Ryu, duraciones fijas.

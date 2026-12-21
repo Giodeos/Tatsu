@@ -15,13 +15,13 @@ Item {
     function activate() { list.activate(); }
     function scrollBy(dy) { list.scrollBy(dy); }
 
-    // "Tipo de letra" solo existe con la fuente de Ryu Shell
+    // "Tipo de letra" solo existe con la fuente de Tatsu
     readonly property bool ryuFont: SettingsPanel.textMode === "ryu"
 
     readonly property var rows: {
         const list = [
             { t: "choice", label: "Fuente", key: "fonts.mode", prop: "textMode",
-                opts: [{ id: "ryu", label: "Ryu Shell" }, { id: "kde", label: "Seguir a KDE" }] }
+                opts: [{ id: "ryu", label: "Tatsu" }, { id: "kde", label: "Seguir a KDE" }] }
         ];
         if (root.ryuFont) {
             list.push({ t: "choice", label: "Tipo de letra", key: "fonts.ui", prop: "textFamily",

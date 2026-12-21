@@ -5,9 +5,9 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Brillo del monitor (a través de KDE)
+//  Tatsu · Brillo del monitor (a través de KDE)
 //  KDE (PowerDevil) controla el brillo de los monitores
-//  externos por DDC/CI. Ryu Shell le pide los cambios a KDE
+//  externos por DDC/CI. Tatsu le pide los cambios a KDE
 //  en vez de hablar con el monitor, así los dos quedan
 //  siempre sincronizados.
 //  · Lee el brillo al arrancar (busctl).
@@ -66,7 +66,7 @@ Singleton {
         }
     }
 
-    // ---------- Cambios (de Ryu Shell, de KDE o de atajos) ----------
+    // ---------- Cambios (de Tatsu, de KDE o de atajos) ----------
     Process {
         id: watchProc
         command: ["setpriv", "--pdeathsig", "TERM", "stdbuf", "-oL", "gdbus", "monitor", "--session",

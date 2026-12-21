@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ryu Shell · busca las carpetas de Wallpaper Engine (Workshop de Steam).
+# Tatsu · busca las carpetas de Wallpaper Engine (Workshop de Steam).
 # Mira las ubicaciones habituales de Steam (normal y Flatpak) y las bibliotecas
 # extra que Steam tenga anotadas. Imprime las que existen, sin repetir.
 

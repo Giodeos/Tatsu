@@ -7,7 +7,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Contenido del overview (bolsa del Ryūketsu)
+//  Tatsu · Contenido del overview (bolsa del Ryūketsu)
 //  10 escritorios en 2 filas pegadas, con el mapa de sus
 //  ventanas (solo íconos), y una fila para las minimizadas.
 //  Flechas: moverse · Enter o clic: traer al frente

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Ryu Shell
-Comment=Inicia Ryu Shell al iniciar sesión
-Exec=qs -p /home/giodeos/RyuShell
+Name=Tatsu
+Comment=Inicia Tatsu al iniciar sesión
+Exec=qs -p /home/giodeos/Tatsu
 Terminal=false
 X-KDE-autostart-phase=2
 X-GNOME-Autostart-enabled=true

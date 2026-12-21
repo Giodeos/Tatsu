@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 import qs.services
 
-// Ryu Shell · Campo de texto del gestor de atajos
+// Tatsu · Campo de texto del gestor de atajos
 Rectangle {
     id: root
 

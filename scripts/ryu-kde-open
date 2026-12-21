@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ryu Shell · abre un módulo de KDE (kcmshell6) o las Preferencias del sistema
+# Tatsu · abre un módulo de KDE (kcmshell6) o las Preferencias del sistema
 # completas (módulo "systemsettings") en una posición exacta.
 # Uso: ryu-kde-open X Y ANCHO ALTO modulo [argumentos de kcmshell6]
 # X e Y son coordenadas globales (suma de todos los monitores).

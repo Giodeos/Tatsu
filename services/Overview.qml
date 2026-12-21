@@ -6,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 // ============================================================
-//  Ryu Shell · Overview de escritorios (estado y ventanas)
+//  Tatsu · Overview de escritorios (estado y ventanas)
 //  Se abre con:  qs -p <carpeta> ipc call overview toggle
 //  Al abrir: averigua la pantalla activa, pide a KWin la lista
 //  de ventanas (script sistema/kwin/ryu-ventanas.js) y la lee

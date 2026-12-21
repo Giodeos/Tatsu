@@ -1,5 +1,5 @@
 // ============================================================
-//  Ryu Shell · Base de las burbujas del dock (tooltip y menu)
+//  Tatsu · Base de las burbujas del dock (tooltip y menu)
 //  Basado en Modules/bar/Dock/DockPopup.qml de ekremx25/quickshell
 //  (licencia MIT, Copyright (c) 2026 ekremx25). Ver THIRD_PARTY.md.
 //  Cambios: se quita el fondo liquid glass.

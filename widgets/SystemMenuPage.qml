@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Contenido del menú del sistema (Ryūketsu)
+//  Tatsu · Contenido del menú del sistema (Ryūketsu)
 //  Carga la página de la pestaña actual. Cada página define
 //  su propio alto; el panel se estira hasta ese alto.
 //  Las páginas solo existen mientras el menú está visible

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ============================================================
-#  Ryu Shell · Modo Gaming (4.21b): lee el control
+#  Tatsu · Modo Gaming (4.21b): lee el control
 #  Escribe una línea por pulsación:
 #  arriba, abajo, izquierda, derecha, a, b
 #  Solo se ejecuta mientras hay una pregunta en pantalla.

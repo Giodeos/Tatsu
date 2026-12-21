@@ -5,7 +5,7 @@ import QtQuick.Shapes
 import qs.theme
 
 // ============================================================
-//  Ryu Shell · Un nivel de la constelación: líneas + hexágonos
+//  Tatsu · Un nivel de la constelación: líneas + hexágonos
 //  Las posiciones las calcula la ventana. Aquí solo se dibuja:
 //  cada hijo tiene su propia línea desde la estrella de su padre
 //  (recta o curva para rodear); llega a una punta o a la mitad de

@@ -1,9 +1,9 @@
-# GRUB de Ryu Shell · cómo se construyó (tarea 4.33)
+# GRUB de Tatsu · cómo se construyó (tarea 4.33)
 
 Rediseño del GRUB como paso OPCIONAL del instalador, con 5 temas elegibles.
 Iniciada el 17/12/2026 (6:08 p. m., Colombia).
 
-## 1. Qué hay en `~/RyuShell/grub/`
+## 1. Qué hay en `~/Tatsu/grub/`
 
 | Ruta | Para qué sirve |
 |---|---|
@@ -73,6 +73,6 @@ Menú oculto: `--menu oculto` deja `GRUB_TIMEOUT_STYLE=hidden`.
 
 ## 7. Pendiente / ideas
 
-- Integrar `ryu_grub_instalar.py` como paso opcional del instalador de Ryu Shell (con las imágenes de `previews/`).
+- Integrar `ryu_grub_instalar.py` como paso opcional del instalador de Tatsu (con las imágenes de `previews/`).
 - Ofrecer crear la entrada `RyuOS (KDE)` solo si hay doble GRUB.
 - Probar el aplicado en el GRUB del NVMe cuando se reinstale.

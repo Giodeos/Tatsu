@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 
 // ============================================================
-//  Ryu Shell · Festivos de Colombia
+//  Tatsu · Festivos de Colombia
 //  Se calculan aquí mismo, sin internet, para cualquier año.
 //  · Fijos: 1 ene, 1 may, 20 jul, 7 ago, 8 dic, 25 dic.
 //  · Ley Emiliani (Ley 51 de 1983): pasan al lunes siguiente

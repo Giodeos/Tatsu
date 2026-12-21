@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Escritorios de la barra
+//  Tatsu · Escritorios de la barra
 //  Cada barra muestra los escritorios de SU pantalla.
 //  · Una sola pantalla: 1–5 siempre; 6–10 solo con ventanas.
 //  · Varias pantallas: el rango de settings.json

@@ -1,5 +1,5 @@
 #version 440
-// Ryu Shell · Cinta de película flexible
+// Tatsu · Cinta de película flexible
 // Dobla la cinta plana: centro grande y de frente, una curva suave en S
 // a cada lado (los fotogramas se angostan al girar) y extremos pequeños y rectos.
 layout(location = 0) in vec4 qt_Vertex;

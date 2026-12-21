@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 
 // ============================================================
-//  Ryu Shell · Ventana de preguntas del Modo Gaming (4.21b)
+//  Tatsu · Ventana de preguntas del Modo Gaming (4.21b)
 //  Mouse, teclado (flechas, Enter, Esc) y control.
 // ============================================================
 PanelWindow {

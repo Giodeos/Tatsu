@@ -4,7 +4,7 @@ import QtQuick
 import qs.theme
 import qs.services
 
-// Ryu Shell · Lista desplegable con filtro del gestor de atajos
+// Tatsu · Lista desplegable con filtro del gestor de atajos
 //  Enter o ↓ la abre, escribir filtra, ↑ ↓ recorren,
 //  Enter elige, Esc la cierra.
 Item {
