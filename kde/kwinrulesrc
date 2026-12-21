@@ -1,0 +1,9 @@
+[General]
+Order=c76144be-9e74-4466-97b7-bc8a65be51a1
+
+[c76144be-9e74-4466-97b7-bc8a65be51a1]
+Description=Spotify Minimizado
+minimize=true
+minimizerule=3
+wmclass=com.spotify.Client
+wmclassmatch=1

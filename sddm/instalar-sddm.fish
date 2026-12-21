@@ -4,7 +4,7 @@
 # Uso: fish instalar-sddm.fish
 
 set aqui (dirname (realpath (status filename)))
-set fondos_dir ~/Tatsu/fondos
+set fondos_dir (xdg-user-dir PICTURES 2>/dev/null; or echo $HOME/Imágenes)
 
 echo "== Tatsu · SDDM =="
 
@@ -102,7 +102,11 @@ echo "Tema configurado: $estilo"
 
 # 6. Activar SDDM (opcional)
 echo
-read -P "¿Activar SDDM ahora y desactivar Plasma Login Manager? (s/N) " r
+if set -q TATSU_SDDM_ACTIVAR
+    set r s
+else
+    read -P "¿Activar SDDM ahora y desactivar Plasma Login Manager? (s/N) " r
+end
 if test "$r" = s -o "$r" = S
     sudo systemctl disable plasmalogin.service 2>&1
     sudo systemctl enable --force sddm.service 2>&1

@@ -43,7 +43,6 @@ Singleton {
 
     // La acción se ejecuta cuando termina la animación de cierre
     function run(action) {
-        if (action === "hibernate") return;
         root.pending = action;
         root.close();
     }
@@ -55,6 +54,7 @@ Singleton {
             "reboot": shutdown.concat("org.kde.Shutdown.logoutAndReboot"),
             "logout": shutdown.concat("org.kde.Shutdown.logout"),
             "suspend": ["systemctl", "suspend"],
+            "hibernate": ["systemctl", "hibernate"],
             "lock": ["loginctl", "lock-session"]
         };
         const c = commands[root.pending];
