@@ -68,6 +68,10 @@ PanelWindow {
     anchors { top: true; bottom: true; left: true; right: true }
     color: "transparent"
     visible: SettingsPanel.shown
+    // Si KWin cierra la ventana por fuera (Super+Q), se sincroniza el estado
+    onVisibleChanged: {
+        if (!visible && SettingsPanel.shown) SettingsPanel.close();
+    }
     WlrLayershell.namespace: "ryu-settings"
     WlrLayershell.layer: root.kdeOpen ? WlrLayer.Bottom : WlrLayer.Top
     WlrLayershell.keyboardFocus: SettingsPanel.shown && !root.kdeOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
