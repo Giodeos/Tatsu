@@ -482,7 +482,7 @@ PanelWindow {
                     // alineada con la A de «Apariencia»
                     x: Theme.spacing.md
                     height: 40
-                    text: "Ajustes Ryu"
+                    text: "Ajustes Tatsu"
                     color: Theme.surfaceText
                     size: Theme.font.lg
                     weight: Theme.font.bold
