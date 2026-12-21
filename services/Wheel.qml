@@ -49,7 +49,7 @@ Singleton {
 
     function close() {
         if (!root.shown) return;
-        root.shown = false; dockTimer.restart();
+        dockTimer.restart(); root.shown = false;
         if (root.restoreWindows)
             Quickshell.execDetached(["sh", "-c", "[ \"$(qdbus6 org.kde.KWin /KWin org.kde.KWin.showingDesktop)\" = true ] && " + root.toggleDesktop]);
         root.restoreWindows = false;
