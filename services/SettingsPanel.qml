@@ -220,15 +220,31 @@ Singleton {
         return true;
     }
     // Cambio en vivo (rueda): guarda y aplica al instante, sin Aplicar
+    // Escritorios de una pantalla en vivo (los rangos se encadenan como en stageWsCount)
+    function liveWsCount(name, n) {
+        const ranges = Object.assign({}, root.wsScreenRanges);
+        let start = 1;
+        for (const s of root.wsScreens) {
+            const c = s === name ? n : root.wsCount(s);
+            ranges[s] = [start, start + c - 1];
+            start += c;
+        }
+        return root.live("workspaces.screenRanges", ranges);
+    }
     property double lastLive: 0
     function live(name, value) {
         root.lastLive = Date.now();
+        if (name.indexOf("ws:") === 0) return root.liveWsCount(name.slice(3), value);
+        if (name === "desktop.launcherStyle") { Launcher.setStyle(value); return true; }
+        if (name === "desktop.wallpaperDesign") { Wallpapers.setDesign(value); return true; }
+        if (name === "notif:dnd") { Notifications.setDnd(value); return true; }
         const one = {};
         one[name] = value;
         if (name === "appearance.surfaceStyle") one["appearance.barOpacity"] = -1;
         if (name in root.draft) { const next = Object.assign({}, root.draft); delete next[name]; root.draft = next; }
         const ok = Theme.setMany(one);
         if (!ok) return false;
+        if (name === "bar.design") Wheel.keepHidden();
         if (name === "appearance.matugenScheme") Wallpapers.repaint();
         if (name === "appearance.blurStrength" && value > 0)
             Quickshell.execDetached(["sh", "-c", "kwriteconfig6 --notify --file kwinrc --group Effect-blur --key BlurStrength " + Math.max(1, Math.round(value * 15 / 100)) + " && qdbus6 org.kde.KWin /KWin reconfigure && qdbus6 org.kde.KWin /Effects reconfigureEffect blur"]);
@@ -280,12 +296,12 @@ Singleton {
     }
 
     // ---------- Abrir y cerrar ----------
-    function open(screen) { console.log("PANEL open", screen, root.shown);
+    function open(screen) {
         if (root.shown) return;
         root.screenName = screen;
         root.shown = true;
     }
-    function close() { console.log("PANEL close");
+    function close() {
         root.asking = false;
         root.helping = false;
         root.shown = false;

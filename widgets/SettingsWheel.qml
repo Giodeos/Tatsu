@@ -131,10 +131,12 @@ PanelWindow {
     property real cont: 0        // opacidad del contenido (aparece al terminar de girar)
     property var expSec: null
     // Vista de la sección expandida (null si todavía no tiene controles)
-    readonly property var view: !expSec ? null : (expSec.id === "toggles" ? togglesView : (expSec.id === "gaming" ? gamingView : (expSec.id === "dock" ? dockView : (expSec.id === "appearance" ? appearanceView : null))))
+    readonly property var view: !expSec ? null : (expSec.id === "toggles" ? togglesView : (expSec.id === "gaming" ? gamingView : (expSec.id === "dock" ? dockView : (expSec.id === "appearance" ? appearanceView : (expSec.id === "bar" ? barView : (expSec.id === "texts" ? textsView : (expSec.id === "time" ? timeView : (expSec.id === "desktop" ? desktopView : (expSec.id === "windows" ? windowsView : null)))))))))
     property real spin: 0        // vueltas: 0 a 1 = 3 vueltas completas
     property real hop: 0         // salto de tamaño (rebote de pelota)
-    readonly property real panelR: (expSec && (expSec.id === "dock" || expSec.id === "appearance") ? 380 : 300) * u
+    readonly property real panelR: 300 * u
+    // Radio mayor de un hexágono: a ese tamaño se dibujan y el giro solo los escala
+    readonly property real rMax: { let m = 0; for (let i = 0; i < radii.length; i++) m = Math.max(m, radii[i]); return m * u; }
     readonly property real panelCx: Wheel.onRight ? win.width - 700 * u : 700 * u
 
     // Atenúa los demás hexágonos; el central queda como fantasma.
@@ -318,7 +320,7 @@ PanelWindow {
     // --- Los 9 hexágonos (k = -4 ... 4; el 0 es el central) ---------
     WheelHex {
         id: h0
-        r: win.rOf(-4); cx: win.cxOf(-4); cy: win.cyOf(-4)
+        r: win.rOf(-4); rBase: win.rMax; cx: win.cxOf(-4); cy: win.cyOf(-4)
         icon: win.secOf(-4).icon; label: win.secOf(-4).label
         showLabel: win.labelOn(-4); selected: win.isCenter(-4)
         labelSide: win.labelSide; opacity: win.opOf(-4) * win.dimOf(-4)
@@ -326,7 +328,7 @@ PanelWindow {
     }
     WheelHex {
         id: h1
-        r: win.rOf(-3); cx: win.cxOf(-3); cy: win.cyOf(-3)
+        r: win.rOf(-3); rBase: win.rMax; cx: win.cxOf(-3); cy: win.cyOf(-3)
         icon: win.secOf(-3).icon; label: win.secOf(-3).label
         showLabel: win.labelOn(-3); selected: win.isCenter(-3)
         labelSide: win.labelSide; opacity: win.opOf(-3) * win.dimOf(-3)
@@ -334,7 +336,7 @@ PanelWindow {
     }
     WheelHex {
         id: h2
-        r: win.rOf(-2); cx: win.cxOf(-2); cy: win.cyOf(-2)
+        r: win.rOf(-2); rBase: win.rMax; cx: win.cxOf(-2); cy: win.cyOf(-2)
         icon: win.secOf(-2).icon; label: win.secOf(-2).label
         showLabel: win.labelOn(-2); selected: win.isCenter(-2)
         labelSide: win.labelSide; opacity: win.opOf(-2) * win.dimOf(-2)
@@ -342,7 +344,7 @@ PanelWindow {
     }
     WheelHex {
         id: h3
-        r: win.rOf(-1); cx: win.cxOf(-1); cy: win.cyOf(-1)
+        r: win.rOf(-1); rBase: win.rMax; cx: win.cxOf(-1); cy: win.cyOf(-1)
         icon: win.secOf(-1).icon; label: win.secOf(-1).label
         showLabel: win.labelOn(-1); selected: win.isCenter(-1)
         labelSide: win.labelSide; opacity: win.opOf(-1) * win.dimOf(-1)
@@ -350,7 +352,7 @@ PanelWindow {
     }
     WheelHex {
         id: h4
-        r: win.rOf(0); cx: win.cxOf(0); cy: win.cyOf(0)
+        r: win.rOf(0); rBase: win.rMax; cx: win.cxOf(0); cy: win.cyOf(0)
         icon: win.secOf(0).icon; label: win.secOf(0).label
         showLabel: win.labelOn(0); selected: win.isCenter(0)
         labelSide: win.labelSide; opacity: win.opOf(0) * win.dimOf(0)
@@ -358,7 +360,7 @@ PanelWindow {
     }
     WheelHex {
         id: h5
-        r: win.rOf(1); cx: win.cxOf(1); cy: win.cyOf(1)
+        r: win.rOf(1); rBase: win.rMax; cx: win.cxOf(1); cy: win.cyOf(1)
         icon: win.secOf(1).icon; label: win.secOf(1).label
         showLabel: win.labelOn(1); selected: win.isCenter(1)
         labelSide: win.labelSide; opacity: win.opOf(1) * win.dimOf(1)
@@ -366,7 +368,7 @@ PanelWindow {
     }
     WheelHex {
         id: h6
-        r: win.rOf(2); cx: win.cxOf(2); cy: win.cyOf(2)
+        r: win.rOf(2); rBase: win.rMax; cx: win.cxOf(2); cy: win.cyOf(2)
         icon: win.secOf(2).icon; label: win.secOf(2).label
         showLabel: win.labelOn(2); selected: win.isCenter(2)
         labelSide: win.labelSide; opacity: win.opOf(2) * win.dimOf(2)
@@ -374,7 +376,7 @@ PanelWindow {
     }
     WheelHex {
         id: h7
-        r: win.rOf(3); cx: win.cxOf(3); cy: win.cyOf(3)
+        r: win.rOf(3); rBase: win.rMax; cx: win.cxOf(3); cy: win.cyOf(3)
         icon: win.secOf(3).icon; label: win.secOf(3).label
         showLabel: win.labelOn(3); selected: win.isCenter(3)
         labelSide: win.labelSide; opacity: win.opOf(3) * win.dimOf(3)
@@ -382,7 +384,7 @@ PanelWindow {
     }
     WheelHex {
         id: h8
-        r: win.rOf(4); cx: win.cxOf(4); cy: win.cyOf(4)
+        r: win.rOf(4); rBase: win.rMax; cx: win.cxOf(4); cy: win.cyOf(4)
         icon: win.secOf(4).icon; label: win.secOf(4).label
         showLabel: win.labelOn(4); selected: win.isCenter(4)
         labelSide: win.labelSide; opacity: win.opOf(4) * win.dimOf(4)
@@ -431,6 +433,46 @@ PanelWindow {
             unit: win.u
             active: win.expanded && win.expSec !== null && win.expSec.id === "appearance"
             visible: win.expSec !== null && win.expSec.id === "appearance"
+        }
+
+        WheelBar {
+            id: barView
+            anchors.fill: parent
+            unit: win.u
+            active: win.expanded && win.expSec !== null && win.expSec.id === "bar"
+            visible: win.expSec !== null && win.expSec.id === "bar"
+        }
+
+        WheelTexts {
+            id: textsView
+            anchors.fill: parent
+            unit: win.u
+            active: win.expanded && win.expSec !== null && win.expSec.id === "texts"
+            visible: win.expSec !== null && win.expSec.id === "texts"
+        }
+
+        WheelTime {
+            id: timeView
+            anchors.fill: parent
+            unit: win.u
+            active: win.expanded && win.expSec !== null && win.expSec.id === "time"
+            visible: win.expSec !== null && win.expSec.id === "time"
+        }
+
+        WheelDesktop {
+            id: desktopView
+            anchors.fill: parent
+            unit: win.u
+            active: win.expanded && win.expSec !== null && win.expSec.id === "desktop"
+            visible: win.expSec !== null && win.expSec.id === "desktop"
+        }
+
+        WheelWindows {
+            id: windowsView
+            anchors.fill: parent
+            unit: win.u
+            active: win.expanded && win.expSec !== null && win.expSec.id === "windows"
+            visible: win.expSec !== null && win.expSec.id === "windows"
         }
     }
 }

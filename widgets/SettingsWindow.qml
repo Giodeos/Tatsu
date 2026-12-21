@@ -85,7 +85,7 @@ PanelWindow {
 
     readonly property var sections: [
         { id: "appearance", label: "Apariencia" },
-        { id: "bar", label: "Barra" },
+        { id: "bar", label: "Ryubar" },
         { id: "fonts", label: "Textos" },
         { id: "clock", label: "Tiempo" },
         { id: "desktop", label: "Escritorio" },
@@ -96,6 +96,14 @@ PanelWindow {
         { id: "kde", label: "Preferencias KDE" }
     ]
     readonly property string section: SettingsPanel.section
+    function iconOf(id) {
+        var alias = { fonts: "texts", clock: "time" };
+        for (var i = 0; i < Wheel.sections.length; i++) {
+            var sec = Wheel.sections[i];
+            if (sec.id === id || sec.id === alias[id]) return sec.icon;
+        }
+        return 0xF0493;
+    }
 
     readonly property string repo: "https://github.com/Giodeos/RyuShell"
 
@@ -508,11 +516,22 @@ PanelWindow {
                         Keys.onSpacePressed: root.enterSection()
 
                         RyuText {
-                            x: Theme.spacing.md
+                            x: Theme.spacing.md + 32
                             anchors.verticalCenter: parent.verticalCenter
                             text: entry.modelData.label
                             color: entry.active ? Theme.primary : Theme.surfaceText
                             size: Theme.font.md
+                        }
+
+                        Text {
+                            x: Theme.spacing.md
+                            width: 24
+                            horizontalAlignment: Text.AlignHCenter
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: String.fromCodePoint(root.iconOf(entry.modelData.id))
+                            font.family: Theme.font.icons
+                            font.pixelSize: 18
+                            color: entry.active ? Theme.primary : Theme.surfaceText
                         }
 
                         // Anillo de foco (teclado)

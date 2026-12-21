@@ -8,10 +8,15 @@ import qs.services
 // Un hexágono de la rueda de ajustes (Ryu 4.20k)
 // Punta hacia arriba. El padre le da el radio `r` ya escalado
 // y el centro (cx, cy) en coordenadas de la ventana.
+//
+// Rendimiento: todo se dibuja UNA vez a un tamaño fijo (`rBase`, el mayor
+// que puede tener) y el giro solo cambia la escala (`r / rBase`). Así la
+// forma, la sombra y los textos no se recalculan en cada fotograma.
 Item {
     id: hex
 
-    property real r: 60            // radio (del centro a una punta)
+    property real r: 60            // radio actual (del centro a una punta)
+    property real rBase: r         // radio al que se dibuja (el mayor posible)
     property real cx: 0            // centro X
     property real cy: 0            // centro Y
     property int icon: 0           // código del ícono (Theme.font.icons)
@@ -23,10 +28,11 @@ Item {
 
     signal activated()
 
-    width: r * Math.sqrt(3)
-    height: r * 2
+    width: rBase * Math.sqrt(3)
+    height: rBase * 2
     x: cx - width / 2
     y: cy - height / 2
+    scale: rBase > 0 ? r / rBase : 1
 
     // --- Sombra con la forma del hexágono (más grande y difuminada) ---
     Item {
@@ -63,7 +69,7 @@ Item {
         anchors.fill: shadowSrc
         blurEnabled: true
         blur: 1.0
-        blurMax: Math.max(4, Math.round(hex.r * 0.06))
+        blurMax: Math.max(4, Math.round(hex.rBase * 0.06))
     }
 
     // --- El hexágono ---
@@ -80,11 +86,11 @@ Item {
             PathPolyline {
                 path: [
                     Qt.point(hex.width / 2, 0),
-                    Qt.point(hex.width, hex.r / 2),
-                    Qt.point(hex.width, hex.r * 1.5),
-                    Qt.point(hex.width / 2, hex.r * 2),
-                    Qt.point(0, hex.r * 1.5),
-                    Qt.point(0, hex.r / 2),
+                    Qt.point(hex.width, hex.rBase / 2),
+                    Qt.point(hex.width, hex.rBase * 1.5),
+                    Qt.point(hex.width / 2, hex.rBase * 2),
+                    Qt.point(0, hex.rBase * 1.5),
+                    Qt.point(0, hex.rBase / 2),
                     Qt.point(hex.width / 2, 0)
                 ]
             }
@@ -95,7 +101,7 @@ Item {
         anchors.centerIn: parent
         text: String.fromCodePoint(hex.icon)
         font.family: Theme.font.icons
-        font.pixelSize: hex.r * 0.7
+        font.pixelSize: hex.rBase * 0.7
         color: Wheel.bgLight ? Qt.darker(Theme.primary, 2.2) : Theme.primary
     }
 
@@ -121,7 +127,7 @@ Item {
         RyuText {
             id: labelText
             text: hex.label
-            size: Math.max(11, hex.r * 0.24)
+            size: Math.max(11, hex.rBase * 0.24)
             color: Wheel.bgLight ? Qt.rgba(0.07, 0.08, 0.1, 1) : Theme.surfaceText
         }
     }

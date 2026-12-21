@@ -26,11 +26,11 @@ Singleton {
 
     readonly property var sections: [
         { id: "appearance", label: "Apariencia", icon: 0xF03D8 },
-        { id: "bar", label: "Barra", icon: 0xF035C },
+        { id: "bar", label: "Ryubar", icon: 0xF05B0 },
         { id: "texts", label: "Textos", icon: 0xF0284 },
         { id: "time", label: "Tiempo", icon: 0xF0150 },
         { id: "desktop", label: "Escritorio", icon: 0xF0379 },
-        { id: "dock", label: "Dock", icon: 0xF003B },
+        { id: "dock", label: "Dock", icon: 0xF14DE },
         { id: "windows", label: "Ventanas y avisos", icon: 0xF009A },
         { id: "toggles", label: "Interruptores", icon: 0xF0521 },
         { id: "gaming", label: "Modo Gaming", icon: 0xF0297 },
@@ -40,14 +40,14 @@ Singleton {
     readonly property int count: root.sections.length
     readonly property string toggleDesktop: "qdbus6 org.kde.kglobalaccel /component/kwin invokeShortcut 'Show Desktop'"
 
-    function open(screen) { console.log("RUEDA open", Date.now(), root.shown, root.waitingShow, query.running);
+    function open(screen) {
         if (root.shown || root.waitingShow || query.running) return;
         root.wantedScreen = screen;
         root.selected = 0;
         query.running = true;
     }
 
-    function close() { console.log("RUEDA close", Date.now(), root.shown, root.restoreWindows);
+    function close() {
         if (!root.shown) return;
         root.shown = false; dockTimer.restart();
         if (root.restoreWindows)
@@ -55,7 +55,7 @@ Singleton {
         root.restoreWindows = false;
     }
 
-    function toggle(screen) { console.log("RUEDA toggle", Date.now(), root.shown);
+    function toggle(screen) {
         if (root.shown) root.close();
         else root.open(screen);
     }
@@ -97,7 +97,6 @@ Singleton {
             onStreamFinished: {
                 const v = parseFloat(text);
                 if (!isNaN(v)) {
-                    console.log("RUEDA brillo", v);
                     root.bgLight = v > 0.6;
                     root.lastSrc = root.pendingSrc;
                 }
@@ -152,11 +151,18 @@ Singleton {
     // La rueda se cierra sin devolver las ventanas; vuelven al cerrar la de ajustes.
     property bool restoreAfterApp: false
 
+    function keepHidden() { if (root.shown && root.restoreWindows) rehideTimer.restart(); }
+    Timer {
+        id: rehideTimer
+        interval: 300
+        onTriggered: Quickshell.execDetached(["sh", "-c", "[ $(qdbus6 org.kde.KWin /KWin org.kde.KWin.showingDesktop) = false ] && " + root.toggleDesktop])
+    }
+
     function restoreNow() {
         Quickshell.execDetached(["sh", "-c", "[ \"$(qdbus6 org.kde.KWin /KWin org.kde.KWin.showingDesktop)\" = true ] && " + root.toggleDesktop]);
     }
 
-    function openSettings(kind, x, y, w, h) { console.log("RUEDA ajustes", kind, SettingsPanel.shown, root.restoreWindows, kdeProc.running);
+    function openSettings(kind, x, y, w, h) {
         root.restoreAfterApp = root.restoreWindows;
         root.restoreWindows = false;
         root.close();
@@ -179,7 +185,7 @@ Singleton {
     }
     Connections {
         target: SettingsPanel
-        function onShownChanged() { console.log("RUEDA panel", SettingsPanel.shown, root.restoreAfterApp);
+        function onShownChanged() {
             if (!SettingsPanel.shown && root.restoreAfterApp && !kdeProc.running) {
                 root.restoreAfterApp = false;
                 root.restoreNow();

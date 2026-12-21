@@ -21,7 +21,13 @@ Item {
     readonly property real pad: 70 * unit
 
     // ---------- Valores ----------
-    function val(it) { return SettingsPanel[it.prop]; }
+    function fmt(it, v) { return it.decimals !== undefined ? Number(v).toFixed(it.decimals) : String(Math.round(v)); }
+    function snap(it, v) {
+        const s = it.step !== undefined ? it.step : 1;
+        const r = Math.round((v - it.from) / s) * s + it.from;
+        return Number(Math.max(it.from, Math.min(it.to, r)).toFixed(3));
+    }
+    function val(it) { return it.get !== undefined ? it.get() : SettingsPanel[it.prop]; }
     function optsOf(it) { return typeof it.opts === "function" ? it.opts() : it.opts; }
     function shown(it) {
         const p = root.pend[it.key];
@@ -61,7 +67,7 @@ Item {
     }
     function stepSlider(it, d) {
         const s = it.step !== undefined ? it.step : 1;
-        setPend(it, Math.max(it.from, Math.min(it.to, shown(it) + d * s)));
+        setPend(it, root.snap(it, shown(it) + d * s));
         commitTimer.restart();
     }
     function commit() {
@@ -302,7 +308,7 @@ Item {
                             anchors.right: parent.right
                             anchors.rightMargin: 18 * root.unit
                             y: 8 * root.unit
-                            text: row.it.t === "slider" ? (row.it.zeroText !== undefined && Math.round(sliderBox.cur_) === 0 ? row.it.zeroText : String(Math.round(sliderBox.cur_))) + (row.it.unit !== undefined ? row.it.unit : "") : ""
+                            text: row.it.t === "slider" ? (row.it.zeroText !== undefined && Math.round(sliderBox.cur_) === 0 ? row.it.zeroText : root.fmt(row.it, sliderBox.cur_)) + (row.it.unit !== undefined ? row.it.unit : "") : ""
                             size: Math.round(17 * root.unit)
                             color: Theme.surfaceVariantText
                         }
@@ -347,7 +353,7 @@ Item {
                                 function setAt(mx) {
                                     const f = Math.max(0, Math.min(1, mx / width));
                                     const s = row.it.step !== undefined ? row.it.step : 1;
-                                    root.setPend(row.it, row.it.from + Math.round(f * (row.it.to - row.it.from) / s) * s);
+                                    root.setPend(row.it, root.snap(row.it, row.it.from + f * (row.it.to - row.it.from)));
                                 }
                                 onPressed: mouse => { root.cur = row.index; setAt(mouse.x); }
                                 onPositionChanged: mouse => { if (pressed) setAt(mouse.x); }

@@ -77,7 +77,6 @@ Scope {
             // La ventana solo aparece o desaparece con la rueda cerrada (evita robar el foco y que KWin cancele Mostrar escritorio)
             readonly property bool wantVisible: cfgShow && !hiddenByGaming
             property bool shownLatch: cfgShow && !hiddenByGaming
-            onShownLatchChanged: console.log("DOCK ventana", shownLatch, Date.now())
             onWantVisibleChanged: { if (!Wheel.blockDock) shownLatch = wantVisible; }
             Connections {
                 target: Wheel
