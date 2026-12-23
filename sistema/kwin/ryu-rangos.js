@@ -118,7 +118,13 @@ function porEscritorio(w, ver) {
 // Krohnkite le da el tamaño del mosaico de esa pantalla.
 function pasar(w, p, n) {
     if (w.output.name !== p.name) {
-        if (w.fullScreen || w.maximizeMode > 0) {
+        if (w.fullScreen) {
+            // Juegos: sendClientToScreen espera a la app y no los pasa
+            const a = p.geometry;
+            w.fullScreen = false;
+            w.frameGeometry = { x: a.x, y: a.y, width: a.width, height: a.height };
+            w.fullScreen = true;
+        } else if (w.maximizeMode > 0) {
             workspace.sendClientToScreen(w, p);
         } else {
             const g = w.frameGeometry;

@@ -44,6 +44,8 @@ workspace.windowAdded.connect(function (w) {
     if (!l || !(esProton(w) || (w.fullScreen && w.output === l.output))) return;
     juego = w;
     hasta = Date.now() + 8000;
+    print("RYU_JUEGOS " + w.resourceClass + " abre en " + (w.output && w.output.name)
+        + ", lanzador en " + (l.output && l.output.name));
     w.desktops = l.desktops;
     traer(w);
 });
@@ -72,11 +74,26 @@ function seDesborda(w) {
 }
 function ajustar(w) {
     let veces = 0;
+    // Al abrir: a la pantalla del lanzador; durante unos segundos, porque los
+    // juegos suelen volver solos a la principal. Después se mueve a gusto.
+    const inicio = workspace.windowList().find(x => esLanzador(x) && x.fullScreen);
+    const casa = inicio ? inicio.output : null;
+    const plazo = Date.now() + 10000;
+    let llevadas = 0;
+    function acomodar() {
+        if (!casa || llevadas >= 5 || Date.now() > plazo || !w.output || w.output === casa) return;
+        llevadas++;
+        llenar(casa);
+        if (inicio.desktops) w.desktops = inicio.desktops;
+    }
+    let pasando = false;
     function llenar(destino) {
-        const g = destino.geometry;
+        const g = destino.geometry, antesDe = pasando;
+        pasando = true;
         w.fullScreen = false;
         w.frameGeometry = { x: g.x, y: g.y, width: g.width, height: g.height };
         w.fullScreen = true;
+        pasando = antesDe;
     }
     function revisar() {
         if (veces >= 3 || !seDesborda(w)) return;
@@ -84,15 +101,14 @@ function ajustar(w) {
         const l = workspace.windowList().find(x => esLanzador(x) && x.fullScreen);
         llenar(l ? l.output : workspace.screenOrder[0]);
     }
-    w.frameGeometryChanged.connect(revisar);
+    w.frameGeometryChanged.connect(function () { if (!pasando) { acomodar(); revisar(); } });
     // Al pasarlo a otro monitor (atajo o arrastre) toma el tamaño de ese monitor
-    let pasando = false;
     w.outputChanged.connect(function () {
         if (pasando) return;
-        pasando = true;
         llenar(w.output);
-        pasando = false;
+        acomodar();
     });
+    acomodar();
     revisar();
 }
 workspace.windowAdded.connect(function (w) {
