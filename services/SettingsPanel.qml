@@ -42,6 +42,7 @@ Singleton {
             "appearance.panelOpacity": Theme.panelOpacityPercent,
             "appearance.levelBarStyle": Theme.levelBarStyle,
             "appearance.blurStrength": Theme.blurStrength,
+            "windows.borderWidth": Theme.windowBorder,
             "bar.design": Theme.barDesign,
             "bar.position": Theme.barPosition,
             "bar.height": Theme.size.barHeight,
@@ -115,6 +116,7 @@ Singleton {
     readonly property int panelOpacityPercent: root.pick("appearance.panelOpacity", Theme.panelOpacityPercent)
     readonly property string levelBarStyle: root.pick("appearance.levelBarStyle", Theme.levelBarStyle)
     readonly property int blurStrength: root.pick("appearance.blurStrength", Theme.blurStrength)
+    readonly property int windowBorder: root.pick("windows.borderWidth", Theme.windowBorder)
     readonly property string design: root.pick("bar.design", Theme.barDesign)
     readonly property string position: root.pick("bar.position", Theme.barPosition)
     readonly property int barHeight: root.pick("bar.height", Theme.size.barHeight)
@@ -206,6 +208,11 @@ Singleton {
         Qt.tint(Theme.background, Theme.alpha(Theme.primary, root.barTintPercent / 100)),
                                                   root.barOpacityPercent / 100)
 
+    // Borde de la ventana activa: lo dibuja Rounded Corners (KWin)
+    function applyWindowBorder(px) {
+        Quickshell.execDetached(["sh", "-c", "kwriteconfig6 --file kwinrc --group Round-Corners --key OutlineThickness " + px + " && qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect kwin4_effect_shapecorners"]);
+    }
+
     function apply() {
         const changes = root.draft;
         const own = {};
@@ -215,6 +222,7 @@ Singleton {
         if ("desktop.wallpaperDesign" in changes) Wallpapers.setDesign(changes["desktop.wallpaperDesign"]);
         root.draft = ({});
         if ("appearance.matugenScheme" in changes) Wallpapers.repaint();
+        if ("windows.borderWidth" in changes) root.applyWindowBorder(changes["windows.borderWidth"]);
         if ("appearance.blurStrength" in changes && changes["appearance.blurStrength"] > 0)
             Quickshell.execDetached(["sh", "-c", "kwriteconfig6 --notify --file kwinrc --group Effect-blur --key BlurStrength " + Math.max(1, Math.round(changes["appearance.blurStrength"] * 15 / 100)) + " && qdbus6 org.kde.KWin /KWin reconfigure && qdbus6 org.kde.KWin /Effects reconfigureEffect blur"]);
         return true;
@@ -246,6 +254,7 @@ Singleton {
         if (!ok) return false;
         if (name === "bar.design") Wheel.keepHidden();
         if (name === "appearance.matugenScheme") Wallpapers.repaint();
+        if (name === "windows.borderWidth") root.applyWindowBorder(value);
         if (name === "appearance.blurStrength" && value > 0)
             Quickshell.execDetached(["sh", "-c", "kwriteconfig6 --notify --file kwinrc --group Effect-blur --key BlurStrength " + Math.max(1, Math.round(value * 15 / 100)) + " && qdbus6 org.kde.KWin /KWin reconfigure && qdbus6 org.kde.KWin /Effects reconfigureEffect blur"]);
         return true;
@@ -273,7 +282,7 @@ Singleton {
                 "dock.iconSize": 40, "dock.itemSpacing": 6, "dock.padding": 8, "dock.margin": 0,
                 "dock.showBackground": true, "dock.showBorder": true, "dock.indicator": "line",
                 "dock.launchStyle": "wiggle", "dock.poof": true, "dock.showLabels": false,
-                "dock.autoHide": false, "dock.hideInGaming": true, "dock.reserveSpace": false
+                "dock.autoHide": true, "dock.hideInGaming": true, "dock.reserveSpace": false
             },
             "fonts": {
                 "fonts.mode": "ryu", "fonts.ui": "Space Grotesk", "fonts.scale": 100,
@@ -286,7 +295,7 @@ Singleton {
                 "weather.longitude": -72.5049, "weather.timezone": "America/Bogota"
             },
             "windows": {
-                "notifications.timeout": 6, "osd.hideDelay": 2
+                "notifications.timeout": 6, "osd.hideDelay": 2, "windows.borderWidth": 3
             },
             "desktop": {
                 "desktop.launcherStyle": "rings", "desktop.wallpaperDesign": "hive"

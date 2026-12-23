@@ -68,7 +68,10 @@ Singleton {
         if (!p || !o || action === "" || action === "cancel") return;
 
         const out = "output." + o.name + ".";
-        const unmirror = o.mirrored ? [out + "mirror.none"] : [];
+        // Siempre se quita la copia de la principal: si las dos se copian entre
+        // sí, KWin se queda sin pantallas y el equipo parece congelado
+        const free = ["output." + p.name + ".mirror.none"];
+        const unmirror = free.concat([out + "mirror.none"]);
         let args = [];
 
         if (action === "only-primary")
@@ -76,7 +79,7 @@ Singleton {
         else if (action === "only-other")
             args = unmirror.concat(root.setup(o, 0, 1), ["output." + p.name + ".disable"]);
         else if (action === "mirror")
-            args = root.setup(p, 0, 1).concat([out + "enable", out + "mode." + o.mode,
+            args = free.concat(root.setup(p, 0, 1), [out + "enable", out + "mode." + o.mode,
                 out + "scale." + o.scale, out + "mirror." + p.name]);
         else if (action === "right")
             args = unmirror.concat(root.setup(p, 0, 1), root.setup(o, p.w, 2));
@@ -170,7 +173,7 @@ Singleton {
         command: ["sh", "-c",
             "qdbus6 org.kde.KWin /KWin org.kde.KWin.activeOutputName | sed 's/^/ACTIVE /'; "
             + "for f in /sys/class/drm/card*-*/edid; do d=${f%/edid}; n=${d##*/}; n=${n#card*-}; "
-            + "h=$(xxd -s 8 -l 2 -p \"$f\" 2>/dev/null); [ -n \"$h\" ] && echo \"EDID $n $h\"; done; "
+            + "h=$(od -An -tx1 -j8 -N2 \"$f\" 2>/dev/null | tr -d ' \\n'); [ -n \"$h\" ] && echo \"EDID $n $h\"; done; "
             + "echo \"SAVED $(kreadconfig6 --file ryu-displays --group main --key primary)\"; "
             + "echo \"JSON $(kscreen-doctor -j | tr -d '\\n')\""]
         stdout: StdioCollector {

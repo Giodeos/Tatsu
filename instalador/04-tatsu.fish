@@ -14,7 +14,7 @@ end
 
 # --- Scripts en ~/.local/bin (enlaces: se actualizan con git pull) ---
 mkdir -p ~/.local/bin
-for s in ryu-keybinds ryu-keyedit ryu-ocr ryu-repeat ryu-kde-open
+for s in ryu-keybinds ryu-keyedit ryu-ocr ryu-repeat ryu-kde-open ryu-navegador
     chmod +x $TATSU/scripts/$s
     ln -sfn $TATSU/scripts/$s ~/.local/bin/$s
 end
@@ -32,6 +32,11 @@ mkdir -p ~/.icons
 rm -rf ~/.icons/Ryuden-Colmillo
 cp -r $TATSU/sistema/cursor/Ryuden-Colmillo ~/.icons/
 ok "Cursor Ryuden-Colmillo copiado"
+
+# --- Foto de usuario: el logo de Tatsu si todavía no hay una ---
+set -l foto (fish $TATSU/sistema/avatar/ryu-avatar.fish 2>>$LOG)
+and ok "$foto"
+or aviso "No se pudo poner el logo como foto de usuario; puedes elegir una en Preferencias del sistema → Usuarios"
 
 # --- Carpetas de datos de Tatsu ---
 mkdir -p ~/.config/tatsu ~/.local/state/tatsu ~/.cache/tatsu
@@ -58,7 +63,7 @@ ok "kitty configurado (transparencia 0.5, colores de matugen)"
 
 # --- fish: funciones y saludo con ryufetch ---
 mkdir -p ~/.config/fish/functions
-for f in ryu ryufetch tv-on tv-off tv-toggle
+for f in ryu ryufetch tv-on tv-off tv-toggle __tatsu_pantallas
     set -l origen $TATSU/sistema/fish/$f.fish
     test $f = ryufetch; and set origen $TATSU/sistema/fastfetch/ryufetch.fish
     ln -sfn $origen ~/.config/fish/functions/$f.fish
@@ -72,6 +77,10 @@ if not grep -q 'ryufetch' ~/.config/fish/config.fish
         cat $TATSU/sistema/fish/tatsu-saludo.fish
     end >> ~/.config/fish/config.fish
 end
+mkdir -p ~/.config/fastfetch
+respaldar ~/.config/fastfetch/config.jsonc
+cp -f $TATSU/sistema/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
+cp -f $TATSU/assets/logo/ryu-logo.png ~/.config/fastfetch/logo.png
 ok "fish: funciones ryu, ryufetch, tv-* y saludo"
 
 # --- GTK: colores de matugen en apps GTK ---

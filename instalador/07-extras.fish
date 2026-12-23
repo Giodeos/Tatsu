@@ -27,6 +27,11 @@ if quiere OPC_HERONITE "¿Instalar Heronite (lanzador de juegos)?"
         if test $status -eq 0; and grep " $nombre\$" $tmp/SHA256SUMS | sed "s|  |  $tmp/|" | sha256sum -c --quiet - 2>/dev/null
             if sudo pacman -U --needed --noconfirm $tmp/$nombre
                 ok "Heronite instalado ($nombre)"
+                # Lanzador por defecto; Tatsu lo confirma la primera vez que se usa el Modo Gaming
+                if not test -e ~/.local/state/tatsu/gaming.json
+                    mkdir -p ~/.local/state/tatsu
+                    echo '{"launcher":"heronite","asked":false,"waitMinutes":10,"controllers":{}}' > ~/.local/state/tatsu/gaming.json
+                end
                 manual "Heronite: en Ajustes activa «Mantener en la bandeja al cerrar» e inicia sesión en tus tiendas."
             else
                 fallo "Heronite: pacman no pudo instalar $nombre"

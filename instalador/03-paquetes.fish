@@ -7,11 +7,10 @@
 set -l base \
     quickshell matugen libvips ffmpeg qt6-multimedia qt6-multimedia-ffmpeg \
     jq imagemagick tesseract tesseract-data-spa playerctl qt6-tools \
-    python python-evdev wl-clipboard spectacle kitty fastfetch fish \
-    lm_sensors libnotify xdg-user-dirs power-profiles-daemon fzf git curl unzip \
+    python python-evdev wl-clipboard spectacle kitty fastfetch fish gtk3 \
+    lm_sensors libnotify accountsservice xdg-user-dirs power-profiles-daemon fzf git curl unzip \
     pipewire wireplumber networkmanager kcalc dolphin chromium flatpak paru \
-    inter-font ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols \
-    kwin-effect-rounded-corners
+    inter-font ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols
 
 set -l juegos steam heroic-games-launcher
 

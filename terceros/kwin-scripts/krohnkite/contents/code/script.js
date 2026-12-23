@@ -2494,6 +2494,11 @@ class KWinDriver {
                 this.engine.manage(window);
             if (window.state !== WindowState.Unmanaged) {
                 this._bindWindowEvents(window, client);
+                // Tatsu: una app que se abre maximizada entra al mosaico como las demás.
+                // Después se puede maximizar a mano (Super+RePág) con normalidad.
+                if (arrange && client.maximizeMode > 0 && client.maximizable &&
+                    !window.shouldFloat && !client.fullScreen)
+                    client.setMaximize(false, false);
                 LOG === null || LOG === void 0 ? void 0 : LOG.send(LogModules.newWindowAdded, "", debugWin(client), {
                     winClass: [`${client.resourceClass}`],
                 });
@@ -6371,8 +6376,14 @@ class TilingEngine {
         if (WindowClass.isToggleableState(window.state)) {
             if (window.isFloating)
                 window.state = window.previousState;
-            else
+            else {
+                // Tatsu: Super+M deja cualquier ventana grande y flotante sobre las demás,
+                // con los mismos espacios del mosaico (no es la pantalla completa).
+                const srf = window.surface;
+                const gaps = this.getGaps(srf);
+                window.floatGeometry = srf.workingArea.gap(gaps.left, gaps.right, gaps.top, gaps.bottom);
                 window.state = WindowState.Floating;
+            }
         }
     }
     floatAll(ctx, srf) {

@@ -227,12 +227,12 @@ PanelWindow {
             anchors.centerIn: parent
             visible: Wallpapers.images.length === 0
             text: Wallpapers.loading ? "Leyendo fondos…"
-                : Wallpapers.sources.length === 0 ? "Aún no hay carpetas.\nUsa el botón + para agregar una."
+                : Wallpapers.sources.length === 0 && Wallpapers.typeFilter !== "we" ? "Aún no hay carpetas.\nUsa el botón + para agregar una."
                 : Wallpapers.recentOnly && Wallpapers.recents.length === 0 ? "Aún no hay fondos recientes."
                 : Wallpapers.favoriteOnly && Wallpapers.favorites.length === 0 ? "Aún no hay favoritos.\nUsa el corazón o la tecla F."
                 : Wallpapers.searchText.trim() !== "" ? "Ningún fondo con ese nombre."
                 : Wallpapers.colorFilter !== "" ? (Wallpapers.coloring ? "Analizando colores…" : "Ningún fondo de ese color.")
-                : Wallpapers.typeFilter === "we" ? "No hay fondos de Wallpaper Engine.\nAgrega con + la carpeta workshop/content/431960 de Steam."
+                : Wallpapers.typeFilter === "we" ? "Steam todavía no tiene fondos de Wallpaper Engine.\nInstálalo en Steam y suscríbete a fondos: aparecerán aquí solos."
                 : Wallpapers.typeFilter === "vid" ? "No hay videos en las carpetas marcadas."
                 : Wallpapers.typeFilter === "pic" ? "No hay imágenes en las carpetas marcadas."
                 : "No hay fondos en las carpetas marcadas."

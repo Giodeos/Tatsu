@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(os.environ.get("RYU_ROOT", str(Path.home() / "Tatsu")))
@@ -19,6 +20,7 @@ APPS = HOME / ".local/share/applications"
 QS = f"qs -p {ROOT} ipc call"
 BUS = ["busctl", "--user", "call", "org.kde.kglobalaccel", "/kglobalaccel",
        "org.kde.KGlobalAccel"]
+FORCE = 6        # SetPresent + NoAutoloading: sin el 4, KDE ignora el cambio si la acción ya existe
 
 MODS = {"super": 0x10000000, "ctrl": 0x04000000, "shift": 0x02000000, "alt": 0x08000000}
 ORDER = ["super", "ctrl", "alt", "shift"]
@@ -195,6 +197,73 @@ def read_rc():
     return comp_f, act_f
 
 
+def rc_actions():
+    """Acciones de KDE que hoy tienen alguna tecla: [(componente, acción, [teclas])]."""
+    found, seen = [], set()
+    p = HOME / ".config/kglobalshortcutsrc"
+    comp = None
+    text = p.read_text(encoding="utf-8", errors="ignore") if p.exists() else ""
+    for line in text.splitlines():
+        if line.startswith("["):
+            names = re.findall(r"\[([^\]]*)\]", line)
+            comp = names[1] if len(names) == 2 and names[0] == "services" else \
+                names[0] if len(names) == 1 else None
+            continue
+        if comp is None or "=" not in line or line.startswith("_k_friendly_name"):
+            continue
+        act, value = line.split("=", 1)
+        first = re.split(r"(?<!\\),", value, maxsplit=1)[0]
+        keys = [k.strip() for k in first.split("\\t") if k.strip() not in ("", "none")]
+        seen.add((comp, act))
+        if keys:
+            found.append((comp, act, keys))
+    # Los atajos de fábrica de los programas (p. ej. Super+P de Pantallas) no salen en ese archivo
+    # hasta que alguien los cambia: están en sus archivos .desktop.
+    for d in ("/usr/share/kglobalaccel", "/usr/share/applications"):
+        for f in sorted(Path(d).glob("*.desktop")):
+            act = None
+            for line in f.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if line.startswith("["):
+                    m = re.match(r"\[Desktop Action (.+)\]", line)
+                    act = "_launch" if line.strip() == "[Desktop Entry]" else m.group(1) if m else None
+                elif act and line.startswith("X-KDE-Shortcuts=") and (f.name, act) not in seen:
+                    seen.add((f.name, act))
+                    keys = [k.strip() for k in line.split("=", 1)[1].split(",") if k.strip() not in ("", "none")]
+                    if keys:
+                        found.append((f.name, act, keys))
+    return found
+
+
+def current_codes(ident, keys):
+    """Códigos de las teclas de una acción: se le preguntan a KDE; si no responde, por nombre."""
+    ok, out = dbus("shortcut", "as", 4, *ident)
+    if ok and out.startswith("ai "):
+        return [int(n) for n in out.split()[2:] if int(n)]
+    codes = []
+    for k in keys:
+        try:
+            codes += qt_codes(k)[:1]
+        except ValueError:
+            pass
+    return codes
+
+
+def free_keys(wanted, ours, comp_f, act_f):
+    """Quita a otras acciones de KDE las teclas que usa Tatsu y les deja las demás.
+    En una instalación nueva KDE y Krohnkite traen de fábrica muchas de estas teclas."""
+    for comp, act, keys in rc_actions():
+        if (comp, act) in ours:
+            continue
+        ident = (comp, act, comp_f.get(comp, comp), act_f.get((comp, act), act))
+        have = current_codes(ident, keys)
+        keep = [c for c in have if c not in wanted]
+        if len(keep) == len(have):
+            continue
+        dbus("setShortcut", "asaiu", 4, *ident, len(keep), *keep, FORCE)
+        lost = ", ".join(sorted({wanted[c] for c in have if c in wanted}))
+        print(f"➖ {lost} liberada: la usaba {comp}/{act}")
+
+
 def target(e):
     k, a = e["kind"], e["arg"]
     if k == "kwin":
@@ -256,7 +325,15 @@ def apply(entries, aliases):
 
     for e, comp, act in tg:
         cf, af = names(e, comp, act)
-        dbus("setShortcut", "asaiu", 4, comp, act, cf, af, 0, 2)
+        dbus("setShortcut", "asaiu", 4, comp, act, cf, af, 0, FORCE)
+
+    wanted = {}
+    for e, comp, act in tg:
+        for k in e["keys"]:
+            for c in qt_codes(aliases.get(k.lower(), k)):
+                wanted[c] = k
+    time.sleep(1)                     # KDE tarda un momento en guardar lo que acaba de registrar
+    free_keys(wanted, {(comp, act) for e, comp, act in tg}, comp_f, act_f)
 
     good = bad = 0
     for e, comp, act in tg:
@@ -270,9 +347,9 @@ def apply(entries, aliases):
                     codes.append(c)
         cf, af = names(e, comp, act)
         ok, out = dbus("setShortcut", "asaiu", 4, comp, act, cf, af,
-                       len(codes), *codes, 6)
-        n = int(out.split()[1]) if ok and out.startswith("ai") else -1
-        if n > 0:
+                       len(codes), *codes, FORCE)
+        got = [int(n) for n in out.split()[2:]] if ok and out.startswith("ai") else []
+        if codes and codes[0] in got:
             good += 1
             print(f"✔ {' / '.join(e['keys'])} → {e['name']}")
         else:

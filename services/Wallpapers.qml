@@ -486,6 +486,7 @@ Singleton {
 
     function open() {
         if (root.shown || query.running) return;
+        root.weTried = false;
         root.refresh();
         query.running = true;
     }
@@ -500,6 +501,7 @@ Singleton {
             root.weTitles = {};
             root.folders = [];
             root.loading = false;
+            root.seekWe();
             return;
         }
         root.loading = true;
@@ -702,6 +704,18 @@ Singleton {
     // Al activar el filtro WE sin ningún fondo, busca el Workshop de Steam y lo agrega solo
     function ensureWe() {
         if (root.weItems.length > 0 || weDetect.running) return;
+        root.weQuiet = false;
+        weDetect.running = true;
+    }
+
+    // Lo mismo cada vez que se abre el selector con WE puesto: así aparecen solos
+    // cuando Steam termina de bajarlos. Una vez por apertura y sin aviso.
+    property bool weQuiet: false
+    property bool weTried: false
+    function seekWe() {
+        if (root.typeFilter !== "we" || root.weItems.length > 0 || root.weTried || weDetect.running) return;
+        root.weTried = true;
+        root.weQuiet = true;
         weDetect.running = true;
     }
 
@@ -741,8 +755,8 @@ Singleton {
             onStreamFinished: {
                 const found = text.split("\n").filter(line => line !== "");
                 if (found.length > 0) root.addSources(found);
-                else Quickshell.execDetached(["notify-send", "Tatsu",
-                    "No encontré fondos de Wallpaper Engine en Steam. Agrega su carpeta con el botón +."]);
+                else if (!root.weQuiet) Quickshell.execDetached(["notify-send", "Tatsu",
+                    "Steam todavía no tiene fondos de Wallpaper Engine. Cuando los baje, aparecerán solos."]);
             }
         }
     }
@@ -871,6 +885,7 @@ Singleton {
                 root.loading = false;
                 root.analyze();
                 root.makeThumbs();
+                root.seekWe();
             }
         }
     }

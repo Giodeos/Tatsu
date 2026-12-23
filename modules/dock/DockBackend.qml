@@ -38,7 +38,7 @@ Item {
     readonly property string stateFile: Quickshell.env("HOME") + "/.local/state/tatsu/dock.json"
     readonly property string scriptPath: Quickshell.shellDir + "/sistema/kwin/ryu-ventanas.js"
     readonly property string kwin: "busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting "
-    readonly property var defaultPinned: ["org.kde.dolphin", "kitty", "com.opera.opera-gx", "firefox", "org.kde.kate", "systemsettings"]
+    readonly property var defaultPinned: ["org.kde.dolphin", "kitty", "com.opera.opera-gx", "chromium", "org.kde.kate", "systemsettings"]
 
     // ---------- Utilidades ----------
     function logToFile(msg) {
@@ -101,6 +101,8 @@ Item {
             const p = backend.pinnedApps[i];
             const ws = wins.filter(w => backend.matches(p, w));
             ws.forEach(w => { used[w.id] = true; });
+            // Fijada que no está instalada y sin ventanas: no se muestra (saldría sin ícono)
+            if (ws.length === 0 && !backend.entryFor(p.appId)) continue;
             items.push(backend.buildItem(p.appId, ws, true));
         }
 
@@ -166,6 +168,7 @@ Item {
 
     function pinAppAt(appId, targetIndex) {
         if (backend.pinnedApps.some(p => p.appId === appId)) return;
+        targetIndex = backend.savedIndex(targetIndex);
         const next = backend.pinnedApps.slice();
         const item = backend.createPinnedEntry(appId);
         if (targetIndex >= 0 && targetIndex <= next.length) next.splice(targetIndex, 0, item);
@@ -173,7 +176,16 @@ Item {
         backend.setPinnedApps(next);
     }
 
-    function reorderPinned(fromIdx, toIdx) {
+    // Posición visible en el dock -> posición en la lista guardada (las no instaladas no se ven)
+    function savedIndex(visibleIdx) {
+        const shown = backend.dockItems.filter(d => d.isPinned);
+        if (visibleIdx < 0 || visibleIdx >= shown.length) return visibleIdx < 0 ? 0 : backend.pinnedApps.length;
+        return backend.pinnedApps.findIndex(p => p.appId === shown[visibleIdx].appId);
+    }
+
+    function reorderPinned(fromVisible, toVisible) {
+        const fromIdx = backend.savedIndex(fromVisible);
+        let toIdx = backend.savedIndex(toVisible);
         if (fromIdx < 0 || fromIdx >= backend.pinnedApps.length) return;
         if (toIdx < 0) toIdx = 0;
         if (toIdx >= backend.pinnedApps.length) toIdx = backend.pinnedApps.length - 1;

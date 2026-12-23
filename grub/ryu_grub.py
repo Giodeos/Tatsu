@@ -12,10 +12,12 @@ No toca el arranque real: solo escribe en ~/Tatsu/grub/themes/<tema>
 y usa /tmp para la vista previa.
 """
 import math
+import os
 import shutil
 import struct
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -23,10 +25,20 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 BASE = Path(__file__).resolve().parent
 THEMES = BASE / "themes"
 ORIGEN = THEMES / "ryu-actual"
+# Dónde se escribe el tema armado. El instalador usa una carpeta aparte (TATSU_GRUB_SALIDA)
+# para no modificar los archivos del repositorio.
+SALIDA = Path(os.environ.get("TATSU_GRUB_SALIDA") or THEMES)
+IMAGENES = BASE / "imagenes"                     # imágenes de los temas, incluidas en el repositorio
+ORIGINALES = {                                   # archivo en el repo -> original (para "ryu_grub.py imagenes")
+    "ryu.jpg": "Dragón Cachy05.png",
+    "nagare.jpg": "Ryucach.png",
+    "shima.jpg": "Dragón Cachy.png",
+    "obsidiana.png": "Dragón Cachy5.png",
+}
 W, H = 2560, 1440
 CYAN = (34, 211, 238)
 VIOLETA = (199, 125, 255)
-IMAGEN_DRAGON = Path("/mnt/datos/giodeos/Imágenes/RyuCach/Dragón Cachy05.png")
+IMAGEN_DRAGON = IMAGENES / "ryu.jpg"
 # Paleta del diseño A (tomada de la imagen Dragón Cachy05)
 A_TITULO = (53, 214, 255)
 A_TARJETA = (4, 16, 30, 205)
@@ -80,6 +92,10 @@ def tope_centrado(ttf, pf2, tam, cy):
 
 
 def buscar_fuente(familia):
+    # Primero las fuentes del repositorio: el GRUB se instala antes que las fuentes del sistema
+    propia = BASE.parent / "assets/fonts" / (familia.replace(" ", "") + ".ttf")
+    if propia.exists():
+        return str(propia)
     salida = subprocess.run(
         ["fc-match", "-f", "%{family}|%{file}", familia],
         capture_output=True, text=True, check=True).stdout
@@ -122,7 +138,7 @@ def barra_seleccion(destino, alto, color, radio):
 def preparar_carpeta(nombre):
     if not (ORIGEN / "background.png").exists():
         sys.exit(f"Falta {ORIGEN}/background.png (el tema ryu-actual).")
-    d = THEMES / nombre
+    d = SALIDA / nombre
     d.mkdir(parents=True, exist_ok=True)
     shutil.copytree(ORIGEN / "icons", d / "icons", dirs_exist_ok=True)
     shutil.copy(ORIGEN / "terminus-18.pf2", d / "terminus-18.pf2")
@@ -214,7 +230,7 @@ terminal-border: "0"
     print("Tema Ryu_Grub_01 listo en", d)
 
 
-IMAGEN_NAGARE = Path("/mnt/datos/giodeos/Imágenes/RyuCach/Ryucach.png")
+IMAGEN_NAGARE = IMAGENES / "nagare.jpg"
 N_PLATA = (222, 236, 255)
 
 
@@ -354,7 +370,7 @@ terminal-border: "0"
     print("Tema Ryu_Grub_02 listo en", d, "· título:", titulo)
 
 
-IMAGEN_SHIMA = Path("/mnt/datos/giodeos/Imágenes/RyuCach/Dragón Cachy.png")
+IMAGEN_SHIMA = IMAGENES / "shima.jpg"
 
 
 def pixmap_isla(destino, prefijo, alto, relleno, borde, grosor, radio):
@@ -483,7 +499,6 @@ terminal-border: "0"
     print("Tema Ryu_Grub_03 listo en", d, f"· título: {titulo} · entradas visibles: {N_ITEMS}")
 
 
-IMAGEN_ARCADE = Path("/mnt/datos/giodeos/Imágenes/RyuCach/Fortaleza Dragón espectral.png")
 FUENTE_ARCADE = BASE / "fuentes" / "PressStart2P-Regular.ttf"     # SIL OFL (ver fuentes/)
 ARC_AMARILLO = (255, 212, 0)
 ARC_AZUL = (33, 33, 255)
@@ -708,7 +723,7 @@ terminal-border: "0"
 ''')
     print("Tema Ryu_Grub_04 listo en", d, f"· título: {titulo} · entradas visibles: {N_ITEMS}")
 
-IMAGEN_OBSIDIANA = Path("/mnt/datos/giodeos/Imágenes/RyuCach/Dragón Cachy5.png")
+IMAGEN_OBSIDIANA = IMAGENES / "obsidiana.png"
 
 
 def logo_hexagono(imagen, radio, grosor=6):
@@ -954,6 +969,37 @@ def ver(nombre, captura=None):
     print("\n".join(lineas[:15]) if lineas else "(GRUB no mostró errores)")
 
 
+def traer_imagenes():
+    """Copia al repositorio (grub/imagenes) los originales que usan los temas, ya reducidos."""
+    def plano(s):
+        return unicodedata.normalize("NFC", s).lower()
+    try:
+        fotos = subprocess.run(["xdg-user-dir", "PICTURES"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        fotos = ""
+    raiz = Path(fotos) if fotos else Path.home() / "Imágenes"
+    hallados = {}
+    for ruta in sorted(raiz.rglob("*")):
+        if ruta.suffix.lower() == ".png":
+            hallados.setdefault(plano(ruta.name), ruta)
+    IMAGENES.mkdir(exist_ok=True)
+    faltan = []
+    for destino, original in ORIGINALES.items():
+        ruta = hallados.get(plano(original))
+        if not ruta:
+            faltan.append(original)
+            continue
+        img = Image.open(ruta)
+        img.thumbnail((W, W), Image.LANCZOS)
+        if destino.endswith(".jpg"):
+            img.convert("RGB").save(IMAGENES / destino, quality=95, subsampling=0)
+        else:
+            img.save(IMAGENES / destino, optimize=True)
+        print(f"  ✓ {original} -> grub/imagenes/{destino}")
+    if faltan:
+        sys.exit("  ✗ No encontré en " + str(raiz) + ": " + ", ".join(faltan))
+
+
 def main():
     args = sys.argv[1:]
     titulo = "RyuOS"
@@ -970,6 +1016,8 @@ def main():
             sys.exit("Falta el número después de --items")
         items = int(args[i + 1])
         del args[i:i + 2]
+    if args == ["imagenes"]:
+        return traer_imagenes()
     if args == ["capturas"]:
         print("Sacando la vista previa de cada tema (unos 20 s por tema)...")
         for nombre in TEMAS:

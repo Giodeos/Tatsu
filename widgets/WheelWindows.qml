@@ -17,6 +17,9 @@ Item {
     function scrollBy(dy) { list.scrollBy(dy); }
 
     readonly property var rows: [
+        { t: "title", text: "Ventanas" },
+        { t: "slider", label: "Grosor del borde", key: "windows.borderWidth", prop: "windowBorder", from: 0, to: 8, unit: " px", zeroText: "Apagado" },
+
         { t: "title", text: "Notificaciones" },
         { t: "switch", label: "No molestar", key: "notif:dnd", get: function () { return Notifications.dnd; } },
         { t: "choice", label: "Duración del globo", key: "notifications.timeout", prop: "notifTimeout",

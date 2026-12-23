@@ -5,6 +5,7 @@ set -e
 SRC=/opt/KDE-Rounded-Corners
 
 chown -R root:root "$SRC"
+export HOME=/root
 cd "$SRC"
 
 echo ":: Ryu: actualizando código de Rounded Corners..."

@@ -20,7 +20,28 @@ IMG="${IMG#file://}"
 if [ ! -f "$IMG" ]; then
     IMG=$(printf '%b' "$(printf '%s' "$IMG" | sed 's/%\([0-9A-Fa-f][0-9A-Fa-f]\)/\\x\1/g')")
 fi
+# Instalación nueva: KDE no guarda ruta (usa el fondo del tema global) o guarda la carpeta de un fondo de KDE
+if [ -z "$IMG" ]; then
+    LNF=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default org.kde.breeze.desktop)
+    IMG=$(kreadconfig6 --file "/usr/share/plasma/look-and-feel/$LNF/contents/defaults" --group Wallpaper --key Image)
+    [ -n "$IMG" ] && [ "${IMG#/}" = "$IMG" ] && IMG="/usr/share/wallpapers/$IMG"
+fi
+if [ -d "$IMG" ]; then
+    IMG=$(find "$IMG"/contents/images_dark "$IMG"/contents/images -type f 2>/dev/null | sort -V | tail -n 1)
+fi
 [ -f "$IMG" ] || { echo "ryu-sync-fondo: la imagen no existe: $IMG"; exit 0; }
+
+# La pantalla de bloqueo de KDE usa el mismo fondo (los fondos propios de KDE se dejan como están)
+case "$IMG" in
+    /usr/share/wallpapers/*) ;;
+    *)
+        LOCK=(--file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General)
+        if [ "$(kreadconfig6 "${LOCK[@]}" --key Image)" != "file://$IMG" ]; then
+            kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
+            kwriteconfig6 "${LOCK[@]}" --key Image "file://$IMG"
+            kwriteconfig6 "${LOCK[@]}" --key PreviewImage "file://$IMG"
+        fi ;;
+esac
 
 # Si ya se procesó este fondo, no hacer nada
 mkdir -p "$(dirname "$STATE")"

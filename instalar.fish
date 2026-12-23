@@ -186,4 +186,11 @@ if test (count $MANUAL) -gt 0
 end
 echo
 echo "  Registro completo: $LOG"
-aviso "Cierra sesión y vuelve a entrar para terminar (atajos, KWin y cursor)."
+if test $SUELTO -eq 0
+    aviso "Falta reiniciar para terminar (GRUB, inicio de sesión, atajos, cursor y apps Flatpak)."
+    if pregunta "¿Reiniciar ahora? Guarda antes lo que tengas abierto." s
+        systemctl reboot
+    end
+else
+    aviso "Cierra sesión y vuelve a entrar para terminar (atajos, KWin y cursor)."
+end

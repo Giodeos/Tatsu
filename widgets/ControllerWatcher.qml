@@ -45,9 +45,16 @@ Scope {
     }
 
     // ---------- Reglas ----------
-    function activate() {
-        if (!GamingMode.active && Date.now() >= root.blockedUntil)
-            GamingMode.change(true);
+    // force: el usuario acaba de decir «Sí» en la pregunta, no hay espera
+    function activate(force) {
+        if (GamingMode.active) return;
+        const left = root.blockedUntil - Date.now();
+        if (!force && left > 0) {
+            root.notice("Modo Gaming en espera", "Saliste a mano: el control vuelve a activarlo en "
+                + Math.ceil(left / 60000) + " min. Para entrar ya: Super+Ctrl+G");
+            return;
+        }
+        GamingMode.change(true);
     }
 
     function plugged(path, id, name) {
@@ -64,7 +71,7 @@ Scope {
         if (known === undefined)
             GamingPrompts.askControl(id, name);
         else if (known.use)
-            root.activate();
+            root.activate(false);
     }
 
     function unplugged(path, id, name) {
@@ -84,7 +91,7 @@ Scope {
 
         function onControlReady(id) {
             if (GamingMode.active) root.openLauncher();
-            else if (id !== "") root.activate();
+            else if (id !== "") root.activate(true);
         }
 
         function onExitAnswered(leave) {

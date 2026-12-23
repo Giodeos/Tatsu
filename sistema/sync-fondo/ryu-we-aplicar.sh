@@ -62,9 +62,39 @@ fi
 
 log="${XDG_CACHE_HOME:-$HOME/.cache}/tatsu/we-error.log"
 mkdir -p "${log%/*}"
-if ! err=$(busctl --user call "$bus" /org/waywallen/waywallen/Daemon \
-    org.waywallen.waywallen.Daemon1 ApplyByFilePath s "$target" 2>&1); then
-    printf '%s\n%s\n%s\n\n' "$(date '+%F %T')" "$target" "$err" >> "$log"
-    aviso "Waywallen no pudo aplicar este fondo."
+
+orden() {
+    busctl --user --timeout=60 call "$bus" /org/waywallen/waywallen/Daemon \
+        org.waywallen.waywallen.Daemon1 "$@" 2>&1
+}
+
+# Por su número del Workshop sirve para todos los tipos y rutas. Si no lo tiene,
+# por archivo; un fondo web se identifica por su carpeta, no por el index.html
+id=${dir##*/}
+aplicar() {
+    case "$id" in
+        *[!0-9]*|'') ;;
+        *) err=$(orden ApplyByExternalId s "$id") && return 0 ;;
+    esac
+    err=$(orden ApplyByFilePath s "$target") && return 0
+    case "$target" in
+        *.html|*.htm) err=$(orden ApplyByFilePath s "${target%/*}") && return 0 ;;
+    esac
+    return 1
+}
+
+if ! aplicar; then
+    # Waywallen solo aplica lo que está en su biblioteca: se le registra la carpeta
+    # de Steam y se le pide que lea los fondos (la primera vez, o si hay nuevos)
+    aqui=$(dirname "$0")
+    sh "$aqui/ryu-we-buscar.sh" | (
+        set --
+        while IFS= read -r d; do set -- "$@" "$d"; done
+        python3 "$aqui/ryu-we-registrar.py" "$@"
+    ) >> "$log" 2>&1
+    if ! aplicar; then
+        printf '%s\n%s\n%s\n\n' "$(date '+%F %T')" "$target" "$err" >> "$log"
+        aviso "Waywallen no pudo aplicar este fondo."
+    fi
 fi
 exit 0

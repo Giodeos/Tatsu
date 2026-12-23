@@ -28,7 +28,7 @@ El instalador copia estos complementos tal como se publicaron, para instalarlos 
 - Autor original: Eon S. Jeon; versión mantenida por anametologin
 - URL: https://codeberg.org/anametologin/Krohnkite
 - Licencia: MIT (texto abajo)
-- Versión: 0.9.11.0
+- Versión: 0.9.11.0, con dos cambios de Tatsu: la ventana flotante respeta los espacios del mosaico y las apps que se abren maximizadas entran al mosaico
 
 ```
 MIT License

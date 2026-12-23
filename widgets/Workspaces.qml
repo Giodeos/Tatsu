@@ -10,8 +10,9 @@ import qs.services
 //  · Una sola pantalla: 1–5 siempre; 6–10 solo con ventanas.
 //  · Varias pantallas: el rango de settings.json
 //    (workspaces.screenRanges), p. ej. KTC 1–5 y TV 6–10.
-//  Siempre se muestran también el escritorio actual de la
-//  pantalla y los que tienen ventanas en ella.
+//    Cada barra muestra solo los suyos (KWinDesktops.ranges).
+//  Con una sola se muestran también el escritorio actual y los
+//  que tienen ventanas.
 //  Clic = ir a ese escritorio · rueda = anterior / siguiente.
 // ============================================================
 
@@ -26,10 +27,8 @@ Item {
 
     readonly property var visibleList: {
         const total = KWinDesktops.total;
-        const ranges = Theme.wsScreenRanges;
-        let base = [1, Theme.wsAlwaysVisible];
-        if (Quickshell.screens.length > 1 && ranges && ranges[root.screenName])
-            base = ranges[root.screenName];
+        const range = KWinDesktops.ranges[root.screenName];
+        const base = range ? range : [1, Theme.wsAlwaysVisible];
 
         const set = {};
         for (let n = base[0]; n <= Math.min(base[1], total); n++)
@@ -39,7 +38,7 @@ Item {
             set[root.occupiedList[i]] = true;
 
         return Object.keys(set).map(Number)
-            .filter(n => n >= 1 && n <= total)
+            .filter(n => range ? n >= range[0] && n <= range[1] : n >= 1 && n <= total)
             .sort((a, b) => a - b);
     }
 

@@ -5,8 +5,11 @@
 # --- Colores desde el fondo actual (matugen) y esquema Ryu en KDE ---
 info "Colores: tomando los colores del fondo actual"
 rm -f ~/.local/state/tatsu/sync-fondo-last
-if bash $TATSU/sistema/sync-fondo/ryu-sync-fondo.sh >/dev/null 2>&1; and test -s ~/.config/tatsu/colors.json
+bash $TATSU/sistema/sync-fondo/ryu-sync-fondo.sh >> $LOG 2>&1
+if test -s ~/.config/tatsu/colors.json
     ok "Colores de Tatsu creados desde tu fondo"
+else if bash $TATSU/sistema/sync-fondo/ryu-matugen.sh $TATSU/assets/gaming/gaming.png vibrant 0 >> $LOG 2>&1; and test -s ~/.config/tatsu/colors.json
+    ok "Colores iniciales de Tatsu creados (cambian al elegir un fondo con Super+Ctrl+W)"
 else
     aviso "No se pudieron sacar los colores del fondo; Tatsu usará su paleta de respaldo hasta que elijas un fondo"
 end

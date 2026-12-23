@@ -1,0 +1,5 @@
+#!/bin/sh
+# Tatsu · abre el navegador predeterminado del usuario (Super+B)
+app=$(xdg-settings get default-web-browser 2>/dev/null)
+[ -n "$app" ] && gtk-launch "$app" && exit 0
+exec chromium

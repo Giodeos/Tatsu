@@ -24,7 +24,7 @@ import tempfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-THEMES = BASE / "themes"
+SALIDA = Path.home() / ".cache/tatsu/grub"      # aquí se arma el tema (no se toca el repositorio)
 PREVIEWS = BASE / "previews"
 RESPALDOS = Path("/var/lib/ryu-grub")
 DEFAULT_GRUB = Path("/etc/default/grub")
@@ -117,9 +117,11 @@ def nombre_del_sistema():
 
 
 def armar_tema(tema, nombre, items):
+    SALIDA.mkdir(parents=True, exist_ok=True)
     r = subprocess.run([sys.executable, str(BASE / "ryu_grub.py"), "armar", tema,
                         "--nombre", nombre, "--items", str(items)],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True,
+                       env={**os.environ, "TATSU_GRUB_SALIDA": str(SALIDA)})
     if r.returncode != 0:
         sys.exit(f"No se pudo armar el tema:\n{r.stdout}{r.stderr}")
 
@@ -215,7 +217,7 @@ def main():
 
     print(f"\nTema: {tema} · título: {nombre} · menú: {menu} · espera: {espera} s")
     armar_tema(tema, nombre, n_items)
-    print("✓ Tema armado en", THEMES / tema)
+    print("✓ Tema armado en", SALIDA / tema)
 
     valores = {
         "GRUB_THEME": f'"/boot/grub/themes/{tema}/theme.txt"',
@@ -252,7 +254,7 @@ def main():
         destino = Path("/boot/grub/themes") / tema
         sudo("mkdir", "-p", "/boot/grub/themes")
         sudo("rm", "-rf", str(destino))
-        sudo("cp", "-a", str(THEMES / tema), str(destino))
+        sudo("cp", "-a", str(SALIDA / tema), str(destino))
         with tempfile.NamedTemporaryFile("w", delete=False) as f:
             f.write(nuevo)
         sudo("cp", f.name, str(DEFAULT_GRUB))

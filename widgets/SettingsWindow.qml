@@ -338,7 +338,7 @@ PanelWindow {
                                  + "• Para cambiar la ciudad: escribe el nombre, pulsa Enter y elige un resultado; su clima aparece a la derecha antes de aplicar.\n"
                                  + "• La dirección iCal se guarda al instante con su botón Guardar.\n\n",
                                  "desktop": "• El diseño del lanzador y del selector de fondos se aplica con Aplicar; las fotos de la derecha muestran cómo se ve cada uno.\n• La escala de cada pantalla se cambia en KDE: el botón abre ese módulo.\n\n",
-                                 "windows": "• Los botones de animaciones abren el módulo de KDE que corresponde.\n• No molestar actúa al instante; las duraciones se aplican con Aplicar.\n• Con No molestar solo salen las urgentes; el resto queda en el historial de la campana.\n\n",
+                                 "windows": "• Grosor del borde marca la ventana activa; se ve al pulsar Aplicar.\n• Los botones de animaciones abren el módulo de KDE que corresponde.\n• No molestar actúa al instante; las duraciones se aplican con Aplicar.\n• Con No molestar solo salen las urgentes; el resto queda en el historial de la campana.\n\n",
                                  "gaming": "• Aquí todo se guarda al instante.\n• Olvidar un control hace que se vuelva a preguntar al conectarlo.\n\n",
                                  "general": "Problemas comunes\n"
                                  + "• Vincular un control o audífonos por Bluetooth: pon el dispositivo en modo de emparejar, "
@@ -1470,6 +1470,35 @@ PanelWindow {
                             id: windowControls
                             width: 560
                             spacing: Theme.spacing.lg
+
+                            // ----- Borde de la ventana activa -----
+                            RyuText {
+                                text: "Ventanas"
+                                height: 38
+                                verticalAlignment: Text.AlignVCenter
+                                color: Theme.surfaceText
+                                size: Theme.font.lg
+                                weight: Theme.font.bold
+                            }
+                            SettingsSlider {
+                                title: "Grosor del borde"
+                                from: 0
+                                to: 8
+                                unit: " px"
+                                percent: SettingsPanel.windowBorder
+                                valueText: SettingsPanel.windowBorder === 0 ? "Apagado" : ""
+                                onPicked: v => SettingsPanel.stage("windows.borderWidth", v)
+                            }
+                            RyuText {
+                                x: 170 + Theme.spacing.xs
+                                width: parent.width - x
+                                wrapMode: Text.WordWrap
+                                text: "Borde de color de la ventana activa."
+                                color: Theme.surfaceVariantText
+                                size: Theme.font.sm
+                            }
+
+                            Item { width: 1; height: Theme.spacing.xs }
 
                             // ----- Animaciones (las maneja KDE) -----
                             RyuText {

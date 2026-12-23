@@ -93,6 +93,10 @@ Singleton {
                 property int hideDelay: 2              // segundos que dura el aviso de volumen y brillo
             }
 
+            property JsonObject windows: JsonObject {
+                property int borderWidth: 3            // borde de la ventana activa (px; lo dibuja KWin)
+            }
+
             property JsonObject bar: JsonObject {
                 property string design: "ryuketsu"            // ryuketsu | nagare | shima | tama
                 property string position: "top"            // top | bottom | left | right
@@ -124,7 +128,7 @@ Singleton {
                 property string launchStyle: "wiggle"       // bounce | pulse | wiggle | none
                 property bool poof: true
                 property bool showLabels: false
-                property bool autoHide: false
+                property bool autoHide: true
                 property bool hideInGaming: true
                 property bool reserveSpace: false           // true = las ventanas no pasan por debajo
             }
@@ -322,6 +326,7 @@ Singleton {
     readonly property int notifTimeout: settings.notifications.timeout
     readonly property bool notifDnd: settings.notifications.dnd
     readonly property int osdHideDelay: settings.osd.hideDelay
+    readonly property int windowBorder: settings.windows.borderWidth
 
     // ---------- Barra: diseño y posición ----------
     // ryuketsu = Ryūketsu, nagare = Nagare,

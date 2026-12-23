@@ -136,7 +136,6 @@ PanelWindow {
             required property int index
 
             readonly property bool current: root.selected === button.index
-            readonly property bool pendingTask: button.modelData.action === "hibernate"
 
             // Avance propio: cada botón sale 0,07 s después del anterior
             readonly property real p: 1 - Math.pow(1 - Math.max(0, Math.min(1, (root.time - button.index * 0.07) / 0.6)), 3)
@@ -180,14 +179,13 @@ PanelWindow {
                 font.family: Theme.font.icons
                 font.pixelSize: Math.max(1, Math.round(68 * root.u))
                 color: button.current ? Theme.primaryText : Theme.surfaceText
-                opacity: button.pendingTask ? 0.45 : 1
             }
 
             RyuText {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: parent.bottom
                 anchors.topMargin: 6 * root.u
-                text: button.pendingTask && button.current ? "Hibernar (pendiente)" : button.modelData.label
+                text: button.modelData.label
                 size: Math.max(11, Math.round(26 * root.u))
                 color: Theme.clockText
             }

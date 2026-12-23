@@ -1,3 +1,12 @@
-function tv-on --description "Enciende el TV a la derecha del KTC"
-    kscreen-doctor output.HDMI-A-1.enable output.HDMI-A-1.mode.3840x2160@60 output.HDMI-A-1.scale.1.8 output.DP-3.position.0,0 output.HDMI-A-1.position.2560,0 output.DP-3.priority.1
+function tv-on --description "Enciende la segunda pantalla (monitor o TV) a la derecha de la principal"
+    set -l p (__tatsu_pantallas)
+    if test (count $p) -lt 3
+        echo "Solo hay una pantalla conectada."
+        return 1
+    end
+    # Se quitan las copias: dos pantallas copiándose entre sí dejan a KWin sin imagen
+    kscreen-doctor output.$p[1].mirror.none output.$p[2].mirror.none \
+        output.$p[1].enable output.$p[2].enable \
+        output.$p[1].position.0,0 output.$p[2].position.$p[3],0 \
+        output.$p[1].priority.1 output.$p[2].priority.2
 end

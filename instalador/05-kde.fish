@@ -44,8 +44,9 @@ kw kwinrc Effect-overview BorderActivate 9
 kw kwinrc Plugins blurEnabled true
 kw kwinrc Effect-blur BlurStrength 8
 kw kwinrc Effect-blur NoiseStrength 0
-kw kwinrc Plugins kwin6_effect_hexagonEnabled true
-kw kwinrc Plugins scaleEnabled false
+# Escalar al abrir y cerrar. Hexagon queda instalado, pero apagado: deforma la ventana mientras Krohnkite la acomoda
+kw kwinrc Plugins kwin6_effect_hexagonEnabled false
+kw kwinrc Plugins scaleEnabled true
 kw kwinrc Plugins fadeEnabled false
 kw kwinrc Plugins glideEnabled false
 kw kwinrc Plugins squashEnabled false
@@ -62,7 +63,29 @@ kw kwinrc Plugins ryu-restoreEnabled true
 kw kwinrc Plugins kwin4_effect_shapecornersEnabled true
 
 # --- Bordes redondeados (Rounded Corners) ---
+# KWin solo carga efectos hechos para su versión exacta y el paquete de CachyOS suele ir atrasado.
+# Por eso se compila aquí, y un gancho de pacman lo recompila solo en cada actualización de KWin.
+info "Bordes de ventana: preparando Rounded Corners para tu versión de KWin (tarda un par de minutos)"
+sudo pacman -S --needed --noconfirm git cmake extra-cmake-modules base-devel qt6-tools vulkan-headers >> $LOG 2>&1
+if not test -d /opt/KDE-Rounded-Corners/.git
+    sudo git clone --quiet https://github.com/matinlotfali/KDE-Rounded-Corners /opt/KDE-Rounded-Corners >> $LOG 2>&1
+end
+if tiene_paquete kwin-effect-rounded-corners
+    sudo pacman -R --noconfirm kwin-effect-rounded-corners >> $LOG 2>&1
+end
+sudo install -Dm755 $TATSU/sistema/rounded-corners/ryu-corners-rebuild /usr/local/bin/ryu-corners-rebuild
+sudo install -Dm644 $TATSU/sistema/rounded-corners/ryu-corners.hook /etc/pacman.d/hooks/ryu-corners.hook
+if sudo /usr/local/bin/ryu-corners-rebuild >> $LOG 2>&1
+    ok "Rounded Corners listo (se actualizará solo con KWin)"
+else
+    sudo rm -f /etc/pacman.d/hooks/ryu-corners.hook
+    sudo pacman -S --needed --noconfirm kwin-effect-rounded-corners >> $LOG 2>&1
+    fallo "Bordes de ventana: no se pudo compilar Rounded Corners (detalles en $LOG); se dejó el paquete de CachyOS"
+end
 kw kwinrc Round-Corners Size 12
+set -l grosor (jq -r '.windows.borderWidth // 3' ~/.config/tatsu/settings.json 2>/dev/null)
+test -n "$grosor"; or set grosor 3
+kw kwinrc Round-Corners OutlineThickness $grosor
 kw kwinrc Round-Corners InactiveCornerRadius 12
 kw kwinrc Round-Corners SecondOutlineThickness 0
 kw kwinrc Round-Corners InactiveSecondOutlineThickness 0
@@ -99,7 +122,9 @@ else
 end
 
 # --- Arreglo opcional: congelamiento al conectar un segundo monitor o TV ---
-if quiere OPC_TV "¿Tu PC se congela al conectar un segundo monitor o TV?"
+if test "$SUELTO" -gt 0; and test -f ~/.config/environment.d/kwin-ra24.conf
+    ok "Arreglo del TV: ya estaba aplicado"
+else if quiere OPC_TV "¿Tu PC se congela al conectar un segundo monitor o TV?"
     mkdir -p ~/.config/environment.d
     echo "KWIN_FORCE_SW_CURSOR=1" > ~/.config/environment.d/kwin-ra24.conf
     ok "Arreglo del TV aplicado (KWIN_FORCE_SW_CURSOR=1)"
@@ -107,4 +132,5 @@ end
 
 # --- Aplicar en KWin sin cerrar sesión ---
 qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
+qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect kwin4_effect_shapecorners >/dev/null 2>&1
 ok "KWin recargado"

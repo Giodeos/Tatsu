@@ -132,7 +132,7 @@ PanelWindow {
     property var expSec: null
     // Vista de la sección expandida (null si todavía no tiene controles)
     readonly property var view: !expSec ? null : (expSec.id === "toggles" ? togglesView : (expSec.id === "gaming" ? gamingView : (expSec.id === "dock" ? dockView : (expSec.id === "appearance" ? appearanceView : (expSec.id === "bar" ? barView : (expSec.id === "texts" ? textsView : (expSec.id === "time" ? timeView : (expSec.id === "desktop" ? desktopView : (expSec.id === "windows" ? windowsView : null)))))))))
-    property real spin: 0        // vueltas: 0 a 1 = 3 vueltas completas
+    property real spin: 0        // vueltas: 0 a 1 = 1 vuelta completas
     property real hop: 0         // salto de tamaño (rebote de pelota)
     readonly property real panelR: 300 * u
     // Radio mayor de un hexágono: a ese tamaño se dibujan y el giro solo los escala
@@ -175,7 +175,7 @@ PanelWindow {
     }
 
     // Entrada en dos tiempos: (1) crece de pequeño a grande mientras viaja y da
-    // 3 vueltas; (2) al acomodarse salta como una pelota; (3) aparecen los controles.
+    // 1 vuelta; (2) al acomodarse salta como una pelota; (3) aparecen los controles.
     SequentialAnimation {
         id: expandAnim
         ParallelAnimation {
@@ -398,7 +398,7 @@ PanelWindow {
         r: win.mix(win.rOf(0), win.panelR, win.ex) * (1 + win.hop)
         cx: win.mix(win.cxOf(0), win.panelCx, win.ex)
         cy: win.mix(win.cyOf(0), win.height / 2, win.ex)
-        rot: 30 * win.ex + 1080 * win.spin
+        rot: 30 * win.ex + 360 * win.spin
         contentOpacity: win.cont
         title: win.expSec ? win.expSec.label : ""
         icon: win.expSec ? win.expSec.icon : 0

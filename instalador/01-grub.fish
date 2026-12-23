@@ -7,9 +7,7 @@
 if not test -f /etc/default/grub
     aviso "Este equipo no usa GRUB: se salta el tema de arranque."
 else if quiere OPC_GRUB "¿Instalar un tema de Tatsu para el GRUB (menú de arranque)?"
-    if not command -q python3
-        sudo pacman -S --needed --noconfirm python
-    end
+    sudo pacman -S --needed --noconfirm python python-pillow
     info "GRUB: elige el tema y el título (antes de cambiar nada se hace una copia de seguridad)"
     if python3 $TATSU/grub/ryu_grub_instalar.py --aplicar
         ok "Tema de GRUB instalado. Lo verás al reiniciar."

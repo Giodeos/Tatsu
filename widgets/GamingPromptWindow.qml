@@ -18,7 +18,7 @@ PanelWindow {
     color: "transparent"
     visible: root.shown
     exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.namespace: "ryu-gaming-prompt"
+    WlrLayershell.namespace: "dock"
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: root.shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 

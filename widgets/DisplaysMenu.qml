@@ -16,7 +16,7 @@ PanelWindow {
     color: "transparent"
     visible: Displays.shown || root.t > 0
     exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.namespace: "ryu-displays"
+    WlrLayershell.namespace: "dock"    // con otro nombre, Krohnkite la trata como ventana y la corre
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: Displays.shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 

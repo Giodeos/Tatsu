@@ -29,9 +29,9 @@ NoiseStrength=0
 blurEnabled=true
 fadedesktopEnabled=false
 krohnkiteEnabled=true
-kwin6_effect_hexagonEnabled=true
+kwin6_effect_hexagonEnabled=false
 magiclampEnabled=true
-scaleEnabled=false
+scaleEnabled=true
 slideEnabled=true
 squashEnabled=false
 
@@ -42,6 +42,7 @@ DisableOutlineTile=false
 DisableRoundTile=false
 InactiveCornerRadius=12
 InactiveSecondOutlineThickness=0
+OutlineThickness=3
 SecondOutlineThickness=0
 Size=12
 
