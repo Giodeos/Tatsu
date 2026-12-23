@@ -69,7 +69,9 @@ qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$NAME" > /de
 
 ID=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$JS" "$NAME")
 if [ -n "$ID" ] && [ "$ID" != "-1" ]; then
-    qdbus6 org.kde.KWin /Scripting/Script"$ID" org.kde.kwin.Script.run > /dev/null 2>&1
+    # «start» y no /Scripting/Script$ID: tras descargar otros guiones, KWin
+    # repite números y «run» puede caer en el guion equivocado
+    qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start > /dev/null 2>&1
 fi
 
 # KDE recuerda si la ultima vez estuvo maximizada: se borra para que abra normal

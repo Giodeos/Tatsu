@@ -105,7 +105,19 @@ Singleton {
     }
 
     // Si la shell se reinició con el modo puesto, restaura el sistema
-    Component.onCompleted: root.system("off")
+    // Guion de KWin: el juego no queda detrás del lanzador (ryu-juegos.js)
+    function loadGameRule() {
+        Quickshell.execDetached(["sh", "-c",
+            "k='qdbus6 org.kde.KWin /Scripting'; s=org.kde.kwin.Scripting; "
+            + "$k $s.unloadScript ryu-juegos >/dev/null 2>&1; sleep 1; "
+            + "$k $s.loadScript \"$1\" ryu-juegos >/dev/null && $k $s.start",
+            "sh", Quickshell.shellPath("sistema/kwin/ryu-juegos.js")]);
+    }
+
+    Component.onCompleted: {
+        root.system("off");
+        root.loadGameRule();
+    }
 
     function enable() {
         if (root.active)

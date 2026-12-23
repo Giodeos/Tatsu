@@ -307,6 +307,11 @@ Singleton {
     // ---------- Abrir y cerrar ----------
     function open(screen) {
         if (root.shown) return;
+        // Sin pantalla (atajo o barra): la que tiene el foco
+        if (screen === "") {
+            screenQuery.running = true;
+            return;
+        }
         root.screenName = screen;
         root.shown = true;
     }
@@ -322,6 +327,18 @@ Singleton {
     function toggle(screen) {
         if (root.shown) root.requestClose();
         else root.open(screen);
+    }
+
+    // Pregunta a KWin qué pantalla tiene el foco
+    Process {
+        id: screenQuery
+        command: ["qdbus6", "org.kde.KWin", "/KWin", "org.kde.KWin.activeOutputName"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                root.screenName = this.text.trim();
+                root.shown = true;
+            }
+        }
     }
 
     IpcHandler {

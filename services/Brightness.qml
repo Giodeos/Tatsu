@@ -69,18 +69,27 @@ Singleton {
     // ---------- Cambios (de Tatsu, de KDE o de atajos) ----------
     Process {
         id: watchProc
+        // Sin --object-path: KDE avisa a veces desde la raíz y no desde display0.
+        // Ante cualquier aviso de brillo se vuelve a leer el valor.
         command: ["setpriv", "--pdeathsig", "TERM", "stdbuf", "-oL", "gdbus", "monitor", "--session",
-                  "--dest", root.service, "--object-path", root.path]
+                  "--dest", root.service]
         stdout: SplitParser {
             onRead: line => {
-                const m = line.match(/'Brightness': <(\d+)>/);
-                if (!m) return;
-                if (root.pending >= 0 || Date.now() - root.lastSet < 800) return;
-                root.value = parseInt(m[1]) / root.maxRaw;
+                if (line.indexOf("Brightness") >= 0) rereadTimer.restart();
             }
         }
         // Si se cae (p. ej. KDE reinicia PowerDevil), se vuelve a conectar
         onExited: restartTimer.restart()
+    }
+
+    Timer {
+        id: rereadTimer
+        interval: 250
+        onTriggered: {
+            if (root.pending >= 0 || Date.now() - root.lastSet < 800) return;
+            if (readProc.running) restart();
+            else readProc.running = true;
+        }
     }
 
     Timer {

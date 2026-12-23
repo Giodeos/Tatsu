@@ -44,6 +44,34 @@ Scope {
             Quickshell.execDetached(["bash", root.script, "cerrar", root.opened]);
     }
 
+    // ---------- Salir de Heronite = salir del modo ----------
+    // Con «Mantener en la bandeja», cerrar la ventana no mata el programa;
+    // «Salir de Heronite» sí: ahí se sale del modo sin preguntar.
+    property bool sawHeronite: false
+
+    Timer {
+        interval: 2000
+        repeat: true
+        running: GamingMode.active && GameSettings.launcher === "heronite"
+        onRunningChanged: root.sawHeronite = false
+        onTriggered: if (!heroniteProc.running) heroniteProc.running = true
+    }
+
+    Process {
+        id: heroniteProc
+        command: ["pgrep", "-x", "heronite-rs"]
+        onExited: (code, status) => {
+            if (code === 0) {
+                root.sawHeronite = true;
+            } else if (code === 1 && root.sawHeronite && GamingMode.active) {
+                root.sawHeronite = false;
+                root.leavingByControl = true;
+                if (GamingPrompts.kind === "exit") GamingPrompts.cancel();
+                GamingMode.change(false);
+            }
+        }
+    }
+
     // ---------- Reglas ----------
     // force: el usuario acaba de decir «Sí» en la pregunta, no hay espera
     function activate(force) {

@@ -89,7 +89,7 @@ Singleton {
                 "f=\"${XDG_RUNTIME_DIR:-/tmp}/tatsu-rangos.js\"; { printf 'const RANGOS = %s;\\n' \"$1\"; cat \"$2\"; } > \"$f\"; "
                 + "k='qdbus6 org.kde.KWin'; s=org.kde.kwin.Scripting; "
                 + "$k /Scripting $s.unloadScript ryu-rangos >/dev/null 2>&1; "
-                + "id=$($k /Scripting $s.loadScript \"$f\" ryu-rangos) && $k /Scripting/Script$id org.kde.kwin.Script.run >/dev/null",
+                + "id=$($k /Scripting $s.loadScript \"$f\" ryu-rangos) && $k /Scripting $s.start >/dev/null",
                 "sh", root.rangesText, Quickshell.shellPath("sistema/kwin/ryu-rangos.js")];
             rangesProc.running = true;
         }

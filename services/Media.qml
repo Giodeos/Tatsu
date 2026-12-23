@@ -33,7 +33,7 @@ Singleton {
     function toggleSpotifyWindow() {
         const script = "N=ryu-spotify-toggle; qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript $N >/dev/null 2>&1; "
                      + "id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript \"$1\" $N) || exit 1; "
-                     + "qdbus6 org.kde.KWin /Scripting/Script$id org.kde.kwin.Script.run; "
+                     + "qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start; "
                      + "sleep 1; qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript $N";
         Quickshell.execDetached(["sh", "-c", script, "ryu", Quickshell.shellDir + "/kwin/ryu-spotify-toggle.js"]);
     }
