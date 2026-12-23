@@ -114,6 +114,20 @@ Singleton {
             "sh", Quickshell.shellPath("sistema/kwin/ryu-juegos.js")]);
     }
 
+    // La pantalla del lanzador pasa a ser la principal para los juegos (solo
+    // en Xwayland: paneles y escritorios de KDE quedan igual)
+    Process {
+        running: true
+        command: ["journalctl", "--user", "-f", "-n", "0", "-o", "cat", "SYSLOG_IDENTIFIER=kwin_wayland"]
+        stdout: SplitParser {
+            onRead: line => {
+                const i = line.indexOf("RYU_PRINCIPAL ");
+                if (i >= 0)
+                    Quickshell.execDetached(["xrandr", "--output", line.substring(i + 14).trim(), "--primary"]);
+            }
+        }
+    }
+
     Component.onCompleted: {
         root.system("off");
         root.loadGameRule();

@@ -114,3 +114,37 @@ function ajustar(w) {
 workspace.windowAdded.connect(function (w) {
     if (esJuego(w) && String(w.resourceClass).indexOf("steam_app_") === 0) ajustar(w);
 });
+
+// ---------- Pantalla principal de los juegos ----------
+// Los juegos toman la resolución de la pantalla principal de X11 (Xwayland) y
+// se encogen al perder el foco si están en otra. Se avisa a Tatsu dónde está
+// el lanzador para que esa sea la principal; el escritorio de KDE no cambia.
+function avisarPrincipal(quitada) {
+    const lista = workspace.windowList().filter(x => x !== quitada);
+    if (lista.some(x => esProton(x))) return;        // con un juego abierto no se toca
+    // Con dos lanzadores abiertos manda el que esté a pantalla completa
+    const l = lista.find(x => esLanzador(x) && x.fullScreen) || lista.find(x => esLanzador(x));
+    const o = l && l.output ? l.output : workspace.screenOrder[0];
+    if (o) print("RYU_PRINCIPAL " + o.name);
+}
+function vigilarLanzador(w) {
+    if (w && esLanzador(w)) w.outputChanged.connect(function () { avisarPrincipal(null); });
+}
+// Al encender, apagar o cambiar pantallas (Super+P) KWin repone su principal:
+// se vuelve a avisar cuando ya terminó de acomodarlas
+const esperaPantallas = typeof QTimer === "function" ? new QTimer() : null;
+if (esperaPantallas) {
+    esperaPantallas.singleShot = true;
+    esperaPantallas.interval = 2500;
+    esperaPantallas.timeout.connect(function () { avisarPrincipal(null); });
+    workspace.screensChanged.connect(function () { esperaPantallas.start(); });
+}
+workspace.windowList().forEach(vigilarLanzador);
+workspace.windowAdded.connect(function (w) {
+    vigilarLanzador(w);
+    if (esLanzador(w)) avisarPrincipal(null);
+});
+workspace.windowRemoved.connect(function (w) {
+    if (esLanzador(w) || esProton(w)) avisarPrincipal(w);
+});
+avisarPrincipal(null);
