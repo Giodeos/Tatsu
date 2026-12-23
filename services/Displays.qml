@@ -118,6 +118,7 @@ Singleton {
     function parse(text) {
         let active = "";
         let saved = "";
+        let orig = "";      // tu principal, si un lanzador la cambió
         let json = null;
         const edid = {};
         for (const l of text.split("\n")) {
@@ -125,7 +126,8 @@ Singleton {
             else if (l.startsWith("EDID ")) {
                 const parts = l.split(" ");
                 edid[parts[1]] = parts[2];
-            } else if (l.startsWith("SAVED")) saved = l.slice(5).trim();
+            } else if (l.startsWith("ORIG")) orig = l.slice(4).trim();
+            else if (l.startsWith("SAVED")) saved = l.slice(5).trim();
             else if (l.startsWith("JSON ")) {
                 try { json = JSON.parse(l.slice(5)); } catch (e) { json = null; }
             }
@@ -138,7 +140,7 @@ Singleton {
 
         const rank = o => o.priority > 0 ? o.priority : 99;
         const allOn = list.length > 1 && list.every(o => o.enabled);
-        const lead = list.find(o => o.priority === 1);
+        const lead = list.find(o => o.name === orig) ?? list.find(o => o.priority === 1);
 
         let p = null;
         if (allOn && lead) p = lead;
@@ -174,6 +176,7 @@ Singleton {
             "qdbus6 org.kde.KWin /KWin org.kde.KWin.activeOutputName | sed 's/^/ACTIVE /'; "
             + "for f in /sys/class/drm/card*-*/edid; do d=${f%/edid}; n=${d##*/}; n=${n#card*-}; "
             + "h=$(od -An -tx1 -j8 -N2 \"$f\" 2>/dev/null | tr -d ' \\n'); [ -n \"$h\" ] && echo \"EDID $n $h\"; done; "
+            + "echo \"ORIG $(cat ~/.local/state/tatsu/principal-original 2>/dev/null)\"; "
             + "echo \"SAVED $(kreadconfig6 --file ryu-displays --group main --key primary)\"; "
             + "echo \"JSON $(kscreen-doctor -j | tr -d '\\n')\""]
         stdout: StdioCollector {

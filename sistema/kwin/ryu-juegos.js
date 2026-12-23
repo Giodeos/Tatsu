@@ -116,16 +116,16 @@ workspace.windowAdded.connect(function (w) {
 });
 
 // ---------- Pantalla principal de los juegos ----------
-// Los juegos toman la resolución de la pantalla principal de X11 (Xwayland) y
-// se encogen al perder el foco si están en otra. Se avisa a Tatsu dónde está
-// el lanzador para que esa sea la principal; el escritorio de KDE no cambia.
+// Los juegos toman la resolución de la pantalla principal y se encogen al
+// perder el foco si están en otra. Se avisa a Tatsu dónde está el lanzador
+// para que esa sea la principal mientras tanto (scripts/ryu-principal).
 function avisarPrincipal(quitada) {
     const lista = workspace.windowList().filter(x => x !== quitada);
     if (lista.some(x => esProton(x))) return;        // con un juego abierto no se toca
     // Con dos lanzadores abiertos manda el que esté a pantalla completa
     const l = lista.find(x => esLanzador(x) && x.fullScreen) || lista.find(x => esLanzador(x));
-    const o = l && l.output ? l.output : workspace.screenOrder[0];
-    if (o) print("RYU_PRINCIPAL " + o.name);
+    // "-" = sin lanzador: vuelve la principal que tenías
+    print("RYU_PRINCIPAL " + (l && l.output ? l.output.name : "-"));
 }
 function vigilarLanzador(w) {
     if (w && esLanzador(w)) w.outputChanged.connect(function () { avisarPrincipal(null); });

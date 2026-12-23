@@ -96,6 +96,7 @@ set -g OPC_GRUB no
 set -g OPC_SDDM no
 set -g OPC_HERONITE no
 set -g OPC_MANGORYU no
+set -g OPC_VATIOS no
 set -g OPC_WE no
 set -g OPC_SPOTIFY no
 set -g OPC_HIBERNAR no
@@ -116,6 +117,11 @@ if test (count $argv) -eq 0
     pregunta "¿Usar SDDM con un diseño de Tatsu como pantalla de inicio de sesión?" s; and set OPC_SDDM si
     pregunta "¿Instalar Heronite (lanzador de juegos; será el lanzador por defecto)?" n; and set OPC_HERONITE si
     pregunta "¿Instalar MangoRyu (medidor de FPS y temperaturas dentro de los juegos)?" n; and set OPC_MANGORYU si
+    if test $OPC_MANGORYU = si
+        echo "    Los vatios de la CPU necesitan permiso de lectura de un contador que es solo de root"
+        echo "    (riesgo PLATYPUS, visto solo en laboratorio). No lo uses en PCs compartidos."
+        pregunta "¿Mostrar los vatios de la CPU en MangoRyu?" s; and set OPC_VATIOS si
+    end
     pregunta "¿Preparar fondos de Wallpaper Engine (Waywallen; Wallpaper Engine se compra en Steam)?" n; and set OPC_WE si
     pregunta "¿Instalar Spotify y conectarlo al reproductor de la barra?" n; and set OPC_SPOTIFY si
     pregunta "¿Activar Hibernar (crea un archivo de intercambio del tamaño de tu RAM; te guía paso a paso)?" n; and set OPC_HIBERNAR si
@@ -123,7 +129,7 @@ if test (count $argv) -eq 0
 
     echo
     info "Resumen de lo elegido"
-    echo "  GRUB: $OPC_GRUB · SDDM: $OPC_SDDM · Heronite: $OPC_HERONITE · MangoRyu: $OPC_MANGORYU"
+    echo "  GRUB: $OPC_GRUB · SDDM: $OPC_SDDM · Heronite: $OPC_HERONITE · MangoRyu: $OPC_MANGORYU · Vatios CPU: $OPC_VATIOS"
     echo "  Wallpaper Engine: $OPC_WE · Spotify: $OPC_SPOTIFY · Hibernar: $OPC_HIBERNAR · Arreglo de TV: $OPC_TV"
     echo
     if not pregunta "¿Empezar la instalación?" s

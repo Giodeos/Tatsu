@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Tatsu · pantalla principal mientras hay un lanzador de juegos.
+#   ryu-principal HDMI-A-1   esa pantalla pasa a ser la principal
+#   ryu-principal -          vuelve la que tenías
+# Se usa kscreen-doctor: cambiar la principal solo en Xwayland (xrandr) KDE lo ignora.
+dir="$HOME/.local/state/tatsu"; orig="$dir/principal-original"
+mkdir -p "$dir"
+on=$(kscreen-doctor -j | jq -r '.outputs[] | select(.connected and .enabled) | "\(.priority) \(.name)"' | sort -n | awk '{print $2}')
+[ -n "$on" ] || exit 0
+now=$(echo "$on" | head -n1)
+
+poner() {   # $1 principal, el resto detrás
+    local args=("output.$1.priority.1") n=2 o
+    for o in $on; do
+        [ "$o" = "$1" ] && continue
+        args+=("output.$o.priority.$n"); n=$((n + 1))
+    done
+    kscreen-doctor "${args[@]}" >/dev/null 2>&1
+}
+
+want="$1"
+if [ "$want" = "-" ]; then
+    [ -f "$orig" ] || exit 0
+    want=$(cat "$orig")
+    rm -f "$orig"
+elif [ "$want" != "$now" ]; then
+    [ -f "$orig" ] || echo "$now" > "$orig"
+fi
+# Si esa pantalla está apagada o desconectada, no se toca nada
+echo "$on" | grep -qx "$want" || exit 0
+[ "$want" = "$now" ] || poner "$want"
+[ -f "$orig" ] && [ "$(cat "$orig")" = "$want" ] && rm -f "$orig"
+exit 0

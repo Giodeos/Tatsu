@@ -69,7 +69,21 @@ if quiere OPC_MANGORYU "¿Instalar MangoRyu (FPS y temperaturas dentro de los ju
     sed "s|/home/giodeos|$HOME|g" $TATSU/sistema/gaming/mangoryu.conf > ~/.config/MangoHud/mangoryu.conf
     ok "MangoHud y MangoRyu configurados (Pause abre/cierra, F11 cambia de esquina)"
     manual "MangoRyu en Steam/Heroic: en las opciones de lanzamiento de cada juego pon  $HOME/.local/bin/mangoryu %command%"
-    manual "MangoRyu, vatios de la CPU (opcional, lee el aviso de riesgo antes): bash ~/.local/src/MangoRyu/mangoryu/habilitar-vatios-cpu.sh"
+    # Vatios de la CPU: ya se aceptó al inicio; en modo suelto pregunta el propio script
+    set -l vatios $src/mangoryu/habilitar-vatios-cpu.sh
+    if test -f $vatios
+        set -l listo 1
+        if test "$OPC_VATIOS" = si
+            echo s | bash $vatios >/dev/null; and set listo 0
+        else if test "$SUELTO" -gt 0
+            bash $vatios; and set listo 0
+        end
+        if test $listo -eq 0
+            ok "Vatios de la CPU revisados (se aplican también en cada arranque)"
+        else if test "$OPC_VATIOS" = si
+            fallo "MangoRyu: no se pudo habilitar la lectura de los vatios de la CPU"
+        end
+    end
 end
 
 # ------------------------ Wallpaper Engine -----------------------------
