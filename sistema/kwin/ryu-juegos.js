@@ -48,3 +48,30 @@ workspace.windowRemoved.connect(function (w) {
         traer(juego);
     }
 });
+
+// ---------- El juego en un solo monitor ----------
+// Con pantallas extendidas algunos juegos (Proton) abren una ventana que
+// ocupa las dos. Se deja a pantalla completa en el monitor del lanzador o,
+// sin lanzador, en el principal; el otro queda libre.
+function seDesborda(w) {
+    const g = w.frameGeometry, o = w.output.geometry;
+    return g.width > o.width + 8 || g.height > o.height + 8;
+}
+function ajustar(w) {
+    let veces = 0;
+    function revisar() {
+        if (veces >= 3 || !seDesborda(w)) return;
+        veces++;
+        const l = workspace.windowList().find(x => esLanzador(x) && x.fullScreen);
+        const destino = l ? l.output : workspace.screenOrder[0];
+        w.fullScreen = false;
+        const g = destino.geometry;
+        w.frameGeometry = { x: g.x, y: g.y, width: g.width, height: g.height };
+        w.fullScreen = true;
+    }
+    w.frameGeometryChanged.connect(revisar);
+    revisar();
+}
+workspace.windowAdded.connect(function (w) {
+    if (esJuego(w) && String(w.resourceClass).indexOf("steam_app_") === 0) ajustar(w);
+});
