@@ -16,13 +16,26 @@ import termios
 import tty
 
 
+TECLAS = {"[A": "arriba", "OA": "arriba", "[B": "abajo", "OB": "abajo", "[5~": "repag",
+          "[6~": "avpag", "[H": "inicio", "OH": "inicio", "[F": "fin", "OF": "fin"}
+
+
+def hay_tecla(fd, espera=0.0):
+    return bool(select.select([fd], [], [], espera)[0])
+
+
 def tecla(fd):
     c = os.read(fd, 1)
-    if c == b"\x1b":                      # flechas o Esc solo
-        if select.select([fd], [], [], 0.05)[0]:
-            s = os.read(fd, 2)          # solo una flecha: las repetidas quedan en cola
-            return {b"[A": "arriba", b"OA": "arriba", b"[B": "abajo", b"OB": "abajo"}.get(s, "")
-        return "esc"
+    if c == b"\x1b":                      # flechas, rueda del mouse o Esc solo
+        if not hay_tecla(fd, 0.05):
+            return "esc"
+        sec = os.read(fd, 1).decode(errors="ignore")
+        while hay_tecla(fd, 0.05):        # hasta el final de ESTA tecla; las demás quedan en cola
+            f = os.read(fd, 1).decode(errors="ignore")
+            sec += f
+            if f.isalpha() or f == "~":
+                break
+        return TECLAS.get(sec, "")
     if c in (b"\r", b"\n"):
         return "enter"
     return c.decode(errors="ignore")
@@ -51,7 +64,8 @@ def dibujar(a, ops, i):
     cols, filas = shutil.get_terminal_size((100, 40))
     lista = min(len(ops), 6)
     alto = max(8, filas - lista - 7)
-    print("\033[2J\033[3J\033[H", end="")
+    # ?2026: la terminal muestra el cuadro completo de una vez; ?25l: sin cursor
+    print("\033[?2026h\033[?25l\033[2J\033[H", end="")
     print(f"\033[1;36m:: {a.titulo}\033[0m\n", flush=True)
     img = ops[i][2]
     if img.lower().endswith(VIDEOS) and os.path.isfile(img):
@@ -71,8 +85,9 @@ def dibujar(a, ops, i):
         num = (k + 1) % len(ops)          # la última es la 0 (dejar como está)
         print(f"{marca}{num}) {ops[k][1]}\033[0m")
     volver = "   Esc volver" if a.volver else ""
-    print(f"\n\033[2m↑ ↓ cambiar la vista   Enter elegir{volver}   ({i + 1} de {len(ops)})\033[0m",
-          flush=True)
+    saltar = "   RePág/AvPág saltar 10" if len(ops) > 10 else ""
+    print(f"\n\033[2m↑ ↓ o rueda cambiar la vista{saltar}   Enter elegir{volver}   ({i + 1} de {len(ops)})"
+          "\033[0m\033[?25l\033[?2026l", end="", flush=True)
 
 
 def main():
@@ -86,16 +101,27 @@ def main():
     fd = sys.stdin.fileno()
     antes = termios.tcgetattr(fd)
     i = 0
+    # Pantalla aparte: al salir queda la terminal como estaba y la rueda envía flechas
+    print("\033[?1049h", end="", flush=True)
     try:
+        tty.setcbreak(fd, termios.TCSANOW)     # sin descartar teclas pulsadas mientras dibuja
         while True:
-            dibujar(a, ops, i)
-            tty.setcbreak(fd, termios.TCSANOW)     # sin descartar teclas pulsadas mientras dibuja
+            if not hay_tecla(fd):              # si quedan pulsaciones, se procesan antes de dibujar
+                dibujar(a, ops, i)
+                tty.setcbreak(fd, termios.TCSANOW)
             t = tecla(fd)
-            termios.tcsetattr(fd, termios.TCSADRAIN, antes)
             if t in ("arriba", "k"):
                 i = (i - 1) % len(ops)
             elif t in ("abajo", "j"):
                 i = (i + 1) % len(ops)
+            elif t == "repag":
+                i = max(0, i - 10)
+            elif t == "avpag":
+                i = min(len(ops) - 1, i + 10)
+            elif t == "inicio":
+                i = 0
+            elif t == "fin":
+                i = len(ops) - 1
             elif t.isdigit() and int(t) < len(ops) <= 10:
                 i = (int(t) - 1) % len(ops)
             elif t == "esc" and a.volver:
@@ -103,11 +129,11 @@ def main():
             elif t == "enter":
                 with open(a.salida, "w") as f:
                     f.write(ops[i][0])
-                print("\033[2J\033[3J\033[H", end="")
                 return 0
     except KeyboardInterrupt:
         return 130
     finally:
+        print("\033[?2026l\033[?25h\033[?1049l", end="", flush=True)
         termios.tcsetattr(fd, termios.TCSADRAIN, antes)
 
 
