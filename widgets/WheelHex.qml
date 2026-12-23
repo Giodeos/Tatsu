@@ -73,27 +73,39 @@ Item {
     }
 
     // --- El hexágono ---
-    Shape {
+    // Se vuelve a crear si cambia el tamaño base (otra pantalla): la forma ya
+    // dibujada no se actualizaba y el borde quedaba más grande o más pequeño.
+    onRBaseChanged: {
+        shapeLoader.active = false;
+        shapeLoader.active = true;
+    }
+
+    Loader {
+        id: shapeLoader
         anchors.fill: parent
-        preferredRendererType: Shape.CurveRenderer
+        sourceComponent: Component {
+        Shape {
+                preferredRendererType: Shape.CurveRenderer
 
-        ShapePath {
-            fillColor: Theme.alpha(Theme.primary, hex.selected ? 0.45 : (hex.hovered ? 0.36 : 0.28))
-            strokeColor: Theme.alpha(Wheel.bgLight ? Qt.darker(Theme.primary, 1.8) : Theme.primary, hex.selected ? 1.0 : 0.6)
-            strokeWidth: hex.selected ? 2.5 : 1.5
-            joinStyle: ShapePath.RoundJoin
+            ShapePath {
+                fillColor: Theme.alpha(Theme.primary, hex.selected ? 0.45 : (hex.hovered ? 0.36 : 0.28))
+                strokeColor: Theme.alpha(Wheel.bgLight ? Qt.darker(Theme.primary, 1.8) : Theme.primary, hex.selected ? 1.0 : 0.6)
+                strokeWidth: hex.selected ? 2.5 : 1.5
+                joinStyle: ShapePath.RoundJoin
 
-            PathPolyline {
-                path: [
-                    Qt.point(hex.width / 2, 0),
-                    Qt.point(hex.width, hex.rBase / 2),
-                    Qt.point(hex.width, hex.rBase * 1.5),
-                    Qt.point(hex.width / 2, hex.rBase * 2),
-                    Qt.point(0, hex.rBase * 1.5),
-                    Qt.point(0, hex.rBase / 2),
-                    Qt.point(hex.width / 2, 0)
-                ]
+                PathPolyline {
+                    path: [
+                        Qt.point(hex.width / 2, 0),
+                        Qt.point(hex.width, hex.rBase / 2),
+                        Qt.point(hex.width, hex.rBase * 1.5),
+                        Qt.point(hex.width / 2, hex.rBase * 2),
+                        Qt.point(0, hex.rBase * 1.5),
+                        Qt.point(0, hex.rBase / 2),
+                        Qt.point(hex.width / 2, 0)
+                    ]
+                }
             }
+        }
         }
     }
 

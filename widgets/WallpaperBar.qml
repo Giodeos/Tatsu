@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import QtQuick.Shapes
 import qs.theme
 import qs.services
@@ -76,11 +75,7 @@ Item {
     }
 
     function openSettings() {
-        Wallpapers.close();
-        // Con Waywallen instalado, el engranaje lo abre; si no, los Ajustes de Tatsu
-        Quickshell.execDetached(["sh", "-c",
-            "if command -v waywallen >/dev/null; then setsid -f waywallen >/dev/null 2>&1; "
-            + "else qs -p \"$1\" ipc call settings toggle; fi", "sh", Quickshell.shellDir]);
+        Wallpapers.openWaywallen();
     }
 
     function menuMove(delta) {

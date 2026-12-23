@@ -479,6 +479,22 @@ Singleton {
         Quickshell.execDetached(["sh", "-c", "mkdir -p \"$1\"; printf '%s' \"$3\" > \"$1/$2\"", "sh", root.stateDir, file, content]);
     }
 
+    // Engranaje del selector: abre Waywallen y al cerrarlo vuelve al selector.
+    // Sin Waywallen abre los Ajustes de Tatsu.
+    function openWaywallen() {
+        if (waywallenProc.running) return;
+        root.close();
+        waywallenProc.running = true;
+    }
+    Process {
+        id: waywallenProc
+        command: ["bash", Quickshell.shellPath("scripts/ryu-waywallen")]
+        onExited: (code, status) => {
+            if (code === 0) root.open();
+            else SettingsPanel.open("");
+        }
+    }
+
     function toggle() {
         if (root.shown) root.close();
         else root.open();

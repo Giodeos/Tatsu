@@ -6,10 +6,14 @@ function esLanzador(w) {
     return c === "app.heronite.Heronite" || c === "heroic"
         || (c === "steam" && String(w.caption).indexOf("Big Picture") >= 0);
 }
+function esCaptura(w) {
+    return !!w && String(w.resourceClass).toLowerCase().indexOf("spectacle") >= 0;
+}
 function esJuego(w) {
     if (!w || !w.normalWindow || w.dialog || w.transient || esLanzador(w)) return false;
     const c = String(w.resourceClass);
-    return ["steam", "quickshell", "org.quickshell", "plasmashell", "xwaylandvideobridge"].indexOf(c) < 0;
+    return ["steam", "quickshell", "org.quickshell", "plasmashell", "xwaylandvideobridge"].indexOf(c) < 0
+        && !esCaptura(w);
 }
 
 let juego = null;
@@ -22,6 +26,8 @@ function traer(w) {
 }
 
 workspace.windowAdded.connect(function (w) {
+    // Captura durante un juego: que al terminar no quede el lanzador delante
+    if (esCaptura(w)) { if (juego) hasta = Date.now() + 8000; return; }
     if (!esJuego(w)) return;
     const l = workspace.windowList().find(x => esLanzador(x) && x.fullScreen && !x.minimized);
     if (!l) return;
@@ -36,5 +42,9 @@ workspace.windowActivated.connect(function (w) {
     if (juego && w && esLanzador(w) && Date.now() < hasta) traer(juego);
 });
 workspace.windowRemoved.connect(function (w) {
-    if (w === juego) juego = null;
+    if (w === juego) { juego = null; return; }
+    if (juego && esCaptura(w)) {
+        hasta = Date.now() + 3000;
+        traer(juego);
+    }
 });

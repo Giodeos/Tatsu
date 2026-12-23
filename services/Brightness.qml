@@ -16,14 +16,16 @@ import Quickshell.Io
 //  · setValue(v) agrupa los cambios seguidos (rueda o
 //    arrastre) y manda solo el último: el monitor tarda
 //    ~0,5 s en cada cambio.
-//  Solo el KTC acepta DDC/CI (el TV LG no).
+//  El número de pantalla de KDE (display0, display1…) no es fijo:
+//  se buscan todas y se sigue la última que cambió.
 // ============================================================
 
 Singleton {
     id: root
 
     readonly property string service: "org.kde.ScreenBrightness"
-    readonly property string path: "/org/kde/ScreenBrightness/display0"
+    property string path: ""
+    property var seen: ({})             // último valor leído de cada pantalla
     readonly property string iface: "org.kde.ScreenBrightness.Display"
 
     property bool available: false
@@ -51,17 +53,32 @@ Singleton {
     Process {
         id: readProc
         running: true
-        command: ["busctl", "--user", "get-property", root.service, root.path, root.iface,
-                  "Brightness", "MaxBrightness"]
+        // Una línea por pantalla: ruta, brillo y máximo
+        command: ["sh", "-c",
+            "for p in $(busctl --user tree --list \"$1\" | grep -E '/display[0-9]+$'); do "
+            + "echo $p $(busctl --user get-property \"$1\" $p \"$2\" Brightness MaxBrightness); done",
+            "sh", root.service, root.iface]
         stdout: StdioCollector {
             onStreamFinished: {
-                const nums = this.text.trim().split("\n").map(l => parseInt(l.split(/\s+/)[1]));
-                if (nums.length === 2 && !isNaN(nums[0]) && nums[1] > 0) {
-                    root.maxRaw = nums[1];
-                    root.value = nums[0] / nums[1];
-                    root.available = true;
-                    watchProc.running = true;
+                const now = {};
+                let changed = "", first = "";
+                for (const line of this.text.trim().split("\n")) {
+                    const f = line.split(/\s+/);    // ruta i brillo i máximo
+                    const b = parseInt(f[2]), m = parseInt(f[4]);
+                    if (isNaN(b) || !(m > 0)) continue;
+                    now[f[0]] = { b: b, m: m };
+                    if (first === "") first = f[0];
+                    if (root.seen[f[0]] && root.seen[f[0]].b !== b) changed = f[0];
                 }
+                root.seen = now;
+                const sel = changed || (now[root.path] ? root.path : first);
+                root.path = sel;
+                root.available = sel !== "";
+                if (sel !== "") {
+                    root.maxRaw = now[sel].m;
+                    root.value = now[sel].b / now[sel].m;
+                }
+                watchProc.running = true;
             }
         }
     }

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Tatsu · abre Waywallen y espera a que se cierre (X, Super+Q o Esc).
+# El selector de fondos se vuelve a abrir cuando este guion termina.
+command -v waywallen >/dev/null || exit 1
+
+NAME=ryu-waywallen-esc
+JS=$(mktemp --suffix=.js /tmp/ryu-waywallen.XXXXXX)
+cat > "$JS" <<'JS'
+registerShortcut("RyuWaywallenEsc", "Ryu: cerrar Waywallen con Esc", "Escape", function () {
+    var w = workspace.activeWindow;
+    if (w && String(w.resourceClass).toLowerCase().indexOf("waywallen") >= 0 && !w.dialog) w.closeWindow();
+});
+JS
+
+kw() { qdbus6 org.kde.KWin /Scripting "org.kde.kwin.Scripting.$@" >/dev/null 2>&1; }
+cleanup() { kw unloadScript "$NAME"; rm -f "$JS"; }
+trap cleanup EXIT
+
+setsid -f waywallen >/dev/null 2>&1
+for _ in $(seq 40); do pgrep -x waywallen-ui >/dev/null && break; sleep 0.25; done
+pgrep -x waywallen-ui >/dev/null || exit 1
+
+kw unloadScript "$NAME"
+kw loadScript "$JS" "$NAME"
+kw start
+while pgrep -x waywallen-ui >/dev/null; do sleep 0.5; done
