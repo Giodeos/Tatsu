@@ -33,17 +33,33 @@ for t in ryu-panel ryu-centro
 end
 sudo fc-cache -f
 
-# 3. Elegir estilo
-echo
-echo "Elige el estilo:"
-echo "  1) Panel lateral (ryu-panel)"
-echo "  2) Centrado (ryu-centro)"
-read -P "Número: " opcion
-switch $opcion
-    case 2
-        set estilo ryu-centro
-    case '*'
+# 3. Elegir estilo (el instalador ya lo trae elegido en TATSU_SDDM_ESTILO)
+set estilo $TATSU_SDDM_ESTILO
+if string match -q 'qylock:*' -- "$estilo"
+    set tema (string replace 'qylock:' '' -- $estilo)
+    set origen $TATSU_QYLOCK/themes/$tema
+    set estilo qylock-(string replace -a / - -- $tema)
+    if test -f $origen/Main.qml
+        sudo pacman -S --needed --noconfirm qt6-declarative qt6-multimedia gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly
+        sudo rm -rf /usr/share/sddm/themes/$estilo
+        sudo cp -r $origen /usr/share/sddm/themes/$estilo
+        or exit 1
+    else
+        echo "No se encontró el tema de qylock; se usa Panel lateral."
         set estilo ryu-panel
+    end
+else if test -z "$estilo"
+    echo
+    echo "Elige el estilo:"
+    echo "  1) Panel lateral (ryu-panel)"
+    echo "  2) Centrado (ryu-centro)"
+    read -P "Número: " opcion
+    switch $opcion
+        case 2
+            set estilo ryu-centro
+        case '*'
+            set estilo ryu-panel
+    end
 end
 echo "Estilo: $estilo"
 
@@ -55,7 +71,13 @@ end
 
 set fondo ""
 echo
-if test (count $lista) -gt 0
+if string match -q 'qylock-*' -- $estilo
+    set fondo "SIN CAMBIAR EL FONDO"
+else if test "$TATSU_SDDM_FONDO" = no
+    set fondo "SIN CAMBIAR EL FONDO"
+else if test -n "$TATSU_SDDM_FONDO"
+    set fondo $TATSU_SDDM_FONDO
+else if test (count $lista) -gt 0
     if command -q fzf
         set fondo (printf '%s\n' $lista "OTRO ARCHIVO MIO" "SIN CAMBIAR EL FONDO" | fzf --prompt="Fondo para SDDM > ")
     else
@@ -117,5 +139,4 @@ end
 
 # 7. Avisos
 echo
-echo "Temas extra opcionales (los instalas tú): https://github.com/Darkkal44/qylock"
 echo "Base de los estilos: sddm-astronaut-theme de Keyitdev (GPL-3.0-or-later)."

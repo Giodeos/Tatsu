@@ -54,6 +54,11 @@ function quiere
     test "$SUELTO" -gt 0; and pregunta $argv[2] n
 end
 
+set -g ELEGIDO_SDDM
+set -g ELEGIDO_FONDO
+set -g ELEGIDO_GRUB
+source $MODS/disenos.fish
+
 mkdir -p (dirname $LOG)
 echo "===== Tatsu · instalador · "(date '+%F %T')" =====" >> $LOG
 
@@ -109,12 +114,6 @@ if test (count $argv) -eq 0
     echo "  Steam, Heroic y Chromium se instalan siempre. Lo siguiente es opcional:"
     echo
 
-    if test -f /etc/default/grub
-        pregunta "¿Instalar un tema de Tatsu para el GRUB (menú de arranque)?" s; and set OPC_GRUB si
-    else
-        aviso "Este equipo no usa GRUB: se salta el tema de arranque."
-    end
-    pregunta "¿Usar SDDM con un diseño de Tatsu como pantalla de inicio de sesión?" s; and set OPC_SDDM si
     pregunta "¿Instalar Heronite (lanzador de juegos; será el lanzador por defecto)?" n; and set OPC_HERONITE si
     pregunta "¿Instalar MangoRyu (medidor de FPS y temperaturas dentro de los juegos)?" n; and set OPC_MANGORYU si
     if test $OPC_MANGORYU = si
@@ -127,9 +126,55 @@ if test (count $argv) -eq 0
     pregunta "¿Activar Hibernar (crea un archivo de intercambio del tamaño de tu RAM; te guía paso a paso)?" n; and set OPC_HIBERNAR si
     pregunta "¿Tu PC se congela al conectar un segundo monitor o TV?" n; and set OPC_TV si
 
+    # Diseños con vista previa (Esc en el de GRUB vuelve al de SDDM)
+    set -l paso sddm
+    while test $paso != listo
+        set -l despues grub
+        test -f /etc/default/grub; or set despues listo
+        switch $paso
+            case sddm
+                elegir_sddm; or exit 1
+                set -g ELEGIDO_FONDO no
+                switch $ELEGIDO_SDDM
+                    case 'ryu-*'
+                        set paso fondo
+                    case '*'
+                        set paso $despues
+                end
+            case fondo
+                elegir_fondo --volver
+                switch $status
+                    case 0
+                        set paso $despues
+                    case 10
+                        set paso sddm
+                    case '*'
+                        exit 1
+                end
+            case grub
+                elegir_grub --volver
+                switch $status
+                    case 0
+                        set paso listo
+                    case 10
+                        set paso sddm
+                    case '*'
+                        exit 1
+                end
+        end
+    end
+    test "$ELEGIDO_SDDM" != no; and set OPC_SDDM si
+    if not test -f /etc/default/grub
+        aviso "Este equipo no usa GRUB: se salta el tema de arranque."
+    else if test "$ELEGIDO_GRUB" != no
+        set OPC_GRUB si
+    end
+
     echo
     info "Resumen de lo elegido"
-    echo "  GRUB: $OPC_GRUB · SDDM: $OPC_SDDM · Heronite: $OPC_HERONITE · MangoRyu: $OPC_MANGORYU · Vatios CPU: $OPC_VATIOS"
+    echo "  GRUB: $ELEGIDO_GRUB · SDDM: $ELEGIDO_SDDM"
+    string match -q 'ryu-*' -- $ELEGIDO_SDDM; and echo "  Fondo de SDDM: $ELEGIDO_FONDO"
+    echo "  Heronite: $OPC_HERONITE · MangoRyu: $OPC_MANGORYU · Vatios CPU: $OPC_VATIOS"
     echo "  Wallpaper Engine: $OPC_WE · Spotify: $OPC_SPOTIFY · Hibernar: $OPC_HIBERNAR · Arreglo de TV: $OPC_TV"
     echo
     if not pregunta "¿Empezar la instalación?" s
