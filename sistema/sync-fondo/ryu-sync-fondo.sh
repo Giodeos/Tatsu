@@ -21,6 +21,17 @@ if [ "$PLUGIN" = org.waywallen.kde ]; then
     exit 0
 fi
 
+# Con un video propio, el bloqueo usa el mismo video animado
+VP=luisbocanegra.smart.video.wallpaper.reborn
+if [ "$PLUGIN" = "$VP" ]; then
+    VIDEOS=$(kreadconfig6 --file plasma-org.kde.plasma.desktop-appletsrc --group Containments --group "$ID" --group Wallpaper --group "$VP" --group General --key VideoUrls)
+    if [ -n "$VIDEOS" ]; then
+        kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group "$VP" --group General --key VideoUrls "$VIDEOS"
+        kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group "$VP" --group General --key ChangeWallpaperMode 0
+        kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin "$VP"
+    fi
+fi
+
 # Imagen del fondo actual (de un video, KDE guarda su miniatura)
 IMG=$(kreadconfig6 --file plasma-org.kde.plasma.desktop-appletsrc --group Containments --group "$ID" --group Wallpaper --group org.kde.image --group General --key Image)
 IMG="${IMG#file://}"
@@ -39,11 +50,12 @@ fi
 [ -f "$IMG" ] || { echo "ryu-sync-fondo: la imagen no existe: $IMG"; exit 0; }
 
 # La pantalla de bloqueo de KDE usa el mismo fondo (los fondos propios de KDE se dejan como están)
-case "$IMG" in
-    /usr/share/wallpapers/*) ;;
+case "$PLUGIN:$IMG" in
+    "$VP":*|*:/usr/share/wallpapers/*) ;;
     *)
         LOCK=(--file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General)
-        if [ "$(kreadconfig6 "${LOCK[@]}" --key Image)" != "file://$IMG" ]; then
+        if [ "$(kreadconfig6 "${LOCK[@]}" --key Image)" != "file://$IMG" ] \
+            || [ "$(kreadconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin --default org.kde.image)" != org.kde.image ]; then
             kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
             kwriteconfig6 "${LOCK[@]}" --key Image "file://$IMG"
             kwriteconfig6 "${LOCK[@]}" --key PreviewImage "file://$IMG"
