@@ -66,7 +66,7 @@ def main():
     if DESTINO.exists() and not previa.exists():
         shutil.copy2(DESTINO, previa)
     # El monitor reescribe la página al cerrarse: se cierra antes
-    subprocess.run(["pkill", "-f", "plasma-systemmonitor"], capture_output=True)
+    subprocess.run(["pkill", "-x", "plasma-systemmo"], capture_output=True)
     DESTINO.write_text(pagina((BASE / "overview.page").read_text(), discos()))
     print("Monitor del sistema: página Resumen de Tatsu puesta")
 
