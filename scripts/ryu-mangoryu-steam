@@ -61,23 +61,37 @@ def bajar(b, *claves):
     return b
 
 
+def biblioteca():
+    """appid de lo que Steam ha mostrado en tu biblioteca, esté instalado o no."""
+    ids = set()
+    for d in (STEAM / "appcache/librarycache").glob("*"):
+        m = re.match(r"(\d+)(_|$)", d.name)      # carpeta 123 o archivos 123_*.jpg
+        if m and m[1] != "0":
+            ids.add(m[1])
+    return ids
+
+
 def juegos():
-    """appid de los juegos instalados en todas las bibliotecas."""
+    """appid de los juegos instalados y los que NO se deben tocar (herramientas)."""
     libs = {STEAM}
     try:
         t = (STEAM / "steamapps/libraryfolders.vdf").read_text(errors="replace")
         libs |= {Path(p) for p in re.findall(r'"path"\s+"([^"]+)"', t)}
     except OSError:
         pass
-    ids = set()
+    ids, fuera = set(), set(NO_JUEGOS)
     for lib in libs:
         for acf in lib.glob("steamapps/appmanifest_*.acf"):
             t = acf.read_text(errors="replace")
             a = re.search(r'"appid"\s+"(\d+)"', t)
             n = re.search(r'"name"\s+"([^"]*)"', t)
-            if a and a[1] not in NO_JUEGOS and not HERRAMIENTAS.match(n[1] if n else ""):
+            if not a:
+                continue
+            if HERRAMIENTAS.match(n[1] if n else ""):
+                fuera.add(a[1])
+            else:
                 ids.add(a[1])
-    return ids
+    return ids - fuera, fuera
 
 
 def poner(texto, appid, valor):
@@ -111,17 +125,21 @@ def revisar():
     if not MANGO.exists() or steam_abierto():
         return
     hechos = set(ESTADO.read_text().split()) if ESTADO.exists() else set()
-    nuevos = juegos()
+    instalados, fuera = juegos()
+    vistos = instalados | biblioteca()
     for conf in STEAM.glob("userdata/*/config/localconfig.vdf"):
         usuario = conf.parts[-3]
-        pendientes = [a for a in nuevos if f"{usuario}:{a}" not in hechos]
-        if not pendientes:
-            continue
         original = texto = conf.read_text(encoding="utf-8", errors="surrogateescape")
         try:
-            if bajar(leer_vdf(texto), "userlocalconfigstore", "software", "valve",
-                     "steam", "apps") is None:
+            apps = bajar(leer_vdf(texto), "userlocalconfigstore", "software", "valve",
+                         "steam", "apps")
+            if apps is None:
                 continue                  # Steam aún sin estrenar: se revisa después
+            # También los que ya jugaste o configuraste, aunque estén desinstalados
+            todos = vistos | {a for a in apps if a.isdigit() and a != "0"}
+            pendientes = sorted(a for a in todos - fuera if f"{usuario}:{a}" not in hechos)
+            if not pendientes:
+                continue
             for a in pendientes:
                 texto = poner(texto, a, f"{MANGO} %command%") or texto
             leer_vdf(texto)               # comprobación antes de guardar
