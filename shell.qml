@@ -14,7 +14,20 @@ import qs.widgets
 
 ShellRoot {
     // MangoRyu en los juegos de Steam (solo actúa si está instalado)
-    Component.onCompleted: Quickshell.execDetached(["python3", Quickshell.shellPath("scripts/ryu-mangoryu-steam")])
+    Component.onCompleted: {
+        Quickshell.execDetached(["python3", Quickshell.shellPath("scripts/ryu-mangoryu-steam")]);
+        escalaTv();
+    }
+
+    // TV 4K como segunda pantalla: al 100 % (una vez), también si se conecta después
+    function escalaTv() {
+        Quickshell.execDetached(["bash", Quickshell.shellPath("scripts/ryu-tv-escala")]);
+    }
+
+    Connections {
+        target: Quickshell
+        function onScreensChanged() { escalaTv(); }
+    }
 
     Variants {
         model: Quickshell.screens
