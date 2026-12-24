@@ -108,11 +108,12 @@ plasma-apply-cursortheme Ryuden-Colmillo >/dev/null 2>&1
 kw kcminputrc Mouse cursorTheme Ryuden-Colmillo
 ok "Cursor Ryuden-Colmillo activo (se ve completo al volver a entrar)"
 
-# --- Skin del Monitor del sistema: cara «Ryu Anillo» ---
-mkdir -p ~/.local/share/ksysguard/sensorfaces
-rm -rf ~/.local/share/ksysguard/sensorfaces/org.ryu.ring
-cp -r $TATSU/sistema/monitor-sistema/org.ryu.ring ~/.local/share/ksysguard/sensorfaces/
-ok "Cara «Ryu Anillo» para el Monitor del sistema instalada"
+# --- Monitor del sistema: cara «Ryu Anillo» y página Resumen ---
+if python3 $TATSU/scripts/ryu-monitor >> $LOG 2>&1
+    ok "Monitor del sistema con la página Resumen de Tatsu"
+else
+    fallo "Monitor del sistema: no se pudo poner la página Resumen (detalles en $LOG)"
+end
 
 # --- Quitar el panel de KDE (Tatsu tiene su barra; el escritorio y el fondo se quedan) ---
 if qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'panels().forEach(function (p) { p.remove(); })' >/dev/null 2>&1

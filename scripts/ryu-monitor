@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Tatsu · pone la página Resumen de Tatsu en el Monitor del sistema de KDE.
+
+La página guardada lleva los discos de un equipo concreto: aquí se cambian por
+los de este (raíz = Sistema, /home = Datos, discos externos por su nombre).
+"""
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent / "sistema/monitor-sistema"
+DESTINO = Path.home() / ".local/share/plasma-systemmonitor/overview.page"
+FACES = Path.home() / ".local/share/ksysguard/sensorfaces"
+SEAGATE = "08fc24e4fc24cdae"
+COLORES = {"Sistema": "206,189,255", "Seagate": "142,255,182", "Datos": "238,255,189"}
+OTROS = ["189,255,239", "255,189,205", "142,255,182"]
+
+
+def discos():
+    """[(uuid, nombre)] de los discos montados."""
+    r = subprocess.run(["lsblk", "-J", "-o", "UUID,LABEL,MOUNTPOINTS"],
+                       capture_output=True, text=True, check=True)
+    lista, pila = {}, json.loads(r.stdout)["blockdevices"]
+    while pila:
+        d = pila.pop(0)
+        pila += d.get("children", [])
+        uuid = d.get("uuid")
+        puntos = [p for p in d.get("mountpoints") or [] if p and p.startswith("/")]
+        if not uuid or not puntos or any(p.startswith("/boot") for p in puntos):
+            continue
+        if "/" in puntos:
+            nombre = "Sistema"
+        elif "/home" in puntos:
+            nombre = "Datos"
+        else:
+            nombre = (d.get("label") or Path(puntos[0]).name).split()[0]
+        if re.fullmatch(r"[0-9A-F-]+", uuid):   # NTFS/exFAT: KDE los usa en minúsculas
+            uuid = uuid.lower()
+        lista[uuid] = nombre
+    lista.setdefault(SEAGATE, "Seagate")        # aunque ahora esté desconectado
+    return list(lista.items())
+
+
+def pagina(texto, lista):
+    # Fuera las secciones de discos guardadas; se escriben las de este equipo
+    cara = re.search(r"\[(Face-\d+)\]\[Appearance\]\nTitle=Discos\n", texto).group(1)
+    bloques = [b for b in re.split(r"\n(?=\[)", texto.strip())
+               if not b.startswith((f"[{cara}][SensorColors]", f"[{cara}][SensorLabels]"))]
+    colores, nombres, libres = [], [], list(OTROS)
+    for uuid, nombre in lista:
+        color = COLORES.get(nombre) or (libres.pop(0) if libres else OTROS[0])
+        colores.append(f"disk/{uuid}/used={color}")
+        nombres.append(f"disk/{uuid}/used={nombre}")
+    bloques.append("\n".join([f"[{cara}][SensorColors]", *colores]) + "\n")
+    bloques.append("\n".join([f"[{cara}][SensorLabels]", *nombres]))
+    return "\n".join(b.rstrip("\n") + "\n" for b in bloques)
+
+
+def main():
+    FACES.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(BASE / "org.ryu.ring", FACES / "org.ryu.ring", dirs_exist_ok=True)
+    DESTINO.parent.mkdir(parents=True, exist_ok=True)
+    previa = DESTINO.with_name("overview.page.antes-tatsu")
+    if DESTINO.exists() and not previa.exists():
+        shutil.copy2(DESTINO, previa)
+    # El monitor reescribe la página al cerrarse: se cierra antes
+    subprocess.run(["pkill", "-f", "plasma-systemmonitor"], capture_output=True)
+    DESTINO.write_text(pagina((BASE / "overview.page").read_text(), discos()))
+    print("Monitor del sistema: página Resumen de Tatsu puesta")
+
+
+if __name__ == "__main__":
+    main()
