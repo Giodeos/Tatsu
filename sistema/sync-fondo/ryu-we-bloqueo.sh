@@ -25,11 +25,16 @@ case "$principal" in
     *.[mM][pP]4|*.[wW][eE][bB][mM]|*.[mM][kK][vV]|*.[mM][oO][vV])
         [ -f "$principal" ] && { cuadro "$principal" 1 || cuadro "$principal" 0; } ;;
 esac
-[ -s "$tmp" ] || cuadro "$vista" 0 || exit 0
+# La vista previa se copia tal cual (puede ser jpg, png o gif): sin convertirla
+ext=jpg
+if [ ! -s "$tmp" ]; then
+    ext=${vista##*.}
+    cp -f "$vista" "$tmp" || exit 0
+fi
 
 # Un nombre distinto por fondo, para que KDE no muestre el anterior
-img="$cache/bloqueo-we-${dir##*/}.jpg"
-find "$cache" -maxdepth 1 -name 'bloqueo-we-*.jpg' -delete
+img="$cache/bloqueo-we-${dir##*/}.$ext"
+find "$cache" -maxdepth 1 -name 'bloqueo-we-*' ! -name '*.tmp.jpg' -delete
 mv -f "$tmp" "$img"
 
 kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
