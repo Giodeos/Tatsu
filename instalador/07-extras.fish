@@ -68,7 +68,9 @@ if quiere OPC_MANGORYU "¿Instalar MangoRyu (FPS y temperaturas dentro de los ju
     ln -sfn $TATSU/sistema/gaming/MangoHud.conf ~/.config/MangoHud/MangoHud.conf
     sed "s|/home/giodeos|$HOME|g" $TATSU/sistema/gaming/mangoryu.conf > ~/.config/MangoHud/mangoryu.conf
     ok "MangoHud y MangoRyu configurados (Pause abre/cierra, F11 cambia de esquina)"
-    manual "MangoRyu en Steam/Heroic: en las opciones de lanzamiento de cada juego pon  $HOME/.local/bin/mangoryu %command%"
+    python3 $TATSU/scripts/ryu-mangoryu-steam --una-vez
+    ok "MangoRyu en Steam: Tatsu lo pone solo en cada juego, con Steam cerrado"
+    manual "MangoRyu en Heroic: en Ajustes del juego > Avanzado > Envoltorio pon  $HOME/.local/bin/mangoryu"
     # Vatios de la CPU: ya se aceptó al inicio; en modo suelto pregunta el propio script
     set -l vatios $src/mangoryu/habilitar-vatios-cpu.sh
     if test -f $vatios

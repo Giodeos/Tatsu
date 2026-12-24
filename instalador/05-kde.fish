@@ -130,6 +130,12 @@ else if quiere OPC_TV "¿Tu PC se congela al conectar un segundo monitor o TV?"
     ok "Arreglo del TV aplicado (KWIN_FORCE_SW_CURSOR=1)"
 end
 
+# --- Apps X11 (juegos con Proton): escaladas por el sistema ---
+# Si la escala la aplican ellas, con un TV al 200 % el monitor se ve al doble
+# para los juegos y MangoRyu sale a la mitad.
+kwriteconfig6 --notify --file kdeglobals --group KScreen --key XwaylandClientsScale --type bool false
+ok "Aplicaciones X11 escaladas por el sistema (MangoRyu del mismo tamaño en cada pantalla)"
+
 # --- Aplicar en KWin sin cerrar sesión ---
 qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
 qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect kwin4_effect_shapecorners >/dev/null 2>&1

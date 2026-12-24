@@ -13,6 +13,9 @@ import qs.widgets
 // ============================================================
 
 ShellRoot {
+    // MangoRyu en los juegos de Steam (solo actúa si está instalado)
+    Component.onCompleted: Quickshell.execDetached(["python3", Quickshell.shellPath("scripts/ryu-mangoryu-steam")])
+
     Variants {
         model: Quickshell.screens
 

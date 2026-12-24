@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Tatsu · pone MangoRyu en las opciones de lanzamiento de los juegos de Steam.
+
+Solo actúa con Steam cerrado (Steam reescribe su archivo al salir), solo en juegos
+sin opciones de lanzamiento, y una sola vez por juego: si se la quitas, no vuelve.
+  --una-vez   revisa y termina (por defecto se queda vigilando)
+"""
+import fcntl
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HOME = Path.home()
+MANGO = HOME / ".local/bin/mangoryu"
+STEAM = HOME / ".local/share/Steam"
+ESTADO = HOME / ".local/state/tatsu/mangoryu-steam"
+NO_JUEGOS = {"228980", "431960"}          # redistribuibles y Wallpaper Engine
+HERRAMIENTAS = re.compile(r"^(Proton|Steam Linux Runtime|Steamworks)", re.I)
+TOKEN = re.compile(r'"((?:\\.|[^"\\])*)"|([{}])|//[^\n]*')
+
+
+class Bloque(dict):
+    """clave en minúsculas -> texto o Bloque; abre/cierra = posición de sus llaves."""
+    abre = cierra = 0
+    pos = None          # clave -> (inicio, fin) del valor de texto
+
+
+def leer_vdf(texto):
+    raiz = Bloque()
+    raiz.pos = {}
+    pila, clave = [raiz], None
+    for m in TOKEN.finditer(texto):
+        cad, llave = m.group(1), m.group(2)
+        if llave == "{":
+            b = Bloque()
+            b.pos, b.abre = {}, m.start()
+            pila[-1][clave] = b
+            pila.append(b)
+            clave = None
+        elif llave == "}":
+            pila.pop().cierra = m.start()
+        elif cad is not None:
+            if clave is None:
+                clave = cad.lower()
+            else:
+                pila[-1][clave] = cad
+                pila[-1].pos[clave] = m.span()
+                clave = None
+    if len(pila) != 1:
+        raise ValueError("llaves sin cerrar")
+    return raiz
+
+
+def bajar(b, *claves):
+    for c in claves:
+        b = b.get(c) if isinstance(b, Bloque) else None
+    return b
+
+
+def juegos():
+    """appid de los juegos instalados en todas las bibliotecas."""
+    libs = {STEAM}
+    try:
+        t = (STEAM / "steamapps/libraryfolders.vdf").read_text(errors="replace")
+        libs |= {Path(p) for p in re.findall(r'"path"\s+"([^"]+)"', t)}
+    except OSError:
+        pass
+    ids = set()
+    for lib in libs:
+        for acf in lib.glob("steamapps/appmanifest_*.acf"):
+            t = acf.read_text(errors="replace")
+            a = re.search(r'"appid"\s+"(\d+)"', t)
+            n = re.search(r'"name"\s+"([^"]*)"', t)
+            if a and a[1] not in NO_JUEGOS and not HERRAMIENTAS.match(n[1] if n else ""):
+                ids.add(a[1])
+    return ids
+
+
+def poner(texto, appid, valor):
+    """Devuelve el texto con la opción puesta, o None si no hay que tocarlo."""
+    apps = bajar(leer_vdf(texto), "userlocalconfigstore", "software", "valve", "steam", "apps")
+    if apps is None:
+        return None
+    esc = valor.replace("\\", "\\\\").replace('"', '\\"')
+    linea = f'"LaunchOptions"\t\t"{esc}"'
+    app = apps.get(appid)
+    if app is None:
+        sang = "\t" * 5
+        nuevo = f'{sang}"{appid}"\n{sang}{{\n{sang}\t{linea}\n{sang}}}\n'
+        i = texto.rfind("\n", 0, apps.cierra) + 1
+        return texto[:i] + nuevo + texto[i:]
+    if app.get("launchoptions"):          # ya tiene opciones tuyas: se respetan
+        return None
+    if "launchoptions" in app:            # existe pero vacía
+        a, b = app.pos["launchoptions"]
+        return texto[:a] + f'"{esc}"' + texto[b:]
+    i = texto.rfind("\n", 0, app.cierra) + 1
+    sang = re.match(r"[ \t]*", texto[i:])[0] + "\t"
+    return texto[:i] + f"{sang}{linea}\n" + texto[i:]
+
+
+def steam_abierto():
+    return subprocess.run(["pgrep", "-x", "steam"], stdout=subprocess.DEVNULL).returncode == 0
+
+
+def revisar():
+    if not MANGO.exists() or steam_abierto():
+        return
+    hechos = set(ESTADO.read_text().split()) if ESTADO.exists() else set()
+    nuevos = juegos()
+    for conf in STEAM.glob("userdata/*/config/localconfig.vdf"):
+        usuario = conf.parts[-3]
+        pendientes = [a for a in nuevos if f"{usuario}:{a}" not in hechos]
+        if not pendientes:
+            continue
+        original = texto = conf.read_text(encoding="utf-8", errors="surrogateescape")
+        try:
+            if bajar(leer_vdf(texto), "userlocalconfigstore", "software", "valve",
+                     "steam", "apps") is None:
+                continue                  # Steam aún sin estrenar: se revisa después
+            for a in pendientes:
+                texto = poner(texto, a, f"{MANGO} %command%") or texto
+            leer_vdf(texto)               # comprobación antes de guardar
+        except ValueError:
+            continue
+        if texto != original:
+            copia = conf.with_name("localconfig.vdf.antes-tatsu")
+            if not copia.exists():
+                shutil.copy2(conf, copia)
+            tmp = conf.with_name("localconfig.vdf.tatsu")
+            tmp.write_text(texto, encoding="utf-8", errors="surrogateescape")
+            if steam_abierto():
+                tmp.unlink()
+                return
+            os.replace(tmp, conf)
+        hechos |= {f"{usuario}:{a}" for a in pendientes}
+        ESTADO.parent.mkdir(parents=True, exist_ok=True)
+        ESTADO.write_text("\n".join(sorted(hechos)) + "\n")
+
+
+def main():
+    if "--una-vez" in sys.argv:
+        return revisar()
+    ESTADO.parent.mkdir(parents=True, exist_ok=True)
+    cerrojo = open(f"{ESTADO}.lock", "w")
+    try:
+        fcntl.flock(cerrojo, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return                            # ya hay otro vigilando
+    while MANGO.exists():
+        try:
+            revisar()
+        except OSError:
+            pass
+        time.sleep(30)
+
+
+if __name__ == "__main__":
+    main()
