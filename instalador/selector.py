@@ -62,7 +62,8 @@ def captura(video):
 
 def dibujar(a, ops, i):
     cols, filas = shutil.get_terminal_size((100, 40))
-    lista = min(len(ops), 6)
+    # --lista-larga: más nombres a la vista y la imagen más pequeña
+    lista = min(len(ops), max(6, int(filas * 0.38)) if a.lista_larga else 6)
     alto = max(8, filas - lista - 7)
     # ?2026: la terminal muestra el cuadro completo de una vez; ?25l: sin cursor
     print("\033[?2026h\033[?25l\033[2J\033[H", end="")
@@ -95,6 +96,7 @@ def main():
     p.add_argument("--titulo", required=True)
     p.add_argument("--salida", required=True)
     p.add_argument("--volver", action="store_true")
+    p.add_argument("--lista-larga", action="store_true")
     p.add_argument("opciones", nargs="+")
     a = p.parse_args()
     ops = [(o.split("|") + ["", ""])[:3] for o in a.opciones]
