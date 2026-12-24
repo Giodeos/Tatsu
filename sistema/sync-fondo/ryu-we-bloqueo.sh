@@ -1,7 +1,7 @@
 #!/bin/sh
-# Tatsu · pone en la pantalla de bloqueo el fondo de Wallpaper Engine activo (el
-# plugin de Waywallen se ve negro al bloquear). Los de video quedan animados con
-# Smart Video Wallpaper Reborn; los demás, como imagen fija.
+# Tatsu · pone en la pantalla de bloqueo el fondo de Wallpaper Engine activo,
+# animado: los de video con Smart Video Wallpaper Reborn y los demás con el
+# plugin de Waywallen. Debajo queda una imagen fija por si no están.
 # Uso: ryu-we-bloqueo.sh VISTA_PREVIA [ARCHIVO_PRINCIPAL]
 
 vista=$1
@@ -42,15 +42,24 @@ for k in Image PreviewImage; do
     kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key "$k" "file://$img"
 done
 
-# Fondo de video: animado, si está el complemento
+instalado() {
+    [ -d "$HOME/.local/share/plasma/wallpapers/$1" ] || [ -d "/usr/share/plasma/wallpapers/$1" ]
+}
+
+# Animado: el video con Smart Video; las escenas (o si falta) con Waywallen
 id=luisbocanegra.smart.video.wallpaper.reborn
 case "$principal" in
     *.[mM][pP]4|*.[wW][eE][bB][mM]|*.[mM][kK][vV]|*.[mM][oO][vV])
-        if [ -f "$principal" ] && { [ -d "$HOME/.local/share/plasma/wallpapers/$id" ] || [ -d "/usr/share/plasma/wallpapers/$id" ]; }; then
+        if [ -f "$principal" ] && instalado "$id"; then
             url=$(printf '%s' "file://$principal" | sed 's/%/%25/g; s/#/%23/g; s/?/%3F/g')
             lista=$(python3 -c 'import json,sys; print(json.dumps([{"filename": sys.argv[1], "enabled": True}]))' "$url")
             kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group "$id" --group General --key VideoUrls "$lista"
             kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group "$id" --group General --key ChangeWallpaperMode 0
             kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin "$id"
+            exit 0
         fi ;;
 esac
+if instalado org.waywallen.kde; then
+    kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.waywallen.kde
+fi
+exit 0
