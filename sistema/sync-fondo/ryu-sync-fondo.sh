@@ -14,6 +14,13 @@ sleep 2
 ID=$(awk '/^\[/ {if (id!="" && ls=="0" && pl=="org.kde.plasma.folder") print id; id=""; ls=""; pl=""} /^\[Containments\]\[[0-9]+\]$/ {id=$0; gsub(/[^0-9]/,"",id)} /^lastScreen=/ {ls=substr($0,12)} /^plugin=/ {pl=substr($0,8)} END {if (id!="" && ls=="0" && pl=="org.kde.plasma.folder") print id}' "$RC" | head -n 1)
 [ -z "$ID" ] && { echo "ryu-sync-fondo: no se encontró el contenedor"; exit 0; }
 
+# Con Wallpaper Engine, KDE conserva la ruta de una imagen anterior: no sirve
+PLUGIN=$(kreadconfig6 --file plasma-org.kde.plasma.desktop-appletsrc --group Containments --group "$ID" --key wallpaperplugin)
+if [ "$PLUGIN" = org.waywallen.kde ]; then
+    sh "$(dirname "$0")/ryu-we-bloqueo.sh" "$(cat "$HOME/.local/state/tatsu/wallpaper" 2>/dev/null)"
+    exit 0
+fi
+
 # Imagen del fondo actual (de un video, KDE guarda su miniatura)
 IMG=$(kreadconfig6 --file plasma-org.kde.plasma.desktop-appletsrc --group Containments --group "$ID" --group Wallpaper --group org.kde.image --group General --key Image)
 IMG="${IMG#file://}"

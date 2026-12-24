@@ -39,6 +39,9 @@ if [ -z "$target" ] || [ ! -e "$target" ]; then
     exit 0
 fi
 
+# La pantalla de bloqueo muestra una imagen fija de este fondo
+sh "$(dirname "$0")/ryu-we-bloqueo.sh" "$1" "$target"
+
 # El daemon de Waywallen debe estar activo; si no, se arranca sin ventana ni bandeja
 if ! busctl --user status "$bus" >/dev/null 2>&1; then
     if ! command -v waywallen >/dev/null 2>&1; then
