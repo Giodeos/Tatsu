@@ -18,9 +18,15 @@ COLORES = {"Sistema": "206,189,255", "Seagate": "142,255,182", "Home": "238,255,
 OTROS = ["189,255,239", "255,189,205", "142,255,182"]
 
 
+def tamano(n):
+    """Como lo escribe KDE: 266,0 GiB o 1,5 TiB."""
+    unidad, div = ("TiB", 2**40) if n >= 2**40 else ("GiB", 2**30)
+    return f"{n / div:.1f} {unidad}".replace(".", ",")
+
+
 def discos():
     """[(uuid, nombre)] de los discos montados."""
-    r = subprocess.run(["lsblk", "-J", "-o", "NAME,UUID,LABEL,MOUNTPOINTS,MODEL"],
+    r = subprocess.run(["lsblk", "-J", "-b", "-o", "NAME,UUID,LABEL,MOUNTPOINTS,MODEL,SIZE"],
                        capture_output=True, text=True, check=True)
     lista, pila = {}, json.loads(r.stdout)["blockdevices"]
     while pila:
@@ -39,11 +45,15 @@ def discos():
             nombre = "Home"
         else:
             nombre = (d.get("label") or Path(puntos[0]).name).split()[0]
+        total = f" ({tamano(int(d['size']))})" if d.get("size") else ""
         if nombre in ("Sistema", "Home"):
             tipo = "NVMe " if str(d.get("name")).startswith("nvme") else ""
             detalle = (tipo + (d.get("model") or "")).strip()
+            nombre += total
             if detalle:
                 nombre = f"{nombre} · {detalle}"
+        else:
+            nombre += total
         if re.fullmatch(r"[0-9A-F-]+", uuid):   # NTFS/exFAT: KDE los usa en minúsculas
             uuid = uuid.lower()
         lista[uuid] = nombre
@@ -58,7 +68,7 @@ def pagina(texto, lista):
                if not b.startswith((f"[{cara}][SensorColors]", f"[{cara}][SensorLabels]"))]
     colores, nombres, libres = [], [], list(OTROS)
     for uuid, nombre in lista:
-        color = COLORES.get(nombre.split(" · ")[0]) or (libres.pop(0) if libres else OTROS[0])
+        color = COLORES.get(re.split(r" [(·]", nombre)[0]) or (libres.pop(0) if libres else OTROS[0])
         colores.append(f"disk/{uuid}/used={color}")
         nombres.append(f"disk/{uuid}/used={nombre}")
     bloques.append("\n".join([f"[{cara}][SensorColors]", *colores]) + "\n")
