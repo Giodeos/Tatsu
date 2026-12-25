@@ -54,6 +54,11 @@
          "folders": "/"
       },
       {
+         "type": "display",
+         "key": "{#34}│ {#34}󰍹 {#keys}display ··· {#34}│{#keys}",
+         "format": "{width}x{height} @ {refresh-rate} Hz ({name})"
+      },
+      {
          "type": "custom",
          "key": "{#34}╰───────────────╯"
       },
