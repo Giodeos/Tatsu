@@ -22,7 +22,7 @@ end
 if pgrep -f "qs -p $TATSU" >/dev/null
     ok "Tatsu ya está en marcha"
 else
-    qs -p $TATSU -d >/dev/null 2>&1
+    env MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0 qs -p $TATSU -d >/dev/null 2>&1
     sleep 3
     if pgrep -f "qs -p $TATSU" >/dev/null
         ok "Tatsu arrancó"

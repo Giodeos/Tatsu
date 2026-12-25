@@ -96,7 +96,7 @@ ok "GTK: colores de Tatsu en apps GTK"
 
 # --- Inicio automático de Tatsu ---
 mkdir -p ~/.config/autostart
-sed "s|^Exec=.*|Exec=qs -p $TATSU|" $TATSU/sistema/autostart/tatsu.desktop > ~/.config/autostart/tatsu.desktop
+sed "s|^Exec=.*|Exec=env MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0 qs -p $TATSU|" $TATSU/sistema/autostart/tatsu.desktop > ~/.config/autostart/tatsu.desktop
 ok "Tatsu arrancará solo al iniciar sesión"
 
 # --- Servicio de colores al cambiar el fondo (ryu-sync-fondo) ---

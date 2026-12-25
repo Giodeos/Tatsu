@@ -279,6 +279,7 @@ PanelWindow {
     // ---------- Módulos de KDE ----------
     // true mientras scripts/ryu-kde-open siga corriendo (ventana de KDE abierta)
     readonly property bool kdeOpen: kdeProc.running
+    onKdeOpenChanged: SettingsPanel.kdeOpen = root.kdeOpen
     // Margen entre la ventana de KDE y el borde del panel (arriba, derecha y abajo)
     readonly property int kdeMargin: Theme.spacing.lg
     // Distancia de la ✕ al borde de arriba y al borde derecho del panel.

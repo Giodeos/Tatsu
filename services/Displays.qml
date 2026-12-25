@@ -18,6 +18,19 @@ Singleton {
     id: root
 
     property bool shown: false
+    // La ventana se crea al abrir y se libera 15 s después de cerrarla (5.6).
+    // Se prepara ANTES de poner shown = true: así su animación de entrada no cambia.
+    property bool needed: false
+    function prepare() {
+        root.needed = true;
+        releaseTimer.restart();
+    }
+    onShownChanged: releaseTimer.restart()
+    Timer {
+        id: releaseTimer
+        interval: 15000
+        onTriggered: if (!root.shown) root.needed = false
+    }
     property string screenName: ""
     property string pending: ""
     property string message: ""
@@ -42,6 +55,7 @@ Singleton {
         if (root.shown || query.running) return;
         root.pending = "";
         query.running = true;
+        root.prepare();
     }
 
     function close() {

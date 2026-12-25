@@ -5,11 +5,11 @@ function ryu --description 'Tatsu: prueba (con mensajes), normal (segundo plano)
     switch "$argv[1]"
         case prueba
             pkill -x qs; pkill -x quickshell; sleep 1
-            qs -p $dir
+            env MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0 qs -p $dir
 
         case normal
             pkill -x qs; pkill -x quickshell; sleep 1
-            qs -p $dir >/dev/null 2>&1 &
+            env MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0 qs -p $dir >/dev/null 2>&1 &
             disown
             echo "Tatsu en segundo plano."
 

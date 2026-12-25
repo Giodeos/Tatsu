@@ -20,6 +20,21 @@ Singleton {
     id: root
 
     property bool shown: false
+    // La ventana se crea al abrir y se libera 15 s después de cerrarla (5.6).
+    // Se prepara ANTES de poner shown = true: así su animación de entrada no cambia.
+    property bool kdeOpen: false     // hay un módulo de KDE abierto desde Ajustes
+    property bool needed: false
+    function prepare() {
+        root.needed = true;
+        releaseTimer.restart();
+    }
+    onShownChanged: releaseTimer.restart()
+    onKdeOpenChanged: releaseTimer.restart()
+    Timer {
+        id: releaseTimer
+        interval: 15000
+        onTriggered: if (!root.shown && !root.kdeOpen) root.needed = false
+    }
     property string screenName: ""
     property string section: "appearance"
     property bool asking: false          // pregunta al cerrar con cambios
@@ -307,6 +322,7 @@ Singleton {
     // ---------- Abrir y cerrar ----------
     function open(screen) {
         if (root.shown) return;
+        root.prepare();
         // Sin pantalla (atajo o barra): la que tiene el foco
         if (screen === "") {
             screenQuery.running = true;

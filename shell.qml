@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import qs.theme
+import qs.services
 import qs.modules.bar
 import qs.modules.dock
 import qs.widgets
@@ -10,6 +11,8 @@ import qs.widgets
 //  Tatsu · Archivo principal
 //  Una barra en cada pantalla (KTC y TV). El diseño (Nagare, Shima, Tama
 //  o D) y la posición salen de settings.json → "bar".
+//  Las ventanas con LazyLoader se crean al abrirlas y se liberan al
+//  cerrarlas (ahorro de memoria, 5.6).
 // ============================================================
 
 ShellRoot {
@@ -39,28 +42,49 @@ ShellRoot {
     Dock {}
 
     // Rueda del dragón (menú de apagado, Super+X)
-    PowerMenu {}
+    LazyLoader {
+        active: Power.needed
+        PowerMenu {}
+    }
 
     // Selector de fondos (Super+Ctrl+W)
     WallpaperSelector {}
 
     // Lanzador de apps (Super+Space)
-    LauncherWindow {}
+    LazyLoader {
+        active: Launcher.needed
+        LauncherWindow {}
+    }
 
     // Visor de atajos (Super+K)
-    KeybindsWindow {}
+    LazyLoader {
+        active: Keybinds.needed
+        KeybindsWindow {}
+    }
 
     // Overview de escritorios (Super+Tab)
-    OverviewWindow {}
+    LazyLoader {
+        active: Overview.needed
+        OverviewWindow {}
+    }
 
     // Ajustes de Tatsu (logo de la barra)
-    SettingsWindow {}
+    LazyLoader {
+        active: SettingsPanel.needed
+        SettingsWindow {}
+    }
 
     // Rueda de ajustes (atajo, 4.20k)
-    SettingsWheel {}
+    LazyLoader {
+        active: Wheel.needed
+        SettingsWheel {}
+    }
 
     // Menú de pantallas (Super+P)
-    DisplaysMenu {}
+    LazyLoader {
+        active: Displays.needed
+        DisplaysMenu {}
+    }
     // Transición del Modo Gaming (Super+Ctrl+G)
     GamingTransition {}
 

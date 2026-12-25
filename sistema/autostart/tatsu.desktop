@@ -2,7 +2,7 @@
 Type=Application
 Name=Tatsu
 Comment=Inicia Tatsu al iniciar sesión
-Exec=qs -p /home/giodeos/Tatsu
+Exec=env MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0 qs -p /home/giodeos/Tatsu
 Terminal=false
 X-KDE-autostart-phase=2
 X-GNOME-Autostart-enabled=true
