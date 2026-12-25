@@ -9,7 +9,8 @@ import qs.services
 //  control (ID_INPUT_JOYSTICK). Ignora los virtuales.
 //  Conectar: avisa y, si el control es de Modo Gaming, lo activa.
 //  Desconectar: pregunta «¿Salir o seguir?».
-//  Al activarse el modo (como sea) abre el lanzador elegido.
+//  Al activarse el modo (como sea) abre el lanzador elegido;
+//  al salir (como sea) lo cierra sin matarlo, si no hay un juego.
 // ============================================================
 
 Scope {
@@ -42,6 +43,13 @@ Scope {
     function closeLauncher() {
         if (root.opened !== "")
             Quickshell.execDetached(["bash", root.script, "cerrar", root.opened]);
+    }
+
+    // Al salir a mano: también se cierra, salvo que haya un juego abierto
+    function closeLauncherIfIdle() {
+        if (root.opened !== "")
+            Quickshell.execDetached(["sh", "-c", "[ \"$(bash \"$1\" juego)\" = no ] && bash \"$1\" cerrar \"$2\"",
+                                    "sh", root.script, root.opened]);
     }
 
     // ---------- Salir de Heronite = salir del modo ----------
@@ -139,9 +147,11 @@ Scope {
                 else GamingPrompts.askLauncher();
                 return;
             }
-            // Salida a mano: conectar no reactiva el modo por un rato
-            if (!root.leavingByControl)
+            // Salida a mano: se cierra el lanzador y conectar no reactiva el modo por un rato
+            if (!root.leavingByControl) {
+                root.closeLauncherIfIdle();
                 root.blockedUntil = Date.now() + GameSettings.waitMinutes * 60000;
+            }
             root.leavingByControl = false;
         }
     }
