@@ -34,11 +34,31 @@ Singleton {
     property int transitionSerial: 0
 
     function change(on) {
-        if (apply.running || on === root.active)
+        if (begin.running || apply.running || on === root.active)
             return;
         root.transitionOn = on;
-        root.transitionSerial += 1;
-        apply.restart();
+        root.transitionNeeded = true;
+        begin.restart();
+        transitionRelease.restart();
+    }
+
+    // La transición se crea al usarla y se libera después (5.6).
+    // Pausa corta para que su imagen ya esté cargada al empezar.
+    property bool transitionNeeded: false
+
+    Timer {
+        id: begin
+        interval: 150
+        onTriggered: {
+            root.transitionSerial += 1;
+            apply.restart();
+        }
+    }
+
+    Timer {
+        id: transitionRelease
+        interval: 15000
+        onTriggered: root.transitionNeeded = false
     }
 
     function toggle() {

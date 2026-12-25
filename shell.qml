@@ -48,7 +48,10 @@ ShellRoot {
     }
 
     // Selector de fondos (Super+Ctrl+W)
-    WallpaperSelector {}
+    LazyLoader {
+        active: Wallpapers.needed
+        WallpaperSelector {}
+    }
 
     // Lanzador de apps (Super+Space)
     LazyLoader {
@@ -86,7 +89,10 @@ ShellRoot {
         DisplaysMenu {}
     }
     // Transición del Modo Gaming (Super+Ctrl+G)
-    GamingTransition {}
+    LazyLoader {
+        active: GamingMode.transitionNeeded
+        GamingTransition {}
+    }
 
     // Aviso de control conectado / desconectado
     ControllerWatcher {}
