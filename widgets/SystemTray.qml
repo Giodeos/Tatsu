@@ -47,6 +47,7 @@ Item {
     readonly property bool keyOpen: BarPanels.trayScreen !== ""
         && BarPanels.trayScreen === (root.QsWindow.window?.screen?.name ?? "")
     readonly property bool expanded: root.open || root.keyOpen || root.menusOpen > 0
+    onExpandedChanged: if (root.expanded) PanelLog.note("Bandeja")   // vigía (5.7)
 
     // ¿La app tiene algo pendiente?
     function isPending(item) {

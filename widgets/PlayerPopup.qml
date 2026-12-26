@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.theme
+import qs.services
 import qs.widgets
 
 // ============================================================
@@ -63,6 +64,7 @@ Scope {
     }
 
     onShownChanged: {
+        if (root.shown) PanelLog.note("Reproductor");   // vigía (5.7)
         formAnim.stop();
         formAnim.to = root.shown ? 1 : 0;
         formAnim.duration = Math.max(1, Math.round(Math.abs(formAnim.to - root.form) * (root.shown ? 1500 : 700)));

@@ -91,6 +91,16 @@ PanelWindow {
             if (!root.menuShown && root.keyTab !== "") BarPanels.close();
         }
     }
+
+    // Apuntes para el vigía (5.7)
+    function logMenu() { if (root.menuShown) PanelLog.noteTab(root.menuTab); }
+    Connections {
+        target: root
+        function onMenuShownChanged() { Qt.callLater(root.logMenu); }
+        function onMenuTabChanged() { Qt.callLater(root.logMenu); }
+        function onCalShownChanged() { if (root.calShown) PanelLog.note("Calendario"); }
+        function onPlayerShownChanged() { if (root.playerShown) PanelLog.note("Reproductor"); }
+    }
     readonly property bool menuWanted: !root.ovShown
         && (zoneHover.hovered || drawerHover.hovered || root.keyTab !== "")
 

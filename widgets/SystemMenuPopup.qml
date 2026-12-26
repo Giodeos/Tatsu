@@ -33,7 +33,16 @@ HoverPopup {
     pinned: root.keyTab !== ""
     onKeyTabChanged: if (root.keyTab !== "") root.tab = root.keyTab
 
-    onTabChanged: if (root.shown) root.reform()
+    onTabChanged: {
+        if (root.shown) {
+            root.reform();
+            Qt.callLater(root.logPanel);
+        }
+    }
+
+    // Apunte para el vigía (5.7)
+    onShownChanged: if (root.shown) Qt.callLater(root.logPanel)
+    function logPanel() { PanelLog.noteTab(root.tab); }
 
     SystemMenuPage {
         current: root.tab

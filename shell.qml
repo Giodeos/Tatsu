@@ -20,6 +20,7 @@ ShellRoot {
     Component.onCompleted: {
         Quickshell.execDetached(["python3", Quickshell.shellPath("scripts/ryu-mangoryu-steam")]);
         escalaTv();
+        PanelLog.start();
     }
 
     // TV 4K como segunda pantalla: al 100 % (una vez), también si se conecta después

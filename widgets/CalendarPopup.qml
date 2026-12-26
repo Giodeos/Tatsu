@@ -1,5 +1,6 @@
 import QtQuick
 import qs.theme
+import qs.services
 
 // ============================================================
 //  Tatsu · Panel del calendario (diseños flotantes Nagare, Shima, Tama)
@@ -22,6 +23,7 @@ HoverPopup {
 
     centered: true
     wantsKeyboard: page.wantsKeyboard
+    onShownChanged: if (root.shown) PanelLog.note("Calendario")   // vigía (5.7)
 
     Binding {
         target: root.target
