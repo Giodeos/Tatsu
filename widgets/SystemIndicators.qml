@@ -323,7 +323,7 @@ Grid {
     SysIcon {
         key: "pul"
         glyph: root.sensorsGlyph
-        onClicked: Quickshell.execDetached(["plasma-systemmonitor"])
+        onClicked: Apps.run(["plasma-systemmonitor"], "org.kde.plasma-systemmonitor")
     }
 
     SysIcon {
@@ -339,14 +339,14 @@ Grid {
         key: "bt"
         glyph: root.btGlyph
         active: root.btOn
-        onClicked: Quickshell.execDetached(["kcmshell6", "kcm_bluetooth"])
+        onClicked: Apps.run(["kcmshell6", "kcm_bluetooth"], "kcm_bluetooth")
     }
 
     SysIcon {
         key: "net"
         glyph: root.netGlyph
         active: Network.online
-        onClicked: Quickshell.execDetached(["kcmshell6", "kcm_networkmanagement"])
+        onClicked: Apps.run(["kcmshell6", "kcm_networkmanagement"], "kcm_networkmanagement")
     }
 
     // ---------- Batería del mouse (4.6): solo cuando importa ----------

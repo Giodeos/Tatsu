@@ -56,7 +56,13 @@ heroic='w.resourceClass == "heroic"'
 bigpicture='w.resourceClass == "steam" && w.caption.indexOf("Big Picture") >= 0'
 steam_normal='w.resourceClass == "steam" && w.caption.indexOf("Big Picture") < 0'
 
+# En su propio grupo: así su memoria no se suma a la de Tatsu (5.7)
 lanzar() {
+    if command -v systemd-run >/dev/null 2>&1; then
+        nombre=$(printf '%s' "$1" | sed 's/-/\\x2d/g')
+        set -- systemd-run --user --scope --quiet --collect --slice=app.slice \
+            --unit="app-$nombre-$$$(date +%s%N).scope" -- "$@"
+    fi
     setsid -f "$@" </dev/null >/dev/null 2>&1
 }
 

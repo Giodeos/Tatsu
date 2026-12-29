@@ -273,7 +273,7 @@ PanelWindow {
     // "gio open" abre el enlace en el navegador predeterminado del usuario.
     function openLink(url) {
         SettingsPanel.close();
-        Quickshell.execDetached(["gio", "open", url]);
+        Apps.run(["gio", "open", url], "enlace");
     }
 
     // ---------- Módulos de KDE ----------

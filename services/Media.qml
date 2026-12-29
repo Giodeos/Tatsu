@@ -26,7 +26,7 @@ Singleton {
         if (!root.canLaunch) return;
         root.launching = true;
         launchGuard.restart();
-        Quickshell.execDetached(["flatpak", "run", "com.spotify.Client"]);
+        Apps.run(["flatpak", "run", "com.spotify.Client"], "com.spotify.Client");
     }
 
     // Mostrar u ocultar la ventana de Spotify (script de KWin de un solo uso)

@@ -469,7 +469,7 @@ Item {
 
                     NavButton {
                         glyph: 0xF00ED
-                        onClicked: Quickshell.execDetached(["chromium", "--app=https://calendar.google.com/calendar/u/0/r"])
+                        onClicked: Apps.run(["chromium", "--app=https://calendar.google.com/calendar/u/0/r"])
                     }
                 }
             }

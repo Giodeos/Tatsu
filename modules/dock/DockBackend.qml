@@ -205,10 +205,10 @@ Item {
         if (!cmd) return;
         const e = backend.entryFor(cmd);
         if (e) {
-            e.execute();
+            Apps.runEntry(e);
             return;
         }
-        Quickshell.execDetached(["/bin/sh", "-lc", cmd]);
+        Apps.run(["/bin/sh", "-lc", cmd], cmd.split(" ")[0].split("/").pop());
     }
 
     // Una ventana visible y activa se minimiza; si no, se trae al frente.

@@ -220,17 +220,13 @@ Singleton {
         if (!item) return;
         root.pending = null;
         if (item.type === "app") {
-            const e = item.entry;
-            if (e.runInTerminal)
-                Quickshell.execDetached({ command: ["kitty", "-e"].concat([...e.command]), workingDirectory: e.workingDirectory });
-            else
-                e.execute();
+            Apps.runEntry(item.entry);
             root.count(item.id);
         } else if (item.type === "action") {
-            item.action.execute();
+            Apps.run([...item.action.command], item.id);
             root.count(item.id);
         } else {
-            Quickshell.execDetached(["xdg-open", item.path]);
+            Apps.run(["xdg-open", item.path]);
         }
     }
 

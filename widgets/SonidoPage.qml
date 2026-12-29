@@ -216,7 +216,7 @@ Column {
             color: setHover.hovered ? Theme.clockText : Theme.primary
 
             HoverHandler { id: setHover; cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: Quickshell.execDetached(["kcmshell6", "kcm_pulseaudio"]) }
+            TapHandler { onTapped: Apps.run(["kcmshell6", "kcm_pulseaudio"], "kcm_pulseaudio") }
         }
     }
 }

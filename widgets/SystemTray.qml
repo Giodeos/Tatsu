@@ -206,7 +206,7 @@ Item {
                         } else if (mouse.button === Qt.RightButton || app.modelData.onlyMenu) {
                             if (app.modelData.hasMenu) appMenu.open();
                         } else {
-                            if ((app.modelData.id + app.modelData.title + app.modelData.icon).toLowerCase().includes("steam")) Quickshell.execDetached(["steam", "steam://open/main"]); else app.modelData.activate();
+                            if ((app.modelData.id + app.modelData.title + app.modelData.icon).toLowerCase().includes("steam")) Apps.run(["steam", "steam://open/main"], "steam"); else app.modelData.activate();
                         }
                     }
                     onWheel: wheel => {

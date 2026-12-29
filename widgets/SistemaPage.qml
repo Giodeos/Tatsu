@@ -500,6 +500,6 @@ Column {
         color: linkHover.hovered ? Theme.clockText : Theme.primary
 
         HoverHandler { id: linkHover; cursorShape: Qt.PointingHandCursor }
-        TapHandler { onTapped: Quickshell.execDetached(["plasma-systemmonitor"]) }
+        TapHandler { onTapped: Apps.run(["plasma-systemmonitor"], "org.kde.plasma-systemmonitor") }
     }
 }

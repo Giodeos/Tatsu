@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import qs.theme
+import qs.services
 
 // ============================================================
 //  Tatsu · Pestaña "Bluetooth" del menú
@@ -287,7 +288,7 @@ Column {
             color: setHover.hovered ? Theme.clockText : Theme.primary
 
             HoverHandler { id: setHover; cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: Quickshell.execDetached(["kcmshell6", "kcm_bluetooth"]) }
+            TapHandler { onTapped: Apps.run(["kcmshell6", "kcm_bluetooth"], "kcm_bluetooth") }
         }
     }
 }
