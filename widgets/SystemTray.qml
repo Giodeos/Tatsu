@@ -272,7 +272,7 @@ Item {
 
                 SequentialAnimation {
                     running: alert.on
-                    loops: Animation.Infinite
+                    loops: 3   // late 3 veces; luego queda el punto fijo (5.7)
 
                     ParallelAnimation {
                         NumberAnimation {

@@ -28,6 +28,9 @@ import qs.widgets
 //    alwaysSparks true = chispas/anillos siempre (mouse); si no,
 //                 solo mientras se usa o cambia el valor
 //
+//    calm         true = quieta; solo se mueve con el mouse encima, al
+//                 usarla o si engaged es true (Ajustes, 5.7)
+//
 //  Señales: dragged(v) mientras se mueve · committed(v) al soltar
 //  y con la rueda.
 // ============================================================
@@ -56,6 +59,9 @@ Item {
     property color tint: Theme.primary
     property bool flame: true
     property bool alwaysSparks: false
+    property bool calm: false
+    property bool engaged: false
+    readonly property bool still: root.calm && !root.engaged && !calmHover.hovered && !root.active && !area.pressed
     property int flameSize: root.styleFlameSize
     readonly property bool pressed: area.pressed
     signal dragged(real v)
@@ -186,6 +192,7 @@ Item {
         alarm: root.alarm
         vertical: root.vertical
         sparks: root.sparksOn
+        still: root.still
         x: root.vertical ? Math.round((root.width - width) / 2)
         : Math.round(root.tipX - width / 2)
         y: root.vertical ? Math.round(root.tipY + 5 - root.flameSize * 0.95)
@@ -201,6 +208,7 @@ Item {
         alarm: root.alarm
         vertical: root.vertical
         sparks: root.sparksOn
+        still: root.still
         length: root.fillLength
         x: root.vertical ? root.width / 2 : root.tipX
         y: root.vertical ? root.tipY : root.lineY + root.line / 2
@@ -215,9 +223,15 @@ Item {
         alarm: root.alarm
         vertical: root.vertical
         sparks: root.sparksOn
+        still: root.still
         length: root.fillLength
         x: root.vertical ? root.width / 2 : root.tipX
         y: root.vertical ? root.tipY : root.lineY + root.line / 2
+    }
+
+    HoverHandler {
+        id: calmHover
+        enabled: root.calm
     }
 
     MouseArea {

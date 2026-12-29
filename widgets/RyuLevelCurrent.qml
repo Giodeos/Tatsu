@@ -23,6 +23,7 @@ Item {
     property bool dim: false
     property bool alarm: false
     property bool sparks: false
+    property bool still: false         // dibujada pero quieta (5.7)
     property bool vertical: false
     property real length: 140          // relleno disponible hacia atrás
 
@@ -45,7 +46,7 @@ Item {
     property real flick: 1
     property real ph: 0                // fase global 0 → 2π
     readonly property real live: root.dim ? 0 : (root.alarm ? 0.25 + 0.75 * root.alarmLevel : 1)
-    readonly property bool animating: !root.dim && root.visible && !!Window.window && Window.window.visible
+    readonly property bool animating: !root.dim && !root.still && root.visible && !!Window.window && Window.window.visible
     readonly property bool busy: root.animating && root.sparks
 
     onAnimatingChanged: if (!root.animating) { root.flick = 1; root.ph = 0; }

@@ -258,13 +258,25 @@ Grid {
                     scale: 1 + halo.t * 1.4
                     opacity: 0.6 * (1 - halo.t)
 
-                    NumberAnimation on t {
-                        running: halo.visible
+                    // Late 3 veces con cada aviso nuevo; luego queda el punto fijo (5.7)
+                    NumberAnimation {
+                        id: haloAnim
+                        target: halo
+                        property: "t"
                         from: 0
                         to: 1
                         duration: 3000
-                        loops: Animation.Infinite
+                        loops: 3
                         easing.type: Easing.OutCubic
+                    }
+                    function beat() {
+                        if (Notifications.unread) haloAnim.restart();
+                        else haloAnim.stop();
+                    }
+                    Connections {
+                        target: Notifications
+                        function onUnreadChanged() { halo.beat(); }
+                        function onHistoryChanged() { halo.beat(); }
                     }
                 }
 

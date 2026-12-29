@@ -42,6 +42,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         value: (root.percent - root.from) / (root.to - root.from)
         wheelEnabled: true
+        calm: true
         onDragged: v => root.picked(root.from + Math.round(v * (root.to - root.from)))
         onCommitted: v => {
             root.forceActiveFocus();

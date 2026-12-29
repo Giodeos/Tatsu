@@ -30,7 +30,7 @@ Item {
     property bool animated: true
     property real cardOpacity: 0.45
     property int statsMargin: 20      // margen a cada lado de la fila de íconos
-    readonly property bool animate: animated && root.visible
+    readonly property bool animate: animated && root.visible && !!Window.window && Window.window.visible
 
     height: card.height
 

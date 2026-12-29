@@ -58,6 +58,8 @@ Column {
             interactive: false
             wheelEnabled: false
             alwaysSparks: true
+            calm: true
+            engaged: mouse.containsMouse
             styleOverride: root.styleId
         }
 

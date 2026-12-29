@@ -27,6 +27,7 @@ Item {
     property bool dim: false
     property bool alarm: false
     property bool sparks: false
+    property bool still: false         // dibujada pero quieta (5.7)
     property bool vertical: false
 
     implicitWidth: root.size
@@ -76,7 +77,7 @@ Item {
     readonly property real sparkY: root.vertical ? root.size * 0.95 - 5 : root.size * 0.95 - 3
 
     // ---------- Movimiento ----------
-    readonly property bool animating: !root.dim && root.visible && !!Window.window && Window.window.visible
+    readonly property bool animating: !root.dim && !root.still && root.visible && !!Window.window && Window.window.visible
     property real rot: 0
     property real sx: 1
     property real sy: 1
@@ -254,7 +255,7 @@ Item {
 
             readonly property real life: 250 + Math.random() * 500
             readonly property real wait: Math.random() * 250
-            readonly property bool on: root.sparks && !root.dim && root.visible
+            readonly property bool on: root.sparks && root.animating
             property real t: 0
             property real vx: 0
             property real vy: 0
