@@ -112,12 +112,12 @@ Item {
     }
 
     // ---------- Colores (#rrggbb) ----------
-    readonly property string cAccent: String(Theme.primary)
+    readonly property string cAccent: String(Theme.finalPrimary)
     readonly property string cLight: String(Theme.clockText)
-    readonly property string cDark: String(Theme.background)
+    readonly property string cDark: String(Theme.finalBackground)
     // Partes oscuras de la cabeza: tono de acento profundo, para que
     // no se pierdan contra el fondo oscuro de la barra
-    readonly property string cHeadDark: String(Theme.primaryContainer)
+    readonly property string cHeadDark: String(Theme.finalPrimaryContainer)
 
     // ---------- Escama hexagonal (cuadro de 24 × 24) ----------
     readonly property string hexOuter: "M12 1.8 L20.8 6.9 L20.8 17.1 L12 22.2 L3.2 17.1 L3.2 6.9 Z"
@@ -160,6 +160,7 @@ Item {
         sourceSize.height: height
         fillMode: Image.PreserveAspectFit
         smooth: true
+        cache: false   // no guardar las imágenes de colores viejos (5.7)
         visible: root.svgText !== ""
         source: root.svgText === "" ? "" : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(root.svgText)
         scale: mouse.containsMouse && root.role !== "active" ? 1.15 : 1.0

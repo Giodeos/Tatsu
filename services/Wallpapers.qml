@@ -681,6 +681,14 @@ Singleton {
             + " });";
     }
 
+    // Cada fondo deja restos de los colores viejos: se limpian 3 s después de
+    // aplicar los colores nuevos, en vez de esperar a que se acumulen (5.7)
+    Timer {
+        id: cleanTimer
+        interval: 3000
+        onTriggered: gc()
+    }
+
     // Si se elige otro fondo mientras se aplica uno, queda en espera
     function apply(path, goingBack) {
         // Se recuerda el que estaba, para poder volver
@@ -831,6 +839,7 @@ Singleton {
     Process {
         id: painter
         onExited: {
+            cleanTimer.restart();
             // Sin rotación se aplica siempre; con rotación, como máximo una vez por minuto
             // (cada cambio de esquema repinta las apps y causa un destello)
             const ahora = Date.now();

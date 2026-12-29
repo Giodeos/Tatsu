@@ -228,6 +228,12 @@ Singleton {
         }
     }
 
+    // ---------- Colores finales, sin transición ----------
+    // Para dibujos SVG: con los animados se crea una imagen por cuadro (5.7)
+    readonly property color finalPrimary: mat.primary
+    readonly property color finalPrimaryContainer: mat.primaryContainer
+    readonly property color finalBackground: mat.background
+
     // ---------- Paleta pública (animada al cambiar wallpaper) ----------
     property color primary: mat.primary
     property color primaryText: mat.primaryText
